@@ -12,6 +12,7 @@ function tone(bus,hz,when,length,volume,type){
 function toHz(note){return 440*Math.pow(2,(note-69)/12)}
 function musicTick(){
  if(engine.state!=='running'||engine.currentTime<phraseUntil)return;
+ if(typeof millionMusicActive==='function'&&millionMusicActive()){millionMusicTick();return}
  if(nextBeat<engine.currentTime)nextBeat=engine.currentTime+.015;
  while(nextBeat<engine.currentTime+.14){
   const track=radioTracks[prefs.station],unit=60/track.bpm/4;

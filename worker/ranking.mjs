@@ -1,4 +1,5 @@
 const maximum=Object.fromEntries([
+ ...Array.from({length:6},(_,i)=>['million-'+i,1000000]),
  ...Array.from({length:4},(_,i)=>['geolevel-'+i,600]),
  ...[400,400,400,400,400,114].map((max,i)=>['discover-'+i,max]),
  ...Array.from({length:4},(_,i)=>['robot-'+i,800]),
