@@ -45,9 +45,30 @@ function parkWire(container){
   }
  });
 }
+const parkAmbient=[
+ ['water',0,234,295,119,0],
+ ['water',0,625,360,192,-3],
+ ['palm',158,316,82,70,-1],
+ ['palm',347,503,77,68,-4],
+ ['palm',1128,541,106,100,-2],
+ ['light',752,474,46,78,-1],
+ ['light',915,466,45,77,-3],
+ ['light',302,457,138,59,-2],
+ ['light',1385,472,205,75,-4]
+];
+function parkPosition(x,y,w,h){
+ return '--park-x:'+x/1672*100+'%;--park-y:'+y/941*100+'%;--park-w:'+w/1672*100+'%;--park-h:'+h/941*100+'%';
+}
+function parkSample(x,y,w,h){
+ return ';--park-source-w:'+1672/w*100+'%;--park-source-h:'+941/h*100+'%;--park-source-x:'+x/(1672-w)*100+'%;--park-source-y:'+y/(941-h)*100+'%';
+}
 function parkPage(){
- const map=parkZones.map(([label,target,x,y,w,h])=>'<button type="button" class="parkHotspot" data-park-target="'+target+'" aria-label="'+label+'" style="--park-x:'+x/1672*100+'%;--park-y:'+y/941*100+'%;--park-w:'+w/1672*100+'%;--park-h:'+h/941*100+'%"></button>').join('');
- main.innerHTML='<section class="parkWelcome" aria-labelledby="parkTitle"><h1 class="parkVisuallyHidden" id="parkTitle">Mapa do Focus Games</h1><div class="parkFrame"><img src="mapa-focus.webp" alt="Vista do parque Focus Games ao pôr do sol, com a praça central e os distritos de jogos." width="1672" height="941" fetchpriority="high" draggable="false">'+map+'</div><details class="parkCompact"><summary>Explorar distritos</summary><div class="parkDestinations">'+parkLinks(parkDirectory)+'</div></details></section>';
+ const ambient=parkAmbient.map(([kind,x,y,w,h,delay])=>'<i class="parkMotion parkMotion--'+kind+'" style="'+parkPosition(x,y,w,h)+parkSample(x,y,w,h)+';--park-delay:'+delay+'s"></i>').join('');
+ const map=parkZones.map(([label,target,x,y,w,h])=>{
+  const reactive=label.startsWith('Distrito ')||target==='Painel Central';
+  return '<button type="button" class="parkHotspot'+(reactive?' parkDistrictHotspot':'')+'" data-park-target="'+target+'" aria-label="'+label+'" style="'+parkPosition(x,y,w,h)+(reactive?parkSample(x,y,w,h):'')+'">'+(reactive?'<span class="parkDistrictSurface" aria-hidden="true"></span>':'')+'</button>';
+ }).join('');
+ main.innerHTML='<section class="parkWelcome" aria-labelledby="parkTitle"><h1 class="parkVisuallyHidden" id="parkTitle">Mapa do Focus Games</h1><div class="parkFrame"><img src="mapa-focus.webp" alt="Vista do parque Focus Games ao pôr do sol, com a praça central e os distritos de jogos." width="1672" height="941" fetchpriority="high" draggable="false"><div class="parkScenery" aria-hidden="true">'+ambient+'</div>'+map+'</div><details class="parkCompact"><summary>Explorar distritos</summary><div class="parkDestinations">'+parkLinks(parkDirectory)+'</div></details></section>';
  parkWire(main)
 }
 function parkOpenDirectory(){

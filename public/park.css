@@ -22,3 +22,50 @@ body.parkActive main{max-width:none;min-height:100vh;min-height:100dvh;padding:0
  .parkCompact{display:block}
  .parkHotspot{border-radius:5px}
 }
+
+/* Samples stay aligned with the full image at any viewport size. */
+.parkScenery{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.parkMotion{position:absolute;left:var(--park-x);top:var(--park-y);width:var(--park-w);height:var(--park-h);animation-delay:var(--park-delay);pointer-events:none}
+.parkMotion--water,.parkMotion--palm,.parkDistrictSurface{
+ background-image:url(mapa-focus.webp);background-repeat:no-repeat;
+ background-size:var(--park-source-w) var(--park-source-h);
+ background-position:var(--park-source-x) var(--park-source-y);
+ mask-image:radial-gradient(ellipse at center,#000 29%,#000e 51%,transparent 72%);
+}
+.parkMotion--water{opacity:.8;animation:parkTide 6.5s ease-in-out var(--park-delay) infinite}
+.parkMotion--palm{
+ transform-origin:52% 83%;
+ mask-image:radial-gradient(ellipse at 51% 42%,#000 25%,#000e 49%,transparent 73%);
+ animation:parkBreeze 4.9s ease-in-out var(--park-delay) infinite;
+}
+.parkMotion--light{
+ background:radial-gradient(ellipse at center,#ffe8ba69 0%,#fbb55e2e 29%,transparent 66%);
+ mix-blend-mode:screen;animation:parkShimmer 5.8s ease-in-out var(--park-delay) infinite;
+}
+.parkDistrictHotspot{border:0}
+.parkDistrictSurface{
+ position:absolute;inset:0;opacity:0;pointer-events:none;
+ transform:translateY(0) scale(1);transition:opacity 220ms ease,transform 330ms ease;
+}
+.parkDistrictHotspot:hover,.parkDistrictHotspot:focus-visible{background:transparent;box-shadow:none}
+.parkDistrictHotspot:focus-visible .parkDistrictSurface{
+ opacity:1;transform:translateY(-1.2%) scale(1.015);filter:brightness(1.13) saturate(1.04);
+}
+@media(hover:hover){
+ .parkDistrictHotspot:hover .parkDistrictSurface{opacity:1;transform:translateY(-1.2%) scale(1.015);filter:brightness(1.13) saturate(1.04)}
+}
+@keyframes parkTide{
+ 0%,100%{transform:translate(0,0) skewX(0);filter:brightness(1)}
+ 45%{transform:translate(1.6%,-2%) skewX(-1deg);filter:brightness(1.08)}
+ 72%{transform:translate(-1%,1.2%) skewX(.7deg);filter:brightness(.99)}
+}
+@keyframes parkBreeze{
+ 0%,100%{transform:rotate(-1.25deg) skewX(-1deg)}
+ 54%{transform:rotate(2.3deg) skewX(1deg)}
+}
+@keyframes parkShimmer{0%,100%{opacity:.13}49%{opacity:.5}68%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){
+ .parkScenery{display:none}
+ .parkDistrictSurface{transition:none}
+ .parkDistrictHotspot:hover .parkDistrictSurface,.parkDistrictHotspot:focus-visible .parkDistrictSurface{transform:none}
+}
