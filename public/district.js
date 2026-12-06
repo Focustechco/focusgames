@@ -27,7 +27,7 @@ function districtCatalog(pageName){
  if(pageName==='Arcade'){
   const miniGenres=['Ação','Puzzle','Puzzle'];
   const ids=machines.map((_,i)=>i);
-  return [...cabinets([...ids.filter(i=>machines[i].create),...ids.filter(i=>!machines[i].create)]),districtGame(fusionGameId,fusionTitleText,'Puzzle','Combine blocos iguais, faça combos e acenda o núcleo 2048.',null,openFusion,'PUZZLE'),...cartridges.map(([title,type,,desc],i)=>districtGame('lab-'+i,title,districtLabGenres[i],desc,'lab/art'+i+'.png',()=>openLab(i),type)),...arcade.map(([title,type,desc],i)=>districtGame('mini-'+i,title,miniGenres[i],desc,'neon/mini'+i+'.png',()=>lobby(i),state.wins['a'+i]?'Concluído':type))];
+  return [...cabinets([...ids.filter(i=>machines[i].create),...ids.filter(i=>!machines[i].create)]),districtGame('arcade-chess','Xadrez de Cobre','Estratégia','Enfrente o computador ou jogue em dupla com peças de âmbar e cobre.',null,openChess,'ESTRATÉGIA'),districtGame(fusionGameId,fusionTitleText,'Puzzle','Combine blocos iguais, faça combos e acenda o núcleo 2048.',null,openFusion,'PUZZLE'),...cartridges.map(([title,type,,desc],i)=>districtGame('lab-'+i,title,districtLabGenres[i],desc,'lab/art'+i+'.png',()=>openLab(i),type)),...arcade.map(([title,type,desc],i)=>districtGame('mini-'+i,title,miniGenres[i],desc,'neon/mini'+i+'.png',()=>lobby(i),state.wins['a'+i]?'Concluído':type))];
  }
  if(pageName==='Trilhas')return tracks.map(([title,label],i)=>districtGame('track-'+i,title,districtTrackGenres[i],'Jogue um quiz de cenários ou resolva o desafio da trilha.','neon/track'+i+'.webp',()=>sector(i),label+' · '+count(i)+'/2 missões'));
  if(pageName==='Conhecimentos')return [
@@ -60,7 +60,11 @@ function districtPage(pageName){
    const item=document.createElement('article');item.className='districtCard';item.dataset.game=game.id;
    item.innerHTML='<div class="districtCover"><button type="button" class="districtFavorite"></button></div><div class="districtCopy"><h2></h2><p></p><div class="districtCardFoot"><span></span><button type="button" class="districtPlay"><span aria-hidden="true">▶</span> Jogar</button></div></div>';
    const cover=item.querySelector('.districtCover');
-   if(game.id===fusionGameId){
+   if(game.id==='arcade-chess'){
+    const art=document.createElement('div');art.className='chessCoverArt';art.setAttribute('aria-hidden','true');
+    art.innerHTML='<span>♞</span><span>♚</span><span>♜</span>';
+    cover.prepend(art);
+   }else if(game.id===fusionGameId){
     const art=document.createElement('div');art.className='fusionCoverArt';art.setAttribute('aria-hidden','true');
     art.innerHTML='<span>64</span><span>128</span><span>256</span><span>512</span><span>1024</span><strong>2048</strong>';
     cover.prepend(art);
