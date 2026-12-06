@@ -47,7 +47,15 @@ function districtCatalog(pageName){
 function districtPage(pageName){
  const [theme,icon,subtitle]=districtArt[pageName],games=districtCatalog(pageName);
  const title=districtTitle[pageName]||pageName;
- main.innerHTML='<section class="district district--'+theme+'"><div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+title+'</h1><p>'+subtitle+'</p></div></div></div><div class="districtContent"><div class="districtTools"><div class="districtFilters" aria-label="Filtrar jogos"></div><div class="districtExtra"></div></div><div class="districtGrid"></div><p class="districtEmpty" role="status" hidden></p></div></section>';
+ const isMillion=pageName==='Focus Million';
+ const hero=isMillion?millionEntrance(subtitle):
+  '<div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+title+'</h1><p>'+subtitle+'</p></div></div></div>';
+ main.innerHTML='<section class="district district--'+theme+'">'+hero+'<div class="districtContent">'+(isMillion?'<h2 class="millionCategories" id="millionThemesHeading" tabindex="-1">Escolha o tema</h2>':'')+'<div class="districtTools"><div class="districtFilters" aria-label="Filtrar jogos"></div><div class="districtExtra"></div></div><div class="districtGrid"></div><p class="districtEmpty" role="status" hidden></p></div></section>';
+ if(isMillion)main.querySelector('.millionEnter').onclick=()=>{
+  const themes=main.querySelector('#millionThemesHeading');
+  themes.focus({preventScroll:true});
+  themes.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ };
  const tabs=main.querySelector('.districtFilters'),toolbar=main.querySelector('.districtExtra'),grid=main.querySelector('.districtGrid'),empty=main.querySelector('.districtEmpty');
  const genres=['Todos',...new Set(games.map(g=>g.genre)),'Favoritos'];
  let selected=districtFilters.get(pageName)||'Todos';

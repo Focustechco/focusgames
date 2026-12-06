@@ -20,11 +20,8 @@ function millionMusicTick(){
   millionBeat++;millionMusicNext+=interval;
  }
 }
-function millionPage(){
- const cards=group=>millionTopics.flatMap(([title,type,icon],i)=>type===group?['<button class="millionTheme" data-topic="'+i+'"><span aria-hidden="true">'+icon+'</span><strong>'+title+'</strong></button>']:[]).join('');
- main.innerHTML='<section class="millionLobby"><div class="millionBanner"><div><p>PALCO DO QUIZ</p><h1>FOCUS <em>MILLION</em></h1><p>Encare nove perguntas contra o relógio e suba até 1 milhão de pontos.</p></div><button class="millionAudio" aria-label="Abrir configurações de áudio">♫</button></div><h2>Conhecimentos gerais</h2><div class="millionThemes">'+cards('geral')+'</div><h2>Tecnologia</h2><div class="millionThemes">'+cards('tech')+'</div><details><summary>Como jogar</summary><p>Escolha uma alternativa e confirme antes de o tempo acabar. As perguntas ficam mais difíceis conforme você sobe. A terceira e a sexta garantem 10.000 e 100.000 pontos. Se errar ou o tempo acabar, você leva o último prêmio garantido. Se encerrar voluntariamente, leva o valor atual.</p><p>Use 50/50, dica ou 15 segundos extras. Cada ajuda está disponível uma vez por partida.</p></details></section>';
- main.querySelector('.millionAudio').onclick=openAudio;
- main.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>millionStart(Number(b.dataset.topic)));
+function millionEntrance(subtitle){
+ return '<div class="millionEntrance"><div class="millionSpotlights" aria-hidden="true"></div><div class="millionEntranceCopy"><h1 aria-label="Focus Million"><span>Focus</span> Million</h1><p>'+subtitle+'</p><button class="primary millionEnter" type="button">Escolher tema</button></div></div>';
 }
 function millionDeck(topic){
  const bank=millionTopics[topic][3];
@@ -46,9 +43,10 @@ function millionClose(){
 function millionStepTime(index){return [45,35,25][Math.floor(index/3)]}
 function millionQuestion(){
  const run=millionRound,q=run.deck[run.index],root=document.getElementById('millionBoard'), time=millionStepTime(run.index);
- run.active=true;run.selected=null;run.deadline=Date.now()+time*1000;
+ root.dataset.scene='playing';run.active=true;run.selected=null;run.deadline=Date.now()+time*1000;
  const heading=millionTopics[run.topic][0];
  root.innerHTML='<div class="millionStage"><div class="millionHud"><span>'+heading+'</span><b>'+(run.index+1)+' / 9</b><span class="millionTime" aria-label="Tempo restante">'+time+' s</span></div><progress class="millionTimeBar" max="'+time+'" value="'+time+'" aria-label="Tempo restante"></progress><div class="millionQuestion"><small>VALE '+millionFormat(millionPrizes[run.index])+' PONTOS</small><h3 tabindex="-1"></h3></div><div class="millionChoices"></div><div class="millionControls"><button class="primary" data-confirm disabled>Confirmar resposta</button><button data-quit>Parar e levar '+millionFormat(run.points)+'</button></div><div class="millionTools"><button data-help="half">50/50</button><button data-help="hint">Dica</button><button data-help="time">+15 segundos</button></div><div class="millionNotice" role="status"></div></div><aside class="millionLadder"><h3>Escada de prêmios</h3><ol></ol><p>Seguro · '+millionFormat(run.guarantee)+' pts</p></aside>';
+ root.closest('dialog').scrollTop=0;
  const title=root.querySelector('.millionQuestion h3');title.textContent=q.question;title.focus({preventScroll:true});
  const choices=root.querySelector('.millionChoices'),confirm=root.querySelector('[data-confirm]');
  q.options.forEach((answer,i)=>{
@@ -114,6 +112,7 @@ function millionResolve(outcome){
 }
 function millionResult(score,outcome){
  const run=millionRound,root=document.getElementById('millionBoard'),winner=score===millionPrizes.at(-1);
+ root.dataset.scene=winner?'winner':'result';
  root.innerHTML='<section class="millionResult"><p>'+millionTopics[run.topic][0]+'</p><h3 tabindex="-1">'+(winner?'Você chegou ao milhão!':outcome==='quit'?'Prêmio resgatado':'Fim da partida')+'</h3><strong>'+millionFormat(score)+' pontos</strong><p>Seu melhor resultado por tema entra no ranking quando você tem perfil.</p><div class="millionControls"><button class="primary" data-replay>Jogar novamente</button><button data-topics>Escolher outro tema</button></div></section>';
  root.querySelector('[data-replay]').onclick=()=>millionStart(run.topic);root.querySelector('[data-topics]').onclick=()=>document.getElementById('millionDialog').close();root.querySelector('h3').focus()
 }

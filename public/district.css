@@ -8,11 +8,10 @@ body.districtActive>main{max-width:none;min-height:calc(100dvh - 65px);padding:0
 .district--million{--district-color:#ffd87f}
 .district--cassino{--district-color:#ffb16c}
 .districtHero{min-height:clamp(218px,27vw,325px);display:grid;align-items:center;border-bottom:1px solid #c573526d;background-image:linear-gradient(90deg,#170922bd,#180e2361 45%,#210f2320 75%),linear-gradient(0deg,#170e26a8,transparent 55%),url(neon/district-arcade.webp);background-position:center,center,center 52%;background-size:cover;box-shadow:inset 0 -17px 20px #1b102c4d}
-.district--conhecimentos .districtHero,.district--trilhas .districtHero,.district--aventura .districtHero,.district--million .districtHero,.district--cassino .districtHero{background-image:linear-gradient(90deg,#130e24ea,#21152aa1 47%,#28122336),linear-gradient(0deg,#170e26b0,transparent 65%),url(mapa-focus.webp)}
+.district--conhecimentos .districtHero,.district--trilhas .districtHero,.district--aventura .districtHero,.district--cassino .districtHero{background-image:linear-gradient(90deg,#130e24ea,#21152aa1 47%,#28122336),linear-gradient(0deg,#170e26b0,transparent 65%),url(mapa-focus.webp)}
 .district--conhecimentos .districtHero{background-position:center,center,54% 25%}
 .district--trilhas .districtHero{background-position:center,center,75% 44%}
 .district--aventura .districtHero{background-position:center,center,38% 14%}
-.district--million .districtHero{background-position:center,center,38% 43%}
 .district--cassino .districtHero{background-position:center,center,right 59%}
 .districtHeroInner,.districtContent{width:min(100%,1620px);margin-inline:auto;padding-inline:clamp(16px,4vw,64px)}
 .districtHeroInner{display:flex;align-items:center;gap:clamp(14px,3vw,33px);padding-block:25px}
