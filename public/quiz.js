@@ -18,6 +18,7 @@ function selectOption(button){
 }
 function nextCase(){if(++attempt.index<cases[attempt.track].length)renderCase();else quizResult()}
 function quizResult(){
+ recordGame('quiz-'+attempt.track,attempt.score);
  reset();
  const {track,score,answers}=attempt,qs=cases[track],required=Math.ceil(qs.length*2/3),passed=score>=required,key=track+'-0',fresh=passed&&!state.wins[key];
  if(passed){state.wins[key]=true;sync();page(screen)}

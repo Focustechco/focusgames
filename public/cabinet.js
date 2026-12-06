@@ -30,7 +30,7 @@ function openCabinet(id){
  function burst(x,y,color,count=12){for(let i=0;i<count;i++)particles.push({x,y,vx:(Math.random()-.5)*95,vy:(Math.random()-.7)*90,life:.22+Math.random()*.3,color})}
  function diamond(x,y,r,c){poly([[x,y-r],[x+r*.7,y],[x,y+r],[x-r*.7,y]],c);rect(x-1,y-r/2,2,3,'#ffefad')}
  function indicate(title,desc,label,action){over.hidden=false;over.querySelector('h3').textContent=title;over.querySelector('p').textContent=desc;const b=over.querySelector('button');b.textContent=label;b.onclick=action;b.focus({preventScroll:true})}
- function end(win){phase='over';input.clear();if(score>record){record=score;try{localStorage.setItem('fg-machine-'+id,record)}catch{}}const result=()=>indicate(win?'Missão cumprida!':'Fim de partida',score+' pontos · Recorde pessoal: '+record,'Jogar novamente',start);if(win){jingle(true);result()}else{arcadeReel(canvas.parentElement,id,'loss',result)}}
+ function end(win){recordGame('cabinet-'+id,score);phase='over';input.clear();if(score>record){record=score;try{localStorage.setItem('fg-machine-'+id,record)}catch{}}const result=()=>indicate(win?'Missão cumprida!':'Fim de partida',score+' pontos · Recorde pessoal: '+record,'Jogar novamente',start);if(win){jingle(true);result()}else{arcadeReel(canvas.parentElement,id,'loss',result)}}
  function pause(){if(phase!=='play')return;phase='paused';input.clear();indicate('Partida pausada',m.keys,'Continuar',()=>{phase='play';over.hidden=true;last=0;canvas.focus()})}
  function jump(){
   if(phase!=='play'||(id!==0&&id!==3))return;const s=sim;

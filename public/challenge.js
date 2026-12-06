@@ -23,8 +23,8 @@ function renderChallenge(){
 function revealHint(){challenge.hint=true;renderChallenge()}
 function chooseChallenge(n){
  const c=challenge;if(!c||c.used.has(n)||c.mistakes.has(n))return;
- if(n!==c.step){jingle(false);if(c.arcade){challengeView('<section class="challengePlay"><div class="chResult"><img alt="" src="console.png"><small>MODO ARCADE</small><h2>Tentativa encerrada</h2><p>Nesta etapa, a ação esperada era <b>'+tracks[c.track][5][c.step]+'</b>.</p>'+btn('Tentar novamente','startChallenge('+c.track+',1)','primary')+btn('Escolher modo','challengeMenu('+c.track+')','small')+'</div></section>');return}c.mistakes.add(n);c.hint=true;renderChallenge();chMessage.textContent='Tente outra ação. '+clues[c.track][c.step-1];return}
+ if(n!==c.step){jingle(false);if(c.arcade){recordGame('challenge-'+c.track,c.step-1);challengeView('<section class="challengePlay"><div class="chResult"><img alt="" src="console.png"><small>MODO ARCADE</small><h2>Tentativa encerrada</h2><p>Nesta etapa, a ação esperada era <b>'+tracks[c.track][5][c.step]+'</b>.</p>'+btn('Tentar novamente','startChallenge('+c.track+',1)','primary')+btn('Escolher modo','challengeMenu('+c.track+')','small')+'</div></section>');return}c.mistakes.add(n);c.hint=true;renderChallenge();chMessage.textContent='Tente outra ação. '+clues[c.track][c.step-1];return}
  jingle(true);c.used.add(n);c.step++;if(c.step<=3){c.mistakes.clear();c.hint=false;renderChallenge();chMessage.textContent='Etapa correta.';return}
- const key=c.track+'-1',fresh=!state.wins[key];state.wins[key]=true;sync();page(screen);
+ recordGame('challenge-'+c.track,3);const key=c.track+'-1',fresh=!state.wins[key];state.wins[key]=true;sync();page(screen);
  challengeView('<section class="challengePlay"><div class="chResult"><img alt="" src="'+(c.arcade?'console':'guides')+'.png"><small>3 / 3 ETAPAS</small><h2>Desafio concluído!</h2><p>'+(fresh?'Você ganhou 50 XP.':'Missão já registrada no seu progresso.')+'</p><ol>'+tracks[c.track][5].slice(1).map(s=>'<li>'+s+'</li>').join('')+'</ol>'+btn('Escolher modo','challengeMenu('+c.track+')','primary')+btn('Voltar à trilha','phoenixMenu('+c.track+')','small')+'</div></section>');
 }
