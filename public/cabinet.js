@@ -109,7 +109,7 @@ function openCabinet(id){
    const flag=s.exit-cam;rect(flag,160,4,63,'#b7ac91');poly([[flag+4,161],[flag+27,167],[flag+4,176]],'#ffa34d');
    const bob=s.grounded&&(input.has('right')||input.has('left'))?Math.sin(time*23)*1.5:0;sprite('vix',s.x-cam,s.y+bob,34,24,s.facing<0)
   }else if(id===1){for(const [x,y,c] of [[24,s.player,'#7af2e2'],[479,s.cpu,'#ffa26b']]){rect(x-2,y-24,12,48,'#30293d');rect(x,y-22,8,44,c);rect(x+2,y-18,3,36,'#fff0cb')}
-   s.trail.forEach(([x,y],i)=>{g.globalAlpha=(i+1)/23;rect(x-2,y-2,4,4,'#ffe7a9')});g.globalAlpha=1;rect(s.bx-3,s.by-3,7,7,'#fff4b9');g.font='bold 18px monospace';g.textAlign='center';g.fillStyle='#f9cbab';g.fillText(s.us+'   '+s.them,256,29)
+   s.trail.forEach(([x,y],i)=>{g.globalAlpha=(i+1)/23;rect(x-2,y-2,4,4,'#ffe7a9')});g.globalAlpha=1;rect(s.bx-3,s.by-3,7,7,'#fff4b9');g.font='bold 18px '+focusCanvasFont;g.textAlign='center';g.fillStyle='#f9cbab';g.fillText(s.us+'   '+s.them,256,29)
   }else{for(let j=0;j<35;j++)rect((j*139)%512,(j*47+time*(10+j%13))%256,1,2,'#a59abd');for(const e of s.objects)sprite('drone',e.x,e.y,22,14);for(const b of s.bolts)rect(b.x,b.y,3,8,'#ffa359');for(const b of s.shots){rect(b.x,b.y,3,9,'#97ffff');rect(b.x+1,b.y+8,1,4,'#4dadf8')}
    if(!s.inv||Math.floor(time*12)%2){poly([[s.x+8,s.y+17],[s.x+14,s.y+27+Math.sin(time*30)*3],[s.x+19,s.y+17]],'#ffad62');sprite('ship',s.x,s.y,28,21)}
   }

@@ -43,7 +43,7 @@ function reactorGame({area,hud,done,alive}){
   else{const p={...piece,x:piece.x+(key==='left'?-1:1)};if(fits(p))piece=p}
   if(!ended)paint()
  }
- function tile(x,y,t,flash=false){const a=x*40,b=y*40;g.fillStyle=flash?'#fff':reactorPalette[t];g.fillRect(a+3,b+3,34,34);g.fillStyle='#111b36';g.fillRect(a+6,b+6,28,28);g.fillStyle=reactorPalette[t];g.textAlign='center';g.font='bold 22px monospace';g.fillText(reactorGlyph[t],a+20,b+27)}
+ function tile(x,y,t,flash=false){const a=x*40,b=y*40;g.fillStyle=flash?'#fff':reactorPalette[t];g.fillRect(a+3,b+3,34,34);g.fillStyle='#111b36';g.fillRect(a+6,b+6,28,28);g.fillStyle=reactorPalette[t];g.textAlign='center';g.font='bold 22px '+focusCanvasFont;g.fillText(reactorGlyph[t],a+20,b+27)}
  function paint(){g.fillStyle='#10172e';g.fillRect(0,0,280,440);g.strokeStyle='#29324e';g.lineWidth=1;
   for(let x=0;x<=cols;x++){g.beginPath();g.moveTo(x*40,0);g.lineTo(x*40,440);g.stroke()}
   for(let y=0;y<=rows;y++){g.beginPath();g.moveTo(0,y*40);g.lineTo(280,y*40);g.stroke()}

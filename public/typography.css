@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "Focus Pixel";
+  src: url("pixel.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --focus-font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --focus-font-display: "Focus Pixel", var(--focus-font-text);
+  --focus-card-title-size: clamp(1rem, 1.45vw, 1.28rem);
+}
+
+button, input, select, textarea {
+  font-family: var(--focus-font-text);
+}
+
+.districtCopy h2,
+.cardbody h3,
+.machineCard strong,
+.labCard strong,
+.atlasCard > span > strong {
+  font: 400 var(--focus-card-title-size)/1.25 var(--focus-font-display);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.districtCopy p,
+.atlasCard > span > span {
+  font: .9rem/1.4 var(--focus-font-text);
+}
+
+.districtCardFoot > span,
+.cardbody .category,
+.machineCard small,
+.labCard small,
+.atlasCard small {
+  font: 700 .76rem/1.2 var(--focus-font-text);
+  letter-spacing: .035em;
+}
+
+.districtPlay {
+  font-family: var(--focus-font-text);
+}
+
+.phoenixhome .stageCenter h2 {
+  font-family: var(--focus-font-display);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

@@ -18,7 +18,7 @@ body.districtActive>main{max-width:none;min-height:calc(100dvh - 65px);padding:0
 .districtHeroInner{display:flex;align-items:center;gap:clamp(14px,3vw,33px);padding-block:25px}
 .districtEmblem{display:grid;place-items:center;width:clamp(60px,10vw,120px);aspect-ratio:1;flex:none;border:1px solid var(--district-color);border-radius:18px;background:#181026b8;box-shadow:0 0 18px color-mix(in srgb,var(--district-color) 36%,transparent),inset 0 0 16px #fff2af32}
 .districtEmblem img{width:64%;image-rendering:pixelated;filter:drop-shadow(0 0 7px var(--district-color))}
-.districtHero h1{margin:0 0 10px;font:clamp(27px,4.5vw,61px)/1.21 px,monospace;text-transform:uppercase;text-shadow:2px 3px #230e2d,0 0 22px #000d}
+.districtHero h1{margin:0 0 10px;font:clamp(27px,4.5vw,61px)/1.21 var(--focus-font-display);text-transform:uppercase;text-shadow:2px 3px #230e2d,0 0 22px #000d}
 .districtHero p{margin:0;max-width:520px;font-size:clamp(.94rem,1.5vw,1.22rem);line-height:1.45;color:#fff1f4;text-shadow:0 1px 6px #150c24,0 1px 16px #100b17}
 .districtContent{padding-bottom:40px}
 .districtTools,.districtFilters,.districtExtra{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -35,12 +35,12 @@ body.districtActive>main{max-width:none;min-height:calc(100dvh - 65px);padding:0
 .districtFavorite{position:absolute;top:6px;right:6px;padding:0;min-width:42px;min-height:42px;border-radius:9px;background:#190f27bf;color:#ffd04f;font-size:1.65rem;line-height:1}
 .districtFavorite:hover{background:#391d3e}
 .districtCopy{display:flex;flex-direction:column;flex:1;gap:6px;padding:11px 15px 14px}
-.districtCopy h2{margin:0;font-size:clamp(1rem,1.45vw,1.28rem);line-height:1.25}
-.districtCopy p{margin:0;color:#e6d9e9;line-height:1.4;font-size:.9rem}
+.districtCopy h2{margin:0}
+.districtCopy p{margin:0;color:#e6d9e9;line-height:1.4}
 .districtCardFoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-.districtCardFoot>span{font-size:.76rem;font-weight:700;color:#ffd088;border:1px solid #b77839;border-radius:999px;padding:5px 9px;line-height:1.2}
+.districtCardFoot>span{color:#ffd088;border:1px solid #b77839;border-radius:999px;padding:5px 9px;line-height:1.2}
 .districtPlay{border-radius:8px;padding:7px 12px;min-height:40px;font-weight:800}
-.districtCardSymbol{color:#ffd39d;font:bold clamp(1.6rem,6vw,3.45rem)/1 monospace;text-shadow:0 0 10px #ff751b}
+.districtCardSymbol{color:#ffd39d;font:bold clamp(1.6rem,6vw,3.45rem)/1 var(--focus-font-text);text-shadow:0 0 10px #ff751b}
 .district--cassino .districtCover{background:radial-gradient(ellipse at center,#ae551f,#4d221a);box-shadow:inset 0 0 0 4px #a5653880}
 .districtEmpty:not([hidden]),.districtContent details{padding:15px;border:1px solid #87566f;border-radius:10px;background:#25182e}
 .districtContent details{margin-top:15px}

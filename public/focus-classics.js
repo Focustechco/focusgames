@@ -7,7 +7,7 @@ const focusClassics=[
 ];
 
 function classicLabel(g,text,x,y,color='#fff4dd',size=10){
- g.font='bold '+size+'px monospace';g.textAlign='left';g.fillStyle=color;g.fillText(text,x,y);
+ g.font='bold '+size+'px '+focusCanvasFont;g.textAlign='left';g.fillStyle=color;g.fillText(text,x,y);
 }
 
 function classicScenery({g,rect,poly},theme,offset=0){

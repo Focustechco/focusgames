@@ -122,7 +122,7 @@ function orbitGame({area,hud,done,alive}){
  function loop(ts){if(!alive())return;const dt=last?Math.min((ts-last)/1000,.04):0;last=ts;
  if(!document.hidden&&!audioPanel.open){if(phase==='dock'){if(held)angle+=dt*1.65;dock()}else{pos.x+=vx*dt;pos.y+=vy*dt;if(Math.hypot(pos.x-to.x,pos.y-to.y)<36){hits++;jingle(true);if(hits===6)return done(hits*100+lives*20,'Seis transferências completas com '+lives+' sondas restantes.');from=to;to={x:hits%2?110:442,y:70+(hits*57)%165};phase='dock';angle=hits%2?Math.PI/2:-Math.PI/2;trail=[];dock()}else if(pos.x<0||pos.x>600||pos.y<0||pos.y>300){if(--lives===0)return done(hits*100,'Você completou '+hits+' transferências.',false);phase='dock';trail=[];beep(170);dock()}}}
  g.fillStyle='#101125';g.fillRect(0,0,600,300);for(let j=0;j<90;j++){g.fillStyle=j%5?'#79739c':'#fff2c7';g.fillRect(j*173%599,j*131%299,2,2)}
- planet(from,'#a974dc',25);planet(to,'#f6ad68',28);g.fillStyle='#ffdc9c';g.textAlign='center';g.font='14px monospace';g.fillText('DESTINO',to.x,to.y-40);
+ planet(from,'#a974dc',25);planet(to,'#f6ad68',28);g.fillStyle='#ffdc9c';g.textAlign='center';g.font='14px '+focusCanvasFont;g.fillText('DESTINO',to.x,to.y-40);
  if(phase==='dock'){g.setLineDash([5,7]);g.strokeStyle='#7fffe5';g.beginPath();g.moveTo(pos.x,pos.y);g.lineTo(pos.x-Math.sin(angle)*175,pos.y+Math.cos(angle)*175);g.stroke();g.setLineDash([])}else{trail.push({...pos});if(trail.length>18)trail.shift();g.fillStyle='#6b89a5';trail.forEach(p=>g.fillRect(p.x,p.y,3,3))}
  planet(pos,'#94fce4',6);hud.textContent=hits+'/6 transferências · '+lives+' sondas';frame=requestAnimationFrame(loop)
  }dock();frame=requestAnimationFrame(loop);return ()=>{cancelAnimationFrame(frame);ev.abort()}

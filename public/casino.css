@@ -8,13 +8,13 @@
 .casinoFelt{border-radius:clamp(18px,5.8vw,76px);border:1px solid #da814f;box-shadow:inset 0 0 25px #48180ab3;padding:clamp(16px,3.6vw,44px);background:var(--felt);position:relative}
 .casinoFelt::before{content:"";position:absolute;inset:7px;border:1px dashed #edab7490;border-radius:inherit;pointer-events:none}
 .casinoMarquee{text-align:center}
-.casinoMarquee span{font:bold .85rem monospace;letter-spacing:.2em;color:#ffdeac}
-.casinoMarquee h1{font:clamp(2.1rem,8vw,5rem)/1.12 px,monospace;letter-spacing:.02em;color:#ffd295;margin:10px 0;text-shadow:0 3px #552115,0 0 18px #ff872d70}
+.casinoMarquee span{font:bold .85rem var(--focus-font-text);letter-spacing:.2em;color:#ffdeac}
+.casinoMarquee h1{font:clamp(2.1rem,8vw,5rem)/1.12 var(--focus-font-display);letter-spacing:.02em;color:#ffd295;margin:10px 0;text-shadow:0 3px #552115,0 0 18px #ff872d70}
 .casinoMarquee p{margin:0 0 26px;color:#ffedda}
 .casinoTables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px}
 .casinoSeat{box-shadow:0 5px 10px #43150f9f,inset 0 0 0 3px #3a1e20;border:1px solid #cf8955;border-radius:12px;background:linear-gradient(140deg,#492826,#271a25);display:grid;align-content:start;justify-items:center;gap:9px;text-align:center;padding:17px 11px;color:#fff3e2}
 .casinoSeat:hover{border-color:#ffe0a1;background:#57312e;box-shadow:0 0 18px #ffab5377}
-.casinoSeatIcon{min-width:60px;height:44px;display:grid;place-items:center;color:#ffd3a0;font:bold 1.55rem monospace;border-radius:9px;border:1px solid #986448;background:#271c23}
+.casinoSeatIcon{min-width:60px;height:44px;display:grid;place-items:center;color:#ffd3a0;font:bold 1.55rem var(--focus-font-text);border-radius:9px;border:1px solid #986448;background:#271c23}
 .casinoSeat small{font-size:.85rem;color:#f5dbcf;line-height:1.45}
 .casinoWallet{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:23px}
 .casinoWallet strong,.casinoHeader strong{padding:7px 13px;border-radius:99px;background:#3d1e1d;color:#ffda9c;border:1px solid #e79557;font-variant-numeric:tabular-nums}
@@ -39,7 +39,7 @@
 .casinoHands h3{margin:0 0 8px}
 .casinoHand{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .casinoCentered{justify-content:center}
-.casinoCard{display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:36px;width:clamp(36px,8vw,60px);aspect-ratio:2/3;border:1px solid #ffc082;border-radius:8px;background:#fcf3e0;color:#242026;padding:4px;font:bold clamp(.9rem,3vw,1.2rem) monospace;box-shadow:0 4px 7px #42160b91}
+.casinoCard{display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:36px;width:clamp(36px,8vw,60px);aspect-ratio:2/3;border:1px solid #ffc082;border-radius:8px;background:#fcf3e0;color:#242026;padding:4px;font:bold clamp(.9rem,3vw,1.2rem) var(--focus-font-text);box-shadow:0 4px 7px #42160b91}
 .casinoCard b{align-self:flex-start}
 .casinoCard span{font-size:1.25em}
 .casinoCard.red{color:#a32941}
@@ -51,7 +51,7 @@
 .casinoBet select{min-height:40px;padding:5px;background:#3c1d21;color:#fff5ed;border:1px solid #d89770;border-radius:6px}
 .casinoWheelPointer{position:relative;z-index:2;width:0;margin:auto;border-left:9px solid transparent;border-right:9px solid transparent;border-top:17px solid #ffd574}
 .casinoWheel{position:relative;display:grid;place-items:center;width:min(350px,100%);aspect-ratio:1;margin:-9px auto 11px;border:8px solid #aa6939;box-shadow:0 8px 21px #241410ab,0 0 0 2px #ffd07e,inset 0 0 0 1px #ffc37d;border-radius:50%;transition:transform 1.32s cubic-bezier(.14,.65,.27,1)}
-.casinoWheel span{position:absolute;inset:1% 0 0;text-align:center;transform:rotate(var(--rotation));font:bold clamp(.52rem,1.65vw,.84rem) monospace;color:#fff;pointer-events:none}
+.casinoWheel span{position:absolute;inset:1% 0 0;text-align:center;transform:rotate(var(--rotation));font:bold clamp(.52rem,1.65vw,.84rem) var(--focus-font-text);color:#fff;pointer-events:none}
 .casinoWheel b{z-index:1;display:grid;place-items:center;width:66%;aspect-ratio:1;border:2px solid #eab16f;border-radius:50%;background:radial-gradient(circle,#ad5f2d,#472627 72%);color:#ffdb88;font-size:2rem;box-shadow:inset 0 0 0 8px #301a25}
 .casinoDrawn,.casinoDice{text-align:center}
 .casinoDice span{color:#ffe4b7;font-size:clamp(2.6rem,9vw,5rem);margin:5px}
