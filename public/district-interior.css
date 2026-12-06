@@ -1,0 +1,172 @@
+.district.districtInterior {
+  --interior-accent:#f5d49b;
+  --interior-edge:#a47d50;
+  --interior-scene:url(neon/adventure-castle.webp);
+  --interior-glow:#65ffd624;
+  --interior-glow-mobile:#65ffd627;
+  position:relative;
+  isolation:isolate;
+  background:#100e16;
+  color:#fff3df;
+}
+.interiorScenery {
+  position:absolute;
+  z-index:-1;
+  inset:0 0 auto;
+  height:clamp(590px,64vw,980px);
+  background:
+    linear-gradient(0deg,#100e16,transparent 47%),
+    linear-gradient(90deg,#100b15db 0%,#100b1578 33%,transparent 62%),
+    var(--interior-scene) center 44%/cover;
+}
+.interiorScenery::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 18% 21% at 79% 40%,var(--interior-glow),transparent);
+  animation:interiorGlow 5s ease-in-out infinite alternate;
+}
+@keyframes interiorGlow{from{opacity:.3}to{opacity:1}}
+
+.interiorHall {
+  width:min(100%,1380px);
+  padding-inline:clamp(16px,5vw,66px);
+}
+.interiorIntro {
+  min-height:clamp(255px,32vw,490px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding-block:32px 18px;
+}
+.interiorIntro h1 {
+  max-width:13ch;
+  margin:0;
+  color:var(--interior-accent);
+  font:clamp(2.15rem,5.5vw,5.1rem)/1.08 var(--focus-font-display);
+  text-wrap:balance;
+  text-shadow:0 3px #352021,0 3px 22px #030205;
+}
+.interiorIntro p {
+  max-width:36ch;
+  margin:14px 0 0;
+  color:#fff2de;
+  font-size:clamp(.98rem,1.9vw,1.2rem);
+  text-shadow:0 2px 8px #080609;
+}
+.interiorCatalog {
+  padding:clamp(16px,3vw,29px);
+  background:linear-gradient(125deg,#211a20e8,#14171aef);
+  border:1px solid #986e4b;
+  border-radius:15px;
+  box-shadow:0 14px 25px #100a15a1,inset 0 0 0 3px #7e5a3e42;
+}
+.interiorCatalog>h2 {
+  margin:0;
+  color:var(--interior-accent);
+  font-size:clamp(1.05rem,2.4vw,1.48rem);
+}
+.interiorCatalog .districtTools {margin:12px 0 15px}
+.interiorCatalog .districtFilters button {
+  background:#291e22;
+  border-color:#976941;
+}
+.interiorCatalog .districtFilters button[aria-pressed=true],
+.interiorCatalog .districtPlay {
+  background:linear-gradient(#ffdfa5,#d89b55);
+  border-color:#f9d3a2;
+  color:#2d181b;
+  box-shadow:0 2px 8px #150d0e6b;
+}
+.interiorCatalog .districtGrid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.interiorCatalog .districtCard {
+  background:linear-gradient(#2c2228,#1f1a24);
+  border-color:var(--interior-edge);
+  border-radius:11px;
+  box-shadow:0 5px 12px #0f0a126b,inset 0 0 0 2px #e5ac6733;
+}
+.interiorCatalog .districtCard:hover{border-color:#f5ce94}
+.interiorCatalog .districtCover {aspect-ratio:3;border-color:#a47950}
+.interiorCatalog .districtCopy p {color:#f5e6d2}
+@media(max-width:680px){
+  .interiorScenery {
+    height:640px;
+    background:
+      linear-gradient(0deg,#100e16,transparent 59%),
+      linear-gradient(0deg,#100b1530,#100b1582 82%),
+      var(--interior-scene) 70% top/auto clamp(315px,90vw,510px) no-repeat;
+  }
+  .interiorIntro{min-height:clamp(275px,78vw,375px);justify-content:flex-end}
+  .interiorScenery::after{background:radial-gradient(ellipse 28% 16% at 83% 24%,var(--interior-glow-mobile),transparent)}
+  .interiorCatalog .districtGrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.interiorScenery::after{animation:none}}
+
+.districtInterior.district--trilhas {
+  --interior-scene:url(neon/technology-datacenter.webp);
+  --interior-accent:#c1f9ff;
+  --interior-edge:#3d9db1;
+  --interior-glow:#26d5ff36;
+  --interior-glow-mobile:#26d5ff36;
+  background:#090f1b;
+  color:#eefaff;
+}
+.district--trilhas .interiorScenery {
+  background:
+    linear-gradient(0deg,#090f1b,transparent 49%),
+    linear-gradient(90deg,#06101fed 0%,#08121f6b 38%,transparent 66%),
+    var(--interior-scene) center 43%/cover;
+}
+.district--trilhas .interiorIntro {min-height:clamp(245px,30vw,440px)}
+.district--trilhas .interiorIntro h1 {
+  max-width:16ch;
+  text-shadow:0 3px #081422,0 0 24px #11c4f59c;
+}
+.district--trilhas .interiorIntro p {color:#e3f7ff}
+.district--trilhas .interiorCatalog {
+  background:linear-gradient(145deg,#0c1b29ed,#111329f5);
+  border-color:#427989;
+  box-shadow:0 14px 25px #061011b0,inset 0 0 0 3px #26718536;
+}
+.district--trilhas .interiorCatalog .districtGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.district--trilhas .interiorCatalog .districtCard {
+  background:linear-gradient(#172638,#101827);
+  box-shadow:0 5px 12px #050b163d,inset 0 0 0 2px #45cce81f;
+}
+.district--trilhas .interiorCatalog .districtCard:hover {border-color:var(--interior-accent)}
+.district--trilhas .interiorCatalog .districtCover {border-color:#4695a7}
+.district--trilhas .interiorCatalog .districtCopy p {color:#deeaf2}
+.district--trilhas .interiorCatalog .districtFilters button {
+  background:#132338;
+  border-color:#416b84;
+}
+.district--trilhas .interiorCatalog .districtFilters button[aria-pressed=true],
+.district--trilhas .interiorCatalog .districtPlay {
+  background:linear-gradient(#b4fcff,#52d5ef);
+  border-color:#b5f4ff;
+  color:#091c2b;
+}
+.district--trilhas .interiorCatalog .districtCardFoot>span {
+  color:#bfe8f6;
+  border-color:#548293;
+}
+@media(max-width:1150px){
+  .district--trilhas .interiorCatalog .districtGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:830px){
+  .district--trilhas .interiorCatalog .districtGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .district--trilhas .interiorScenery {
+    background:
+      linear-gradient(0deg,#090f1b,transparent 59%),
+      linear-gradient(0deg,#06132240,#06132288 82%),
+      var(--interior-scene) 62% top/auto clamp(330px,95vw,510px) no-repeat;
+  }
+  .district--trilhas .interiorIntro{min-height:clamp(285px,80vw,370px)}
+}
+@media(max-width:510px){
+  .district--trilhas .interiorCatalog .districtGrid{grid-template-columns:1fr}
+}
