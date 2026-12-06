@@ -10,7 +10,7 @@ const districtArt={
  'Arcade':['arcade','neon/stick.png','Fliperamas, desafios de reflexo e puzzles. Escolha um jogo.'],
  'Conhecimentos':['conhecimentos','neon/book.png','Explore geografia, espaço, robótica, história, filosofia e empreendedorismo.'],
  'Trilhas':['trilhas','neon/cap.png','Pratique tecnologia, produto e negócios com quizzes e desafios.'],
- 'Aventura':['aventura','neon/pad.png','Atravesse o cânion, explore o bosque ou pilote uma nave.'],
+ 'Aventura':['aventura',null,'Atravesse o cânion, explore o bosque ou pilote uma nave.'],
  'Focus Million':['million','neon/cup.png','Nove perguntas contra o relógio. Acerte todas para chegar a 1 milhão de pontos.'],
  'Cassino':['cassino','neon/cup.png','Escolha sua mesa. As fichas são gratuitas e sem valor monetário.']
 };
@@ -50,6 +50,8 @@ function districtPage(pageName){
  const catalog='<div class="districtTools"><div class="districtFilters" aria-label="Filtrar jogos"></div><div class="districtExtra"></div></div><div class="districtGrid"></div><p class="districtEmpty" role="status" hidden></p>';
  if(isCasino){
   main.innerHTML='<section class="district district--casino"><div class="casinoLobby"><div class="casinoFelt"><div class="casinoMarquee"><h1>Cassino</h1><p>Escolha um jogo na mesa</p></div>'+catalog+'<p class="casinoPractice">Fichas gratuitas, sem valor monetário.</p></div></div></section>';
+ }else if(pageName==='Aventura'){
+  main.innerHTML='<section class="district district--aventura"><div class="adventureScenery" aria-hidden="true"></div><div class="districtContent adventureHall"><div class="adventureIntro"><h1>Castelo da Aventura</h1><p>'+subtitle+'</p></div><div class="adventureQuests"><h2>Escolha sua aventura</h2>'+catalog+'</div></div></section>';
  }else{
   const hero=isMillion?millionEntrance(subtitle):
    '<div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+title+'</h1><p>'+subtitle+'</p></div></div></div>';
