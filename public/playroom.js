@@ -8,6 +8,7 @@ const cartridges=[
  ['Feira de Deals','VENDAS','#ffcc6f','Atenda três clientes da feira. Faça até duas perguntas e negocie uma solução com preço e margem suficientes.'],
  ['Mina de Dados','ANÁLISE','#88ebcc','Limpe os registros, selecione os períodos e calcule o crescimento. Depois indique a loja que avançou mais.'],
  ['Órbita Magnética','PRECISÃO','#c5a6ff','Segure o comando para girar ao redor do planeta. Solte quando a mira apontar para o próximo astro. Faça seis transferências com três sondas.']
+, ['Reator Prisma','BLOCOS EM QUEDA','#75e4ea','Mova e gire cápsulas de energia. Ligue três cristais de símbolo igual para descarregar o reator. Use as setas, espaço para soltar ou os botões da máquina.']
 ];
 const packetDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Fortaleza'}).format(new Date()).replaceAll('-','');
 function labGallery(){return '<div class="labShelf">'+cartridges.map(([name,type,color],i)=>'<button class="labCard" style="--lab:'+color+'" onclick="openLab('+i+')"><img src="lab/art'+i+'.png" alt=""><small>'+type+'</small><strong>'+name+'</strong></button>').join('')+'</div>'}
@@ -126,10 +127,10 @@ function orbitGame({area,hud,done,alive}){
  planet(pos,'#94fce4',6);hud.textContent=hits+'/6 transferências · '+lives+' sondas';frame=requestAnimationFrame(loop)
  }dock();frame=requestAnimationFrame(loop);return ()=>{cancelAnimationFrame(frame);ev.abort()}
 }
-const reelNames=[['Esteiras ligadas','Turno encerrado'],['Abrindo o estúdio','Teste interrompido'],['Robô conectado','Circuito fechado'],['Portaria ativada','Acesso comprometido'],['Iniciando o sprint','Sprint encerrado'],['Abrindo o estande','Feira encerrada'],['Abrindo a mina','Lote encerrado'],['Calibrando o ímã','Sondas esgotadas']];
+const reelNames=[['Esteiras ligadas','Turno encerrado'],['Abrindo o estúdio','Teste interrompido'],['Robô conectado','Circuito fechado'],['Portaria ativada','Acesso comprometido'],['Iniciando o sprint','Sprint encerrado'],['Abrindo o estande','Feira encerrada'],['Abrindo a mina','Lote encerrado'],['Calibrando o ímã','Sondas esgotadas'],['Energizando o núcleo','Entrada bloqueada']];
 cartridges.forEach((c,i)=>{
- const root=[60,65,62,55,64,67,59,69][i],steps=[0,4,7,12];
+ const root=[60,65,62,55,64,67,59,69,63][i],steps=[0,4,7,12];
  reelThemes.push(['labFilm',c[2],reelNames[i],steps.map(n=>n+root),[7,3,0,-5].map(n=>n+root),i%2?'sine':'triangle']);
  reelParts.push('<img alt="" class="labFilmArt" src="lab/art'+i+'.png">');
 });
-const gameDrivers=[packetGame,studioGame,bugGame,firewallGame,sprintGame,dealsGame,mineGame,orbitGame];
+const gameDrivers=[packetGame,studioGame,bugGame,firewallGame,sprintGame,dealsGame,mineGame,orbitGame,reactorGame];

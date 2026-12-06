@@ -1,8 +1,9 @@
 const maximum=Object.fromEntries([
+ ...Array.from({length:4},(_,i)=>['robot-'+i,800]),
  ...Array.from({length:4},(_,i)=>['atlas-'+i,600]),
  ...Array.from({length:11},(_,i)=>['quiz-'+i,6]),
  ...Array.from({length:11},(_,i)=>['challenge-'+i,3]),
- ...[0,300,300,600,270,800,300,660].map((n,i)=>['lab-'+i,n]),
+ ...[0,300,300,600,270,800,300,660,36000].map((n,i)=>['lab-'+i,n]),
  ...[600,1000000,1080,1500].map((n,i)=>['cabinet-'+i,n]),
  ...[6,3,3].map((n,i)=>['mini-'+i,n])
 ]);
