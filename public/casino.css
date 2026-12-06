@@ -1,25 +1,123 @@
 .casinoLobby,#casinoDialog{
  --rail:repeating-linear-gradient(4deg,#5b2918 0 6px,#693218 7px 9px,#783819 12px 17px,#8e4623 18px 20px,#673317 21px 24px);
- --felt:radial-gradient(ellipse at 48% 34%,#a54419 0%,#803219 55%,#5b271c 100%);
+ --felt:radial-gradient(ellipse at 48% 34%,#ad4d20 0%,#8a3a1d 55%,#622c20 100%);
  --casino-gold:#ffc780;
  color:#fff2e3;
 }
-.casinoLobby{border-radius:clamp(26px,7vw,94px);padding:clamp(11px,2.8vw,30px);background:var(--rail);border:1px solid #bc7446;box-shadow:0 13px 35px #08030cdc,inset 0 -8px 15px #2c130d9e,inset 0 2px 3px #f49656a8}
-.casinoFelt{border-radius:clamp(18px,5.8vw,76px);border:1px solid #da814f;box-shadow:inset 0 0 25px #48180ab3;padding:clamp(16px,3.6vw,44px);background:var(--felt);position:relative}
-.casinoFelt::before{content:"";position:absolute;inset:7px;border:1px dashed #edab7490;border-radius:inherit;pointer-events:none}
+.district.district--cassino {
+  display:grid;
+  align-items:start;
+  padding:clamp(10px,2.6vw,36px) clamp(10px,3vw,42px) 38px;
+  background:radial-gradient(ellipse at 48% 28%,#3c211e,#170e17 77%);
+}
+.casinoLobby {
+  width:min(1480px,100%);
+  min-height:clamp(555px,53vw,740px);
+  margin:0 auto;
+  display:grid;
+  place-items:center;
+  padding:clamp(30px,6vw,95px) clamp(42px,10vw,142px);
+  border-radius:clamp(26px,7vw,100px);
+  background:#2b1218 url(neon/casino-table.webp) center/100% 100% no-repeat;
+}
+.casinoFelt {
+  width:100%;
+  position:relative;
+  min-width:0;
+}
 .casinoMarquee{text-align:center}
-.casinoMarquee span{font:bold .85rem var(--focus-font-text);letter-spacing:.2em;color:#ffdeac}
-.casinoMarquee h1{font:clamp(2.1rem,8vw,5rem)/1.12 var(--focus-font-display);letter-spacing:.02em;color:#ffd295;margin:10px 0;text-shadow:0 3px #552115,0 0 18px #ff872d70}
-.casinoMarquee p{margin:0 0 26px;color:#ffedda}
-.casinoTables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px}
-.casinoSeat{box-shadow:0 5px 10px #43150f9f,inset 0 0 0 3px #3a1e20;border:1px solid #cf8955;border-radius:12px;background:linear-gradient(140deg,#492826,#271a25);display:grid;align-content:start;justify-items:center;gap:9px;text-align:center;padding:17px 11px;color:#fff3e2}
-.casinoSeat:hover{border-color:#ffe0a1;background:#57312e;box-shadow:0 0 18px #ffab5377}
-.casinoSeatIcon{min-width:60px;height:44px;display:grid;place-items:center;color:#ffd3a0;font:bold 1.55rem var(--focus-font-text);border-radius:9px;border:1px solid #986448;background:#271c23}
-.casinoSeat small{font-size:.85rem;color:#f5dbcf;line-height:1.45}
-.casinoWallet{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:23px}
-.casinoWallet strong,.casinoHeader strong{padding:7px 13px;border-radius:99px;background:#3d1e1d;color:#ffda9c;border:1px solid #e79557;font-variant-numeric:tabular-nums}
-.casinoPractice{margin:9px 0 0;text-align:center;font-size:.86rem;color:#ffe0c0}
-.casinoWallet button:not([hidden]),#casinoDialog button:not(.primary){border:1px solid #d39164;border-radius:8px;background:#381f23;color:#fff4e3;padding:9px 13px;min-height:42px}
+.casinoMarquee h1 {
+  margin:0;
+  color:#fff2d5;
+  font:clamp(2rem,5.9vw,4.9rem)/1.1 var(--focus-font-display);
+  text-transform:uppercase;
+  letter-spacing:-.035em;
+  text-shadow:0 3px #6f2611,0 0 19px #721d11;
+}
+.casinoMarquee p {
+  margin:9px 0 18px;
+  color:#fff6ed;
+  font-weight:650;
+  text-shadow:0 1px 4px #521a12;
+}
+.casinoFelt .districtTools{justify-content:center;margin:0 0 14px}
+.casinoFelt .districtFilters{justify-content:center}
+.casinoFelt .districtFilters button,.casinoFelt .districtExtra button:not([hidden]) {
+  min-height:42px;
+  color:#fff3e6;
+  border:1px solid #ea9d68;
+  background:#3b1d24;
+}
+.casinoFelt .districtFilters button[aria-pressed=true],.casinoFelt .districtPlay {
+  background:linear-gradient(#ffdc94,#f4a34e);
+  color:#311719;
+  border-color:#ffe2a1;
+  box-shadow:0 2px 7px #4b160f88;
+}
+.casinoFelt .districtGrid {
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(8px,1.25vw,17px);
+}
+.casinoFelt .districtCard {
+  background:linear-gradient(152deg,#432328,#241720);
+  border:1px solid #f4bd8a;
+  border-radius:10px;
+  box-shadow:0 7px 13px #46140f96,inset 0 0 0 2px #904b3650;
+}
+.casinoFelt .districtCard:hover{border-color:#fff1c2;box-shadow:0 7px 16px #42130fa9,0 0 9px #ffd08a77}
+.casinoFelt .districtCover{
+  min-height:68px;
+  background:radial-gradient(ellipse at center,#954623,#422022 76%);
+  border-bottom:1px solid #a46650;
+}
+.casinoFelt .districtCardSymbol {
+  font-size:clamp(1.5rem,3vw,2.5rem);
+  color:#ffdead;
+  text-shadow:0 2px 2px #3c1415;
+}
+.casinoFelt .districtFavorite {
+  top:4px;right:4px;
+  min-width:34px;min-height:34px;
+  font-size:1.25rem;
+  background:#2b161ec7;
+}
+.casinoFelt .districtCopy{padding:10px}
+.casinoFelt .districtCopy h2{font-size:clamp(.89rem,1.25vw,1.08rem)}
+.casinoFelt .districtCopy p{color:#f0ded4;font-size:.83rem}
+.casinoFelt .districtCardFoot>span{padding:3px 7px}
+.casinoFelt .districtEmpty {text-align:center;background:#341c24}
+.casinoPractice {
+  margin:16px 0 0;
+  color:#fff1e0;
+  font-size:.86rem;
+  text-align:center;
+  text-shadow:0 1px 4px #521a12;
+}
+.casinoFelt .districtExtra strong,.casinoHeader strong {
+  padding:7px 13px;
+  border-radius:99px;
+  color:#ffda9c;
+  background:#3d1e1d;
+  border:1px solid #e79557;
+  font-variant-numeric:tabular-nums;
+}
+#casinoDialog button:not(.primary){border:1px solid #d39164;border-radius:8px;background:#381f23;color:#fff4e3;padding:9px 13px;min-height:42px}
+@media(max-width:1100px){
+  .casinoLobby {
+    padding:clamp(31px,6vw,74px) clamp(24px,7vw,80px);
+    background:
+      linear-gradient(#641b1230,#501b1660) padding-box,
+      #a04520 url(neon/casino-table.webp) center/auto 155% padding-box no-repeat;
+    border:clamp(9px,1.7vw,20px) solid #63331d;
+    box-shadow:inset 0 0 0 2px #ea9b5f,inset 0 0 28px #602714,0 0 0 1px #bd7846,0 15px 36px #100708;
+  }
+  .casinoFelt .districtGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:690px){
+  .casinoLobby{padding:24px clamp(9px,3vw,26px)}
+  .casinoFelt .districtGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:365px){.casinoFelt .districtGrid{grid-template-columns:1fr}}
 #casinoDialog{width:min(790px,96vw);max-height:calc(100dvh - 14px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #cb804c;border-radius:16px;background:var(--rail)}
 #casinoDialog::backdrop{background:#07040be6}
 .casinoHeader,.casinoHeader>div{display:flex;align-items:center;justify-content:space-between;gap:9px}
@@ -58,5 +156,5 @@
 .casinoResult:not(:empty),.casinoLeave:not(:empty){margin-top:12px;padding:11px;border-radius:8px;background:#361e23;color:#fff1d9;border-left:3px solid #ffc489}
 .casinoLeave p{margin:0 0 7px}
 .casinoLeave button{margin-right:7px}
-@media(max-width:440px){.casinoTables{grid-template-columns:1fr 1fr}.casinoSeat{padding:11px 8px}.casinoSeat strong{font-size:.92rem}.casinoSeat small{font-size:.76rem}.casinoHeader strong{padding:5px;font-size:.83rem}.casinoBoard .casinoHands{grid-template-columns:1fr}}
+@media(max-width:440px){.casinoHeader strong{padding:5px;font-size:.83rem}.casinoBoard .casinoHands{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.casinoWheel{transition:none}}

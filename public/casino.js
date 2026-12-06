@@ -52,17 +52,6 @@ function casinoRoulettePayout(wager,number,bet){
  if(bet.kind==='red'||bet.kind==='black')return casinoColor(number)===bet.kind?2*wager:0;
  return number%2===Number(bet.kind==='odd')?2*wager:0
 }
-function casinoPage(){
- main.innerHTML='<section class="casinoLobby"><div class="casinoFelt"><div class="casinoMarquee"><span>FOCUS GAMES</span><h1>CASSINO</h1><p>Escolha uma mesa</p></div><div class="casinoTables"></div><div class="casinoWallet"><strong data-casino-balance></strong><button data-casino-refill>Repor 1.000 fichas</button></div><p class="casinoPractice">Fichas de jogo gratuitas, sem valor monetário.</p></div></section>';
- const tables=main.querySelector('.casinoTables');
- casinoGames.forEach(([name,icon,desc],i)=>{
-  const b=document.createElement('button');b.type='button';b.className='casinoSeat';b.innerHTML='<span class="casinoSeatIcon" aria-hidden="true">'+icon+'</span><strong>'+name+'</strong><small>'+desc+'</small>';b.onclick=()=>casinoOpen(i);tables.append(b)
- });
- const refill=main.querySelector('[data-casino-refill]');
- refill.onclick=()=>{casinoSave(1000);refill.hidden=true};
- refill.hidden=casinoChips>=10;
- casinoSave(casinoChips)
-}
 function casinoOpen(index){
  const dlg=document.getElementById('casinoDialog');
  casinoSession={index,wager:10,round:null,section:dlg.querySelector('.casinoBoard'),result:''};

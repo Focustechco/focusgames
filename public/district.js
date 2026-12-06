@@ -41,16 +41,20 @@ function districtCatalog(pageName){
   return millionTopics.map(([title,type],i)=>districtGame('million-'+i,title,type==='geral'?'Conhecimentos gerais':'Tecnologia','Dispute nove perguntas com ajudas e prêmios progressivos.',districtCovers[type][indexes[type]++],()=>millionStart(i)))
  }
  const filters=['Cartas','Roleta','Cartas','Cartas','Dados'];
- const glyphs=['A ♠','◎','9 ♦','K ♣','⚄ ⚁'];
- return casinoGames.map(([title,,desc],i)=>districtGame('casino-'+i,title,filters[i],desc,null,()=>casinoOpen(i),glyphs[i]))
+ return casinoGames.map(([title,icon,desc],i)=>districtGame('casino-'+i,title,filters[i],desc,null,()=>casinoOpen(i),icon))
 }
 function districtPage(pageName){
  const [theme,icon,subtitle]=districtArt[pageName],games=districtCatalog(pageName);
  const title=districtTitle[pageName]||pageName;
- const isMillion=pageName==='Focus Million';
- const hero=isMillion?millionEntrance(subtitle):
-  '<div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+title+'</h1><p>'+subtitle+'</p></div></div></div>';
- main.innerHTML='<section class="district district--'+theme+'">'+hero+'<div class="districtContent">'+(isMillion?'<h2 class="millionCategories" id="millionThemesHeading" tabindex="-1">Escolha o tema</h2>':'')+'<div class="districtTools"><div class="districtFilters" aria-label="Filtrar jogos"></div><div class="districtExtra"></div></div><div class="districtGrid"></div><p class="districtEmpty" role="status" hidden></p></div></section>';
+ const isMillion=pageName==='Focus Million',isCasino=pageName==='Cassino';
+ const catalog='<div class="districtTools"><div class="districtFilters" aria-label="Filtrar jogos"></div><div class="districtExtra"></div></div><div class="districtGrid"></div><p class="districtEmpty" role="status" hidden></p>';
+ if(isCasino){
+  main.innerHTML='<section class="district district--casino"><div class="casinoLobby"><div class="casinoFelt"><div class="casinoMarquee"><h1>Cassino</h1><p>Escolha um jogo na mesa</p></div>'+catalog+'<p class="casinoPractice">Fichas gratuitas, sem valor monetário.</p></div></div></section>';
+ }else{
+  const hero=isMillion?millionEntrance(subtitle):
+   '<div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+title+'</h1><p>'+subtitle+'</p></div></div></div>';
+  main.innerHTML='<section class="district district--'+theme+'">'+hero+'<div class="districtContent">'+(isMillion?'<h2 class="millionCategories" id="millionThemesHeading" tabindex="-1">Escolha o tema</h2>':'')+catalog+'</div></section>';
+ }
  if(isMillion)main.querySelector('.millionEnter').onclick=()=>{
   const themes=main.querySelector('#millionThemesHeading');
   themes.focus({preventScroll:true});
@@ -103,7 +107,7 @@ function districtPage(pageName){
   b.onclick=()=>{selected=genre;districtFilters.set(pageName,genre);draw()};
   tabs.append(b)
  }
- if(pageName==='Cassino'){
+ if(isCasino){
   toolbar.innerHTML='<strong data-casino-balance></strong><button class="small" data-casino-refill>Repor 1.000 fichas</button>';
   const b=toolbar.querySelector('[data-casino-refill]');b.hidden=casinoChips>=10;b.onclick=()=>{casinoSave(1000);b.hidden=true};casinoSave(casinoChips)
  }
