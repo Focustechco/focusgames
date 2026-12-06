@@ -100,7 +100,8 @@ async function openGeo(preferred){
  function complete(){
   const r=current,p=readWorld(id),s=worldStats(id),hits=r.answers.filter(a=>a.ok).length,dailyBefore=s.runs.filter(a=>a.day===worldDay()).reduce((n,a)=>n+a.hits,0),bonus=dailyBefore<5&&dailyBefore+hits>=5?40:0;
   const run={id:r.id,cat:r.cat,mode:r.mode,stage:r.stage,hits,total:r.deck.length,combo:r.maxCombo,xp:r.xp+bonus,day:worldDay(),time:Date.now(),answers:r.answers,pending:!!id};
-  p.runs??=[];if(!p.runs.some(v=>v.id===run.id))p.runs.unshift(run);p.draft={value:null,updated:Math.max(Date.now(),(p.draft?.updated||0)+1),dirty:true};worldSave(id,p);flushWorld(id);
+  const missionBefore=missionModel(id).earned;
+  p.runs??=[];if(!p.runs.some(v=>v.id===run.id))p.runs.unshift(run);p.draft={value:null,updated:Math.max(Date.now(),(p.draft?.updated||0)+1),dirty:true};worldSave(id,p);flushWorld(id);missionUpdate(missionBefore,id);
   if(r.mode!=='review'){const legacy=[0,2,1].indexOf(r.cat);if(legacy>=0)recordGame('atlas-'+legacy,Math.round(hits/r.deck.length*6)*100)}
   sync();current=null;resetPage('Expedição concluída',menu);
   body.innerHTML='<div class="worldResult"><small>'+esc(worldCats[r.cat])+'</small><h2>'+hits+' / '+r.deck.length+' acertos</h2><b>'+('★'.repeat(stars(hits/r.deck.length))+'☆'.repeat(3-stars(hits/r.deck.length)))+'</b><p>'+hits*100+' pontos · +'+run.xp+' XP · combo máximo '+run.combo+'</p>'+(bonus?'<p>Missão diária cumprida · +40 XP incluídos</p>':'')+(r.stage!==null?'<p>'+(hits/r.deck.length>=.6?'Fase concluída!':'Acerte 60% para liberar a próxima fase.')+'</p>':'')+'</div>';body.append(btn('Voltar à Geografia Mundial',menu,'primary'),btn('Revisar desempenho',statsPage))

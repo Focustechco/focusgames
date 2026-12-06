@@ -1,0 +1,30 @@
+.missionHero{padding:clamp(18px,4vw,38px);border:1px solid #ba7651;border-radius:16px;background:radial-gradient(ellipse at top right,#74434099,transparent 60%),linear-gradient(115deg,#271935,#17162d);box-shadow:0 0 25px #cc642532}
+.missionHero>p:first-child{margin:0;color:#ffbd7b;font:bold .82rem monospace;letter-spacing:.1em}
+.missionHero h1{font:clamp(1.55rem,4.6vw,3.1rem)/1.2 px,monospace;margin:12px 0}
+.missionHero p{color:#e8dbe9}
+.missionOverview,.missionTabs,.missionTools,.missionTrack>header{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.missionOverview strong{padding:8px 12px;border-radius:9px;border:1px solid #816087;background:#392541;color:#ffe2c4}
+.missionTools{justify-content:space-between;margin:15px 0}
+.missionTools label{display:flex;align-items:center;gap:9px}
+.missionTabs button,.missionTools select{background:#201835;color:#f7eaff;border:1px solid #6b5786;padding:9px 12px;min-height:42px;border-radius:8px}
+.missionTabs [aria-pressed=true]{border-color:#ffbe80;color:#ffe7cb;background:#583444}
+.missionList{display:grid;gap:13px}
+.missionTrack{padding:clamp(10px,2vw,18px);background:#151325;border:1px solid #55435e;border-radius:13px}
+.missionTrack>header{position:static;justify-content:space-between;margin-bottom:11px;padding:0 0 10px;border-bottom:1px solid #4e3a61;background:transparent;box-shadow:none}
+.missionTrack h2{font-size:1.25rem;margin:0 0 5px;color:var(--mission-color)}
+.missionTrack header p{margin:0;color:#ead9e6;font-size:.92rem}
+.missionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.missionCard{display:grid;align-content:start;gap:8px;padding:14px;border:1px solid #655173;border-radius:10px;background:#211a37;color:#f4e7f8}
+.missionCard[data-stage=active],.missionCard[data-stage=complete]{border-color:var(--mission-color);box-shadow:inset 0 0 10px #ffffff0c}
+.missionCard[data-stage=locked]{background:#19172a;color:#d7cde4}
+.missionCard h3,.missionCard p{margin:0}
+.missionCard p{line-height:1.45}
+.missionCard small,.missionSkill{color:var(--mission-color)}
+.missionCard progress{width:100%;accent-color:var(--mission-color)}
+.missionCard>span,.missionSkill{font-size:.87rem}
+.missionCard button{justify-self:start}
+.missionMedal{display:grid;place-items:center;width:52px;aspect-ratio:1;border-radius:14px;border:1px solid currentColor;color:var(--mission-color);font:700 1.7rem monospace;background:#3a2849}
+.missionCard[data-stage=locked] .missionMedal{color:#aa9cae;background:#262134}
+#missionToast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:1000;width:max-content;max-width:calc(100vw - 24px);padding:11px 16px;border:1px solid #ffc881;border-radius:10px;background:#36203b;color:#ffe4c2;box-shadow:0 4px 25px #130b1b;font-weight:700;pointer-events:none}
+#missionToast[hidden]{display:none}
+@media(max-width:660px){.missionGrid{grid-template-columns:1fr}.missionTools label{flex:1}.missionTools select{flex:1}}

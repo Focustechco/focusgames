@@ -32,6 +32,24 @@ export default {async fetch(req,env){
  const db=env.DB,user=req.headers.get('oai-authenticated-user-id');
  if(req.method==='POST'&&(req.headers.get('Origin')!==url.origin||!req.headers.get('content-type')?.startsWith('application/json')))return json({error:'Solicitação inválida.'},403);
  const me=async()=>user?await db.prepare('SELECT public_id AS id,nickname FROM players WHERE owner=?').bind(user).first():null;
+ if(path==='/api/missions'&&req.method==='GET'){
+  const player=(await me())?.id;if(!player)return json({error:'Entre com um perfil de jogador.'},401);
+  const [records,cards,atlas]=await Promise.all([
+   db.prepare('SELECT game,score FROM records WHERE player=?').bind(player).all(),
+   db.prepare('SELECT table_id FROM mission_casino_tables WHERE player=?').bind(player).all(),
+   db.prepare(`SELECT DISTINCT json_extract(payload,'$.cat') AS cat, CASE WHEN json_extract(payload,'$.mode')='campaign' THEN json_extract(payload,'$.stage') END AS stage, json_extract(payload,'$.hits')>=3 AS enough FROM world_runs WHERE player=? AND json_extract(payload,'$.mode')!='review' AND json_extract(payload,'$.hits')*5>=json_extract(payload,'$.total')*3`).bind(player).all()
+  ]);
+  const geoTopics=[...new Set(atlas.results.filter(r=>r.enough).map(r=>r.cat))];
+  const geoPhases=[...new Set(atlas.results.filter(r=>Number.isInteger(r.stage)).map(r=>r.stage))];
+  return json({records:records.results,casino:cards.results.map(r=>r.table_id),geoTopics,geoPhases})
+ }
+ if(path==='/api/missions/casino'&&req.method==='POST'){
+  const player=(await me())?.id;if(!player)return json({error:'Entre com um perfil de jogador.'},401);
+  const body=await req.json();if(body.player!==player)return json({error:'Perfil diferente da partida.'},403);
+  if(!Number.isInteger(body.table)||body.table<0||body.table>4)return json({error:'Mesa inválida.'},400);
+  await db.prepare('INSERT OR IGNORE INTO mission_casino_tables(player,table_id) VALUES(?,?)').bind(player,body.table).run();
+  return json({saved:true})
+ }
  if(path==='/api/world/board' && req.method==='GET'){
   const now=new Date(Date.now()-3*3600000);now.setUTCHours(0,0,0,0);now.setUTCDate(now.getUTCDate()-(now.getUTCDay()+6)%7);
   const since=url.searchParams.get('week')==='1'?now.getTime()+3*3600000:0;

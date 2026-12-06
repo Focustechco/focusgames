@@ -21,17 +21,18 @@ const parkZones=[
  ['Distrito de Progresso e Ranking','Placares',1362,371,221,202],
  ['Distrito Arcade','Arcade',465,550,273,210],
  ['Distrito Cassino','Cassino',932,553,362,207],
- ['Missão em destaque','Trilhas',20,820,367,83],
+ ['Missão em destaque','Missões',20,820,367,83],
  ['Explorar distritos','Explorar',1154,848,159,52],
- ['Missões','Trilhas',1320,848,162,52],
- ['Conquistas','Progresso',1490,848,172,52]
+ ['Missões','Missões',1320,848,162,52],
+ ['Conquistas','Conquistas',1490,848,172,52]
 ];
 const parkDirectory=[
  ['Central de jogos','Painel Central'],['Tecnologia e trilhas','Trilhas'],['Arcade','Arcade'],
  ['Conhecimentos','Conhecimentos'],['Focus Million','Focus Million'],['Cassino','Cassino'],
- ['Aventura','Aventura'],['Meu progresso','Progresso'],['Ranking','Ranking']
+ ['Aventura','Aventura'],['Meu progresso','Progresso'],['Ranking','Ranking'],['Missões','Missões'],['Conquistas','Conquistas']
 ];
 function parkAction(target){
+ if(target==='Missões'||target==='Conquistas'){openMissions(target==='Conquistas'?'badges':'missions');return}
  if(target==='Áudio'){openAudio();return}
  if(target==='Explorar'||target==='Placares'){parkOpenDirectory(target);return}
  page(target);
@@ -56,7 +57,7 @@ function parkPage(){
  parkWire(main)
 }
 function parkOpenDirectory(kind){
- const dialog=document.getElementById('parkDirectory'),links=kind==='Placares'?parkDirectory.slice(-2):parkDirectory;
+ const dialog=document.getElementById('parkDirectory'),links=kind==='Placares'?parkDirectory.filter(([_,target])=>target==='Progresso'||target==='Ranking'):parkDirectory;
  dialog.querySelector('h2').textContent=kind==='Placares'?'Progresso e ranking':'Explorar o parque';
  dialog.querySelector('.parkDirectoryIntro').textContent=kind==='Placares'?'Sua experiência atual: '+points().toLocaleString('pt-BR')+' XP.':'Escolha um distrito para ver seus jogos.';
  dialog.querySelector('.parkDestinations').innerHTML=parkLinks(links);

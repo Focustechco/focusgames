@@ -8,7 +8,7 @@ async function rankAPI(path,data){
 function applyProfile(profile){
  rankProfile=profile;const avatar=document.querySelector('.avatar');
  if(avatar){avatar.textContent=profile?profile.nickname.slice(0,2).toUpperCase():'P1';avatar.title=profile?profile.nickname:'Perfil de jogador'}
- sync();
+ sync();missionFlush(profile?.id);missionRefresh(profile?.id);
 }
 function rankKey(id){return 'focus-ranking-pending-'+id}
 function pendingFor(id){try{return JSON.parse(localStorage.getItem(rankKey(id)))||{}}catch{return {}}}
@@ -20,7 +20,7 @@ async function syncScores(profile){
  }
 }
 async function recordGame(game,score){
- const profile=rankProfile;if(!profile)return;
+ const profile=rankProfile;missionRecord(game,score,profile?.id);if(!profile)return;
  try{const pending=pendingFor(profile.id);pending[game]=Math.max(pending[game]??0,score);localStorage.setItem(rankKey(profile.id),JSON.stringify(pending));await syncScores(profile)}catch{ /* Retry saved scores on the next ranking visit or connection. */ }
 }
 window.addEventListener('online',()=>syncScores(rankProfile).catch(()=>{}));

@@ -94,7 +94,7 @@ function casinoCards(hand,hidden=-1,held=null){
 function casinoFinish(text,payout){
  const s=casinoSession,r=s.round;
  if(r.done)return;
- r.done=true;r.animating=false;s.result=text;
+ r.done=true;r.animating=false;s.result=text;missionCasinoRound(s.index);
  if(payout)casinoSave(casinoChips+payout);
  if(payout>r.wager)jingle(true);else if(payout<r.wager)jingle(false);else beep(420);
  casinoDraw('result')
