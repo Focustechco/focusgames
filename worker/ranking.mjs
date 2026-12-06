@@ -1,9 +1,21 @@
 const maximum=Object.fromEntries([
  ...Array.from({length:11},(_,i)=>['quiz-'+i,6]),
  ...Array.from({length:11},(_,i)=>['challenge-'+i,3]),
+ ...[0,300,300,600,270,800,300,660].map((n,i)=>['lab-'+i,n]),
  ...[600,1000000,1080,1500].map((n,i)=>['cabinet-'+i,n]),
  ...[6,3,3].map((n,i)=>['mini-'+i,n])
 ]);
+function scoreLimit(game){
+ if(typeof game!=='string')return -1;
+ if(/^packet-20[0-9]{6}$/.test(game)){
+  const day=game.slice(7),now=Date.now();
+  for(let offset=0;offset<=7;offset++){
+   const allowed=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Fortaleza'}).format(now-offset*86400000).replaceAll('-','');
+   if(day===allowed)return 12999999;
+  }
+ }
+ return maximum[game]??-1;
+}
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
 export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;
@@ -25,12 +37,12 @@ export default {async fetch(req,env){
  if(path==='/api/score'&&req.method==='POST'){
   const profile=await me();if(!profile)return json({error:'Crie seu perfil de jogador.'},401);
   const {player,game,score}=await req.json();if(player!==profile.id)return json({error:'Perfil diferente da partida.'},403);
-  if(!Object.hasOwn(maximum,game)||!Number.isInteger(score)||score<0||score>maximum[game])return json({error:'Pontuação inválida.'},400);
+  if(!Number.isInteger(score)||score<0||!Number.isInteger(scoreLimit(game))||score>scoreLimit(game))return json({error:'Pontuação inválida.'},400);
   await db.prepare('INSERT INTO records(player,game,score) VALUES(?,?,?) ON CONFLICT(player,game) DO UPDATE SET score=excluded.score WHERE excluded.score>records.score').bind(player,game,score).run();return json({saved:true})
  }
  if(path==='/api/ranking'&&req.method==='GET'){
-  const game=url.searchParams.get('game')||'all';if(game!=='all'&&!Object.hasOwn(maximum,game))return json({error:'Jogo inválido.'},400);
-  const general=game==='all',base=general?'SELECT player,COUNT(*) AS value FROM records WHERE score>0 GROUP BY player':'SELECT player,score AS value FROM records WHERE game=?';
+  const game=url.searchParams.get('game')||'all';if(game!=='all'&&!(scoreLimit(game)>=0))return json({error:'Jogo inválido.'},400);
+  const general=game==='all',base=general?"SELECT player,COUNT(DISTINCT CASE WHEN game LIKE 'packet-%' THEN 'daily-packets' ELSE game END) AS value FROM records WHERE score>0 GROUP BY player":'SELECT player,score AS value FROM records WHERE game=?';
   const sql='WITH scores AS ('+base+'), positions AS (SELECT player,value,RANK() OVER (ORDER BY value DESC) AS place FROM scores) SELECT p.public_id AS id,p.nickname,s.value,s.place FROM positions s JOIN players p ON p.public_id=s.player ';
   const profile=await me();const query=(suffix,args=[])=>db.prepare(sql+suffix).bind(...(general?[]:[game]),...args);
   const rows=(await query('ORDER BY s.place,p.nickname LIMIT 100').all()).results;

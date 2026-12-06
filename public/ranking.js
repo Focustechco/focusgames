@@ -29,8 +29,8 @@ function gameGroup(label,entries,prefix){
 }
 function rankingPage(){
  main.innerHTML=heading('Ranking dos jogadores')+'<section class="rankProfile panel" id="rankProfileBox" aria-live="polite">Carregando perfil…</section><section class="rankPanel"><div class="rankHead"><div><small>PLACAR DO FLIPERAMA</small><h2>Classificação</h2></div><label>Filtrar por jogo<select id="rankFilter"></select></label></div><p id="rankRule"></p><div id="rankRows" aria-live="polite"></div><button class="small" id="rankRefresh">Atualizar ranking</button></section>';
- const select=document.getElementById('rankFilter');select.append(new Option('Geral · jogos pontuados','all'),gameGroup('Máquinas de arcade',machines.map(m=>m.title),'cabinet-'),gameGroup('Minijogos',arcade.map(m=>m[0]),'mini-'),gameGroup('Quizzes',tracks.map(m=>m[0]),'quiz-'),gameGroup('Desafios',tracks.map(m=>m[0]),'challenge-'));
- select.value=rankGame;select.onchange=()=>{rankGame=select.value;loadBoard()};rankRefresh.onclick=()=>{loadBoard();loadRankProfile()};loadRankProfile();loadBoard();
+ const select=document.getElementById('rankFilter');select.append(new Option('Geral · jogos pontuados','all'),gameGroup('Máquinas de arcade',machines.map(m=>m.title),'cabinet-'),gameGroup('Oficina de jogos',cartridges.map(c=>c[0]),'lab-'),gameGroup('Minijogos',arcade.map(m=>m[0]),'mini-'),gameGroup('Quizzes',tracks.map(m=>m[0]),'quiz-'),gameGroup('Desafios',tracks.map(m=>m[0]),'challenge-'));
+ select.querySelector('[value="lab-0"]').value="packet-"+packetDay();select.value=rankGame;select.onchange=()=>{rankGame=select.value;loadBoard()};rankRefresh.onclick=()=>{loadBoard();loadRankProfile()};loadRankProfile();loadBoard();
 }
 async function loadRankProfile(){
  const box=document.getElementById('rankProfileBox');if(!box)return;
@@ -45,14 +45,14 @@ async function loadRankProfile(){
 }
 async function loadBoard(){
  const target=document.getElementById('rankRows');if(!target)return;
- const serial=++boardRequest,filter=rankGame,general=filter==='all';
- rankRule.textContent=general?'Cada jogo com pontuação positiva conta uma vez. Empates dividem a posição.':'Vale o melhor resultado de cada jogador. Empates dividem a posição.';
+ const serial=++boardRequest,filter=rankGame,general=filter==='all',daily=filter.startsWith('packet-');
+ rankRule.textContent=general?'Cada jogo com pontuação positiva conta uma vez. Empates dividem a posição.':daily?'Mapa de hoje: mais entregas corretas e, em seguida, menor espera acumulada.':'Vale o melhor resultado de cada jogador. Empates dividem a posição.';
  target.textContent='Consultando placar…';
  try{const {rows,own}=await rankAPI('ranking?game='+encodeURIComponent(filter));if(!target.isConnected||serial!==boardRequest)return;
  if(!rows.length){target.innerHTML='<div class="rankEmpty"><img src="neon/cup.png" alt=""><h3>O primeiro lugar está livre</h3><p>Crie seu perfil e termine uma partida para entrar no placar.</p></div>';return}
- const table=document.createElement('table');const unit=general?'Jogos':filter.startsWith('quiz-')?'Acertos':filter.startsWith('challenge-')?'Etapas':'Pontos';
+ const table=document.createElement('table');const unit=daily?'Entregas · espera':general?'Jogos':filter.startsWith('quiz-')?'Acertos':filter.startsWith('challenge-')?'Etapas':'Pontos';
  table.innerHTML='<thead><tr><th>Posição</th><th>Jogador</th><th>'+unit+'</th></tr></thead><tbody></tbody>';const body=table.tBodies[0];
- for(const entry of rows.concat(own&&!rows.some(row=>row.id===own.id)?[own]:[])){const tr=body.insertRow(),mine=entry.id===own?.id;if(mine)tr.classList.add('rankMine');for(const v of ['#'+entry.place,entry.nickname+(mine?' · você':''),entry.value])tr.insertCell().textContent=v}
+ for(const entry of rows.concat(own&&!rows.some(row=>row.id===own.id)?[own]:[])){const tr=body.insertRow(),mine=entry.id===own?.id;if(mine)tr.classList.add('rankMine');for(const v of ['#'+entry.place,entry.nickname+(mine?' · você':''),(daily?(Math.floor(entry.value/1000000)+' · '+(entry.value?((999999-entry.value%1000000)/1000).toFixed(1)+' s':'—')):entry.value)])tr.insertCell().textContent=v}
  target.replaceChildren(table)
  }catch(err){if(target.isConnected&&serial===boardRequest)target.textContent=err.message}
 }
