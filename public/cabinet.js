@@ -5,8 +5,8 @@ const machines=[
  {title:'Esquadrão Aurora',type:'NAVE',goal:'Pilote a nave azul e elimine três esquadrões antes de perder os três escudos.',keys:'← e → para pilotar. Segure espaço para disparar.',buttons:[['left','◀'],['fire','Disparar'],['right','▶']]},
  {title:'Lume no Bosque',type:'PLATAFORMA',goal:'Guie a raposinha até o farol. Salte entre as clareiras e recolha âmbar pelo caminho.',keys:'← e → para correr. Espaço ou ↑ para saltar. Salte de novo no ar para alcançar as copas.',buttons:[['left','◀'],['jump','Saltar'],['right','▶']]}
 ];
-function cabinetGallery(){
- return '<div class="machineShelf">'+machines.map((m,i)=>'<button class="machineCard" onclick="openCabinet('+i+')"><img src="cabinet/cover'+i+'.png" alt=""><span><small>'+m.type+'</small><strong>'+m.title+'</strong></span></button>').join('')+'</div>';
+function cabinetGallery(indices=machines.map((_,i)=>i)){
+ return '<div class="machineShelf">'+indices.map(i=>{const m=machines[i];return '<button class="machineCard" onclick="openCabinet('+i+')"><img src="cabinet/cover'+i+'.png" alt=""><span><small>'+m.type+'</small><strong>'+m.title+'</strong></span></button>'}).join('')+'</div>';
 }
 const cabinetArt={};
 for(const name of ['rover','vix','ship','drone',...machines.flatMap((_,i)=>['sky'+i,'mid'+i])]){
