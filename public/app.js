@@ -32,4 +32,13 @@ function echoPick(n){if(!ready)return;beep(300+n*120);if(n!==seq[pos++]){recordG
 const patterns=[['0 · 1 · 0 · 1 · ?',0],['1 · 1 · 0 · 1 · 1 · ?',0],['0 · 0 · 1 · 0 · 0 · ?',1]];function binary(k){show('<div class="meta">ROTA BINÁRIA • '+(k+1)+'/3</div><h2>'+patterns[k][0]+'</h2><p>Qual bit completa o padrão?</p>'+[0,1].map(n=>btn(n,'bit('+k+','+n+')')).join('')+'<p id="feedback" aria-live="polite"></p>')}
 function bit(k,n){if(n!==patterns[k][1]){miniReel(2,'retry',()=>{binary(k);feedback.textContent='Observe o bloco de sinais que se repete.'},'Recalculando a rota');return}beep(600);if(k===2)finish('a2','Você decifrou todos os padrões.');else binary(k+1)}
 rankAPI('player').then(r=>applyProfile(r.profile)).catch(()=>{});
-page(new URLSearchParams(location.search).has('ranking')?'Ranking':'Central')
+const rankReturn = new URLSearchParams(location.search).has('ranking');
+const welcomeGate = document.getElementById('welcomeGate');
+page(rankReturn ? 'Ranking' : 'Central');
+welcomeGate.hidden = rankReturn;
+document.getElementById('welcomePlay').addEventListener('click', () => {
+  welcomeGate.hidden = true;
+  const heading = document.querySelector('main h1');
+  heading.tabIndex = -1;
+  heading.focus({preventScroll: true});
+});
