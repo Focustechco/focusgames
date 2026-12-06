@@ -2,7 +2,7 @@ let attempt;
 function quiz(track){
  reset();attempt={track,index:0,score:0,answers:[],elapsed:0,started:performance.now()};renderCase();clock=setInterval(updateTime,250);
 }
-function quizBanner(i){return '<div class="quizbanner" style="--poster:url(sector'+i+'.png)"><div class="category">QUIZ DE CENÁRIOS</div><strong>'+tracks[i][0]+'</strong></div>'}
+function quizBanner(i){return '<div class="quizbanner" style="--poster:url(neon/track'+i+'.webp)"><div class="category">QUIZ DE CENÁRIOS</div><strong>'+tracks[i][0]+'</strong></div>'}
 function quizView(html){show(html);modal.classList.add('quizmode');modal.scrollTop=0}
 function renderCase(){
  const {track,index}=attempt,q=cases[track][index],total=cases[track].length;
