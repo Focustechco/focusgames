@@ -9,7 +9,7 @@ function tone(bus,hz,when,length,volume,type){
 }
 function toHz(note){return 440*Math.pow(2,(note-69)/12)}
 function musicTick(){
- if(engine.state!=='running')return;
+ if(engine.state!=='running'||engine.currentTime<phraseUntil)return;
  if(nextBeat<engine.currentTime)nextBeat=engine.currentTime+.015;
  while(nextBeat<engine.currentTime+.14){
   let n=melody[beat%32];if(n)tone(musicBus,toHz(n),nextBeat,.16,.035,'square');

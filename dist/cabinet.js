@@ -30,7 +30,7 @@ function openCabinet(id){
  function burst(x,y,color,count=12){for(let i=0;i<count;i++)particles.push({x,y,vx:(Math.random()-.5)*95,vy:(Math.random()-.7)*90,life:.22+Math.random()*.3,color})}
  function diamond(x,y,r,c){poly([[x,y-r],[x+r*.7,y],[x,y+r],[x-r*.7,y]],c);rect(x-1,y-r/2,2,3,'#ffefad')}
  function indicate(title,desc,label,action){over.hidden=false;over.querySelector('h3').textContent=title;over.querySelector('p').textContent=desc;const b=over.querySelector('button');b.textContent=label;b.onclick=action;b.focus({preventScroll:true})}
- function end(win){phase='over';input.clear();if(score>record){record=score;try{localStorage.setItem('fg-machine-'+id,record)}catch{}}jingle(win);indicate(win?'Missão cumprida!':'Fim de partida',score+' pontos · Recorde pessoal: '+record,'Jogar novamente',start)}
+ function end(win){phase='over';input.clear();if(score>record){record=score;try{localStorage.setItem('fg-machine-'+id,record)}catch{}}const result=()=>indicate(win?'Missão cumprida!':'Fim de partida',score+' pontos · Recorde pessoal: '+record,'Jogar novamente',start);if(win){jingle(true);result()}else{arcadeReel(canvas.parentElement,id,'loss',result)}}
  function pause(){if(phase!=='play')return;phase='paused';input.clear();indicate('Partida pausada',m.keys,'Continuar',()=>{phase='play';over.hidden=true;last=0;canvas.focus()})}
  function jump(){
   if(phase!=='play'||(id!==0&&id!==3))return;const s=sim;
@@ -45,8 +45,10 @@ function openCabinet(id){
  on(window,'keydown',e=>{if(!rig.open||audioPanel.open)return;if(e.code==='KeyP'){pause();return}if(phase!=='play')return;const a=actionFor(e.code);if(a){e.preventDefault();if(!e.repeat)press(a)}});
  on(window,'keyup',e=>input.delete(actionFor(e.code)));on(window,'blur',pause);on(document,'visibilitychange',()=>{if(document.hidden)pause()});on(rig.querySelector('.machinePause'),'click',pause);
  on(rig.querySelector('.machineSound'),'click',()=>{pause();openAudio()});
- on(rig,'close',()=>{phase='closed';cancelAnimationFrame(frame);events.abort();input.clear()});
- function start(){time=score=0;particles=[];input.clear();phase='play';over.hidden=true;last=0;init();canvas.focus();beep(470)}
+ on(rig,'close',()=>{phase='closed';stopReel();cancelAnimationFrame(frame);events.abort();input.clear()});
+ function start(){time=score=0;particles=[];input.clear();phase='intro';over.hidden=true;last=0;init();arcadeReel(canvas.parentElement,id,'intro',resumePlay)}
+ function resumePlay(){phase='play';last=0;input.clear();canvas.focus();if(document.hidden||audioPanel.open)pause()}
+ function lostLife(caption){phase='recovery';input.clear();arcadeReel(canvas.parentElement,id,'retry',resumePlay,caption)}
  function init(){
   sim={x:66,y:196,vy:0,jumps:0,grounded:true,camera:0,lives:3,scroll:0,objects:[],next:248,spawn:0,inv:0};
   if(id===3){
@@ -68,7 +70,7 @@ function openCabinet(id){
   if(!s.grounded&&s.vy>0&&s.jumps===0)s.jumps=1;
   s.camera=clampGame(s.x-130,0,s.exit-380);s.furthest=Math.max(s.furthest,s.x);
   for(const gem of s.gems)if(!gem.taken&&Math.abs(gem.x-s.x-12)<19&&Math.abs(gem.y-s.y-12)<20){gem.taken=true;s.collected++;burst(gem.x-s.camera,gem.y,'#ffbf42');beep(790)}
-  score=Math.floor(s.furthest/12)+s.collected*25;if(s.y>275){if(--s.lives===0)return end(false);s.x=s.savedX;s.y=155;s.vy=0;s.jumps=0;beep(125)}
+  score=Math.floor(s.furthest/12)+s.collected*25;if(s.y>275){if(--s.lives===0)return end(false);s.x=s.savedX;s.y=155;s.vy=0;s.jumps=0;lostLife('De volta à clareira')}
   if(s.x>=s.exit)end(true)
  }
  function paddle(dt){
@@ -86,7 +88,7 @@ function openCabinet(id){
   for(const e of s.objects){e.x=e.baseX+42*Math.sin(s.formationTime*(.7+s.wave*.12));e.y=e.baseY+s.formationTime*(1.3+s.wave*.35)+4*Math.sin(e.baseX+s.formationTime)}
   if(s.enemyFire<=0&&s.objects.length){const e=s.objects[Math.floor(Math.random()*s.objects.length)];s.bolts.push({x:e.x+9,y:e.y+10,w:4,h:8});s.enemyFire=.98-s.wave*.12}
   for(const b of s.shots){b.y-=240*dt;const idx=s.objects.findIndex(e=>intersects(b,e));if(idx>=0){const [e]=s.objects.splice(idx,1);b.y=-20;score+=30;burst(e.x+10,e.y+6,'#ff956a',18)}}
-  for(const b of s.bolts){b.y+=(94+15*s.wave)*dt;if(!s.inv&&intersects(b,{x:s.x+4,y:s.y+3,w:20,h:17})){b.y=290;s.lives--;s.inv=1.2;burst(s.x+14,s.y,'#86f1ef');beep(140);if(!s.lives)return end(false)}}
+  for(const b of s.bolts){b.y+=(94+15*s.wave)*dt;if(!s.inv&&intersects(b,{x:s.x+4,y:s.y+3,w:20,h:17})){b.y=290;s.lives--;s.inv=1.2;burst(s.x+14,s.y,'#86f1ef');beep(140);if(!s.lives)return end(false);return lostLife('Reativando o escudo')}}
   s.shots=s.shots.filter(b=>b.y>-10);s.bolts=s.bolts.filter(b=>b.y<260);if(s.objects.some(e=>e.y>210))return end(false);
   if(!s.objects.length){if(s.wave===3)return end(true);wave();beep(750)}
  }
