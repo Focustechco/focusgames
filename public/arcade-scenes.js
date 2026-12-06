@@ -10,7 +10,8 @@ const reelThemes=[
  ['workshop','#ffb052',['Energizando a oficina','Elevador sem energia'],[48,55,60,67,72],[67,62,57,50],'triangle'],
  ['tide','#88f0e6',['Acendendo o farol','Maré alta'],[53,58,65,69,77],[72,65,58,53,46],'sine'],
  ['speedway','#ff963c',['Motores na pista','Bandeira final'],[43,50,55,58,67,74],[67,64,55,52,43],'sawtooth'],
- ['thunder','#ffdc69',['Faísca na largada','Circuito encerrado'],[55,62,67,74,79,86],[81,74,69,62,50],'square']
+ ['thunder','#ffdc69',['Faísca na largada','Circuito encerrado'],[55,62,67,74,79,86],[81,74,69,62,50],'square'],
+ ['fusionReel','#ffc46d',['Energizando os blocos','Núcleo sem espaço'],[57,64,69,76,81],[76,69,64,57,52],'triangle']
 ];
 const reelParts=[
  '<img class="actor" alt="" src="cabinet/rover.png"><i class="dust"></i>',
@@ -24,13 +25,15 @@ const reelParts=[
  '<i class="classicReelSignal"></i><i class="classicReelActor"></i>',
  '<i class="classicReelSignal"></i><i class="classicReelActor"></i>',
  '<i class="classicReelSignal"></i><i class="classicReelActor"></i>'
+,
+ '<i class="fusionReelTile">2</i><i class="fusionReelTile">2</i><i class="fusionReelTile">4</i>'
 ];
 let stopReel=()=>{},phraseUntil=0;
 function arcadeReel(host,id,kind,done,caption){
  stopReel();const [name,accent,titles,intro,loss,wave]=reelThemes[id],opening=kind==='intro';
  const el=document.createElement('div');el.className='arcReel '+name+' '+(opening?'launch':'fall');el.style.setProperty('--accent',accent);
  if(id<4)el.style.setProperty('--reel-sky','url(cabinet/sky'+id+'.png)');
- if(id>=7)el.style.setProperty('--reel-sky','url(cabinet/cover'+(id-3)+'.png)');
+ if(id>=7&&id<=10)el.style.setProperty('--reel-sky','url(cabinet/cover'+(id-3)+'.png)');
  el.innerHTML='<div class="reelArt" aria-hidden="true">'+reelParts[id]+'</div><div class="reelWords" role="status"><small>'+(opening?'INICIANDO':kind==='loss'?'GAME OVER':'TENTE DE NOVO')+'</small><strong>'+(caption||titles[opening?0:1])+'</strong></div><button aria-label="Pular animação">Pular</button>';host.append(el);
  let submix=null,timer,active=true;
  function stop(){if(!active)return;active=false;clearTimeout(timer);el.remove();if(submix)submix.disconnect();phraseUntil=0;stopReel=()=>{}}
