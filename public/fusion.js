@@ -13,12 +13,16 @@ const fusionKeys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',A
 let fusionRecord=0,fusionRound,fusionLocked=false,fusionPointer=null;
 
 for(let row=0;row<4;row++){
- const tr=fusionBoard.tBodies[0].insertRow();
+ const line=document.createElement('div');
+ line.className='fusionRow';
+ line.setAttribute('role','row');
  for(let col=0;col<4;col++){
-  const cell=tr.insertCell();
-  const tile=document.createElement('span');
-  cell.append(tile);fusionCells.push(tile);
+  const tile=document.createElement('div');
+  tile.className='fusionTile';
+  tile.setAttribute('role','cell');
+  line.append(tile);fusionCells.push(tile);
  }
+ fusionBoard.append(line);
 }
 
 function fusionMove(board,direction){
@@ -75,7 +79,7 @@ function fusionDraw(highlights=[],spawn=-1){
   const value=fusionRound.board[i];
   tile.textContent=value||'';
   tile.dataset.level=value?Math.log2(value):0;
-  tile.parentElement.setAttribute('aria-label',value?String(value):'Vazio');
+  tile.setAttribute('aria-label',value?String(value):'Vazio');
   tile.classList.remove('fusionMerge','fusionSpawn');
  }
  for(const i of highlights)fusionCells[i].classList.add('fusionMerge');
