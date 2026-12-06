@@ -6,7 +6,11 @@ const reelThemes=[
  ['forest','#ffd181',['O bosque desperta','A trilha se apagou'],[64,67,71,74,76],[76,71,67,64,59],'triangle'],
  ['orb','#f9b56a',['Buscando o pulso','Sinal perdido'],[55,67,62,74],[74,62,55,43],'sine'],
  ['echo','#cfabff',['Acendendo o painel','Eco interrompido'],[60,64,67,72],[72,67,63,55],'triangle'],
- ['bits','#9df1b2',['Conectando a rota','Rota interrompida'],[52,64,55,67,71],[71,66,62,54],'square']
+ ['bits','#9df1b2',['Conectando a rota','Rota interrompida'],[52,64,55,67,71],[71,66,62,54],'square'],
+ ['workshop','#ffb052',['Energizando a oficina','Elevador sem energia'],[48,55,60,67,72],[67,62,57,50],'triangle'],
+ ['tide','#88f0e6',['Acendendo o farol','Maré alta'],[53,58,65,69,77],[72,65,58,53,46],'sine'],
+ ['speedway','#ff963c',['Motores na pista','Bandeira final'],[43,50,55,58,67,74],[67,64,55,52,43],'sawtooth'],
+ ['thunder','#ffdc69',['Faísca na largada','Circuito encerrado'],[55,62,67,74,79,86],[81,74,69,62,50],'square']
 ];
 const reelParts=[
  '<img class="actor" alt="" src="cabinet/rover.png"><i class="dust"></i>',
@@ -15,13 +19,18 @@ const reelParts=[
  '<img class="actor" alt="" src="cabinet/vix.png"><i class="leaf"></i>',
  '<i class="orbitRing"></i><i class="satellite"></i>',
  '<i class="keyLight"></i><i class="keyLight"></i><i class="keyLight"></i><i class="keyLight"></i>',
- '<i class="bitstream">0101</i><i class="bitstream">1010</i>'
+ '<i class="bitstream">0101</i><i class="bitstream">1010</i>',
+ '<i class="classicReelSignal"></i><i class="classicReelActor"></i>',
+ '<i class="classicReelSignal"></i><i class="classicReelActor"></i>',
+ '<i class="classicReelSignal"></i><i class="classicReelActor"></i>',
+ '<i class="classicReelSignal"></i><i class="classicReelActor"></i>'
 ];
 let stopReel=()=>{},phraseUntil=0;
 function arcadeReel(host,id,kind,done,caption){
  stopReel();const [name,accent,titles,intro,loss,wave]=reelThemes[id],opening=kind==='intro';
  const el=document.createElement('div');el.className='arcReel '+name+' '+(opening?'launch':'fall');el.style.setProperty('--accent',accent);
  if(id<4)el.style.setProperty('--reel-sky','url(cabinet/sky'+id+'.png)');
+ if(id>=7)el.style.setProperty('--reel-sky','url(cabinet/cover'+(id-3)+'.png)');
  el.innerHTML='<div class="reelArt" aria-hidden="true">'+reelParts[id]+'</div><div class="reelWords" role="status"><small>'+(opening?'INICIANDO':kind==='loss'?'GAME OVER':'TENTE DE NOVO')+'</small><strong>'+(caption||titles[opening?0:1])+'</strong></div><button aria-label="Pular animação">Pular</button>';host.append(el);
  let submix=null,timer,active=true;
  function stop(){if(!active)return;active=false;clearTimeout(timer);el.remove();if(submix)submix.disconnect();phraseUntil=0;stopReel=()=>{}}

@@ -21,12 +21,13 @@ function districtGame(id,title,genre,description,image,launch,detail=''){
 function districtCatalog(pageName){
  const cabinets=indices=>indices.map(i=>{
   const m=machines[i];
-  return districtGame('cabinet-'+i,m.title,districtMachineGenres[i],m.goal,'cabinet/cover'+i+'.png',()=>openCabinet(i),m.type)
+  return districtGame('cabinet-'+i,m.title,m.genre||districtMachineGenres[i],m.goal,'cabinet/cover'+i+'.png',()=>openCabinet(i),m.type)
  });
  if(pageName==='Aventura')return cabinets([3,0,2]);
  if(pageName==='Arcade'){
   const miniGenres=['Ação','Puzzle','Puzzle'];
-  return [...cabinets(machines.map((_,i)=>i)),...cartridges.map(([title,type,,desc],i)=>districtGame('lab-'+i,title,districtLabGenres[i],desc,'lab/art'+i+'.png',()=>openLab(i),type)),...arcade.map(([title,type,desc],i)=>districtGame('mini-'+i,title,miniGenres[i],desc,'neon/mini'+i+'.png',()=>lobby(i),state.wins['a'+i]?'Concluído':type))];
+  const ids=machines.map((_,i)=>i);
+  return [...cabinets([...ids.filter(i=>machines[i].create),...ids.filter(i=>!machines[i].create)]),...cartridges.map(([title,type,,desc],i)=>districtGame('lab-'+i,title,districtLabGenres[i],desc,'lab/art'+i+'.png',()=>openLab(i),type)),...arcade.map(([title,type,desc],i)=>districtGame('mini-'+i,title,miniGenres[i],desc,'neon/mini'+i+'.png',()=>lobby(i),state.wins['a'+i]?'Concluído':type))];
  }
  if(pageName==='Trilhas')return tracks.map(([title,label],i)=>districtGame('track-'+i,title,districtTrackGenres[i],'Jogue um quiz de cenários ou resolva o desafio da trilha.','neon/track'+i+'.webp',()=>sector(i),label+' · '+count(i)+'/2 missões'));
  if(pageName==='Conhecimentos')return [
