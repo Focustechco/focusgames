@@ -1,8 +1,10 @@
-const prefs={music:true,fx:true,mute:false};
+const prefs={music:true,fx:true,mute:false,station:0,volume:48,auto:true};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('focus-audio'))||{})}catch{}
 let engine,master,musicBus,effectBus,loop,beat=0,nextBeat=0;
-const melody=[64,0,67,71,0,67,74,0,72,0,67,64,67,0,62,0,62,0,66,69,0,66,74,0,71,0,66,62,0,59,0,0];
-const bass=[40,48,38,43];
+if(!Number.isInteger(prefs.station)||!radioTracks[prefs.station])prefs.station=0;
+if(!Number.isFinite(prefs.volume))prefs.volume=48;
+prefs.volume=Math.max(0,Math.min(100,prefs.volume));
+function saveAudio(){try{localStorage.setItem('focus-audio',JSON.stringify(prefs))}catch{}}
 function tone(bus,hz,when,length,volume,type){
  const osc=engine.createOscillator(),gain=engine.createGain();
  osc.type=type;osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.009);gain.gain.exponentialRampToValueAtTime(.0001,when+length);osc.connect(gain);gain.connect(bus);osc.start(when);osc.stop(when+length+.01);osc.onended=()=>{osc.disconnect();gain.disconnect()};
@@ -12,16 +14,17 @@ function musicTick(){
  if(engine.state!=='running'||engine.currentTime<phraseUntil)return;
  if(nextBeat<engine.currentTime)nextBeat=engine.currentTime+.015;
  while(nextBeat<engine.currentTime+.14){
-  let n=melody[beat%32];if(n)tone(musicBus,toHz(n),nextBeat,.16,.035,'square');
-  if(beat%4===0)tone(musicBus,toHz(bass[Math.floor(beat/8)%4]),nextBeat,.34,.09,'triangle');
-  beat++;nextBeat+=.205;
+  const track=radioTracks[prefs.station],unit=60/track.bpm/4;
+  scoreRadioStep(track,beat,nextBeat,unit);beat++;nextBeat+=unit;
+  if(beat===RADIO_STEPS){beat=0;if(prefs.auto){prefs.station=(prefs.station+1)%radioTracks.length;saveAudio();soundUI()}}
+
  }
 }
 function mix(){
  if(!engine)return;
  const audible=!prefs.mute&&!document.hidden;
  master.gain.setTargetAtTime(audible?1:0,engine.currentTime,.012);
- musicBus.gain.setTargetAtTime(prefs.music?1:0,engine.currentTime,.012);
+ musicBus.gain.setTargetAtTime(prefs.music?prefs.volume/100:0,engine.currentTime,.012);
  effectBus.gain.setTargetAtTime(prefs.fx?1:0,engine.currentTime,.012);
  clearInterval(loop);if(audible&&prefs.music){nextBeat=engine.currentTime+.02;musicTick();loop=setInterval(musicTick,90)}
 }
@@ -30,8 +33,19 @@ function unlock(){
 }
 function beep(f){if(engine&&prefs.fx&&!prefs.mute)tone(effectBus,f,engine.currentTime,.13,.06,'square')}
 function jingle(correct){if(!engine||!prefs.fx||prefs.mute)return;const notes=correct?[72,76,79,84]:[59,55,50];notes.forEach((n,i)=>tone(effectBus,toHz(n),engine.currentTime+.01+i*.105,i===notes.length-1?.28:.12,.08,correct?'triangle':'sine'))}
-function soundUI(){musicSwitch.checked=prefs.music;fxSwitch.checked=prefs.fx;muteSwitch.checked=prefs.mute;sound.textContent=prefs.mute?'♫ ×':'♫';audioState.textContent=prefs.mute?'Todo o áudio está silenciado.':'As preferências ficam salvas neste navegador.'}
-function openAudio(){soundUI();audioPanel.showModal()}
-sound.onclick=openAudio;
-for(const [node,key] of [[musicSwitch,'music'],[fxSwitch,'fx'],[muteSwitch,'mute']])node.onchange=()=>{prefs[key]=node.checked;unlock();mix();soundUI();try{localStorage.setItem('focus-audio',JSON.stringify(prefs))}catch{}if(key==='fx'&&prefs.fx)jingle(true)};
+function soundUI(){
+ const track=radioTracks[prefs.station];fxSwitch.checked=prefs.fx;muteSwitch.checked=prefs.mute;radioAuto.checked=prefs.auto;
+ radioVolume.value=prefs.volume;radioPct.textContent=prefs.volume+'%';radioName.textContent=track.title;radioGenre.textContent=track.genre+' · '+track.bpm+' BPM';
+ radioArt.src=track.art;audioPanel.style.setProperty('--dial',track.color);radioStatus.textContent=prefs.mute?'MODO MUDO':!prefs.music?'PAUSADA':prefs.volume===0?'VOLUME ZERO':'NO AR';
+ radioPlay.textContent=prefs.music?'Ⅱ  Pausar música':'▶  Tocar música';sound.textContent=prefs.mute?'♫ ×':'♫';sound.setAttribute('aria-label','Abrir Rádio Fliperama');sound.title='Rádio Fliperama';
+ [...radioList.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===prefs.station)));
+ audioState.textContent=prefs.mute?'Todo o áudio está silenciado.':'';
+}
+function tune(index){prefs.station=(index+radioTracks.length)%radioTracks.length;beat=0;prefs.music=true;unlock();mix();saveAudio();soundUI()}
+radioTracks.forEach((track,i)=>{const button=document.createElement('button');button.innerHTML='<small></small><strong></strong>';button.querySelector('small').textContent=track.genre.split(' · ')[0];button.querySelector('strong').textContent=track.title;button.onclick=()=>tune(i);radioList.append(button)});
+function openAudio(){unlock();soundUI();audioPanel.showModal()}
+sound.onclick=openAudio;radioPrev.onclick=()=>tune(prefs.station-1);radioNext.onclick=()=>tune(prefs.station+1);
+radioPlay.onclick=()=>{prefs.music=!prefs.music;unlock();mix();saveAudio();soundUI()};
+radioVolume.oninput=()=>{prefs.volume=Number(radioVolume.value);if(engine)musicBus.gain.setTargetAtTime(prefs.music?prefs.volume/100:0,engine.currentTime,.025);saveAudio();soundUI()};
+for(const [node,key] of [[radioAuto,'auto'],[fxSwitch,'fx'],[muteSwitch,'mute']])node.onchange=()=>{prefs[key]=node.checked;unlock();mix();soundUI();saveAudio();if(key==='fx'&&prefs.fx)jingle(true)};
 document.addEventListener('click',unlock,{once:true,capture:true});document.addEventListener('keydown',unlock,{once:true,capture:true});document.addEventListener('visibilitychange',mix);soundUI();
