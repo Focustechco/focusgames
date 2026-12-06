@@ -71,6 +71,7 @@ function atlasQuestion(mode,index){
  return {label:flag?'Arquivo de bandeiras':'Bilhete de viagem',prompt:flag?'A qual país pertence esta bandeira?':'Em qual capital termina esta viagem?',right,options:atlasShuffle([right,...atlasShuffle(pool).slice(0,3)]),visual,explain:flag?country+' — '+flagsAtlas[index][1]:capital+' é a capital do país '+country+'.'};
 }
 function openExpedition(mode){
+ if(mode<3)return openGeo(mode);
  const dialog=document.getElementById('atlasDialog'),area=dialog.querySelector('.atlasBody');
  const [title,topic,help,color]=expeditions[mode];dialog.style.setProperty('--tint',color);
  dialog.querySelector('h2').textContent=title;dialog.querySelector('small').textContent=topic;
