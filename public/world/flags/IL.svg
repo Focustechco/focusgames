@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="62.366" height="45.354" viewBox="0 0 62.366 45.354">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.125 0 L 61.617188 0 L 61.617188 44.71875 L 0.125 44.71875 Z M 0.125 0 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 0.125 33 L 61.617188 33 L 61.617188 41 L 0.125 41 Z M 0.125 33 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 0.125 4 L 61.617188 4 L 61.617188 12 L 0.125 12 Z M 0.125 4 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 0.125 44.71875 L 0.125 0 L 61.617188 0 L 61.617188 44.71875 Z M 0.125 44.71875 "/>
+</g>
+<g clip-path="url(#clip-1)">
+<path fill-rule="nonzero" fill="rgb(0%, 21.961975%, 72.155762%)" fill-opacity="1" d="M 0.125 40.523438 L 0.125 33.535156 L 61.617188 33.535156 L 61.617188 40.523438 Z M 0.125 40.523438 "/>
+</g>
+<g clip-path="url(#clip-2)">
+<path fill-rule="nonzero" fill="rgb(0%, 21.961975%, 72.155762%)" fill-opacity="1" d="M 0.125 11.179688 L 0.125 4.191406 L 61.617188 4.191406 L 61.617188 11.179688 Z M 0.125 11.179688 "/>
+</g>
+<path fill-rule="evenodd" fill="rgb(0%, 21.961975%, 72.155762%)" fill-opacity="1" d="M 30.871094 12.71875 L 22.519531 27.179688 L 39.21875 27.179688 M 30.871094 15.789062 L 25.179688 25.644531 L 36.558594 25.644531 "/>
+<path fill-rule="evenodd" fill="rgb(0%, 21.961975%, 72.155762%)" fill-opacity="1" d="M 39.21875 17.539062 L 22.519531 17.539062 L 30.871094 32 M 36.558594 19.074219 L 25.179688 19.074219 L 30.871094 28.925781 "/>
+</svg>

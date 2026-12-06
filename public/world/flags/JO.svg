@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="90.709" height="45.354" viewBox="0 0 90.709 45.354">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.492188 0 L 89.929688 0 L 89.929688 15 L 0.492188 15 Z M 0.492188 0 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 0.492188 14 L 89.929688 14 L 89.929688 30 L 0.492188 30 Z M 0.492188 14 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 0.492188 29 L 89.929688 29 L 89.929688 44.71875 L 0.492188 44.71875 Z M 0.492188 29 "/>
+</clipPath>
+<clipPath id="clip-3">
+<path clip-rule="nonzero" d="M 0.492188 0 L 46 0 L 46 44.71875 L 0.492188 44.71875 Z M 0.492188 0 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 0.492188 14.90625 L 0.492188 0 L 89.929688 0 L 89.929688 14.90625 Z M 0.492188 14.90625 "/>
+</g>
+<g clip-path="url(#clip-1)">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 0.492188 29.8125 L 0.492188 14.90625 L 89.929688 14.90625 L 89.929688 29.8125 Z M 0.492188 29.8125 "/>
+</g>
+<g clip-path="url(#clip-2)">
+<path fill-rule="nonzero" fill="rgb(0%, 47.840881%, 19.999695%)" fill-opacity="1" d="M 0.492188 44.71875 L 0.492188 29.8125 L 89.929688 29.8125 L 89.929688 44.71875 Z M 0.492188 44.71875 "/>
+</g>
+<g clip-path="url(#clip-3)">
+<path fill-rule="nonzero" fill="rgb(78.431702%, 6.27594%, 18.03894%)" fill-opacity="1" d="M 0.492188 44.71875 L 45.210938 22.359375 L 0.492188 0 Z M 0.492188 44.71875 "/>
+</g>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 15.398438 19.164062 L 14.667969 20.84375 L 12.902344 20.367188 L 13.757812 21.984375 L 12.285156 23.070312 L 14.085938 23.40625 L 14.011719 25.234375 L 15.398438 24.039062 L 16.785156 25.234375 L 16.710938 23.40625 L 18.511719 23.070312 L 17.039062 21.984375 L 17.894531 20.367188 L 16.128906 20.84375 Z M 15.398438 19.164062 "/>
+</svg>

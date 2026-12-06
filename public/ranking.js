@@ -8,6 +8,7 @@ async function rankAPI(path,data){
 function applyProfile(profile){
  rankProfile=profile;const avatar=document.querySelector('.avatar');
  if(avatar){avatar.textContent=profile?profile.nickname.slice(0,2).toUpperCase():'P1';avatar.title=profile?profile.nickname:'Perfil de jogador'}
+ sync();
 }
 function rankKey(id){return 'focus-ranking-pending-'+id}
 function pendingFor(id){try{return JSON.parse(localStorage.getItem(rankKey(id)))||{}}catch{return {}}}

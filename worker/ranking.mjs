@@ -25,12 +25,42 @@ export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;
  if(!path.startsWith('/api/')){
   const item=assets[path==='/'?'/index.html':path];if(!Array.isArray(item))return new Response('Não encontrado',{status:404});
-  const bytes=Uint8Array.from(atob(item[1]),c=>c.charCodeAt(0));return new Response(bytes,{headers:{'Content-Type':item[0],'Cache-Control':'no-cache'}});
+  const bytes=Uint8Array.from(atob(item[1]),c=>c.charCodeAt(0));const data=item[2]?new Response(bytes).body.pipeThrough(new DecompressionStream('gzip')):bytes;return new Response(data,{headers:{'Content-Type':item[0],'Cache-Control':'no-cache'}});
  }
  try{
  const db=env.DB,user=req.headers.get('oai-authenticated-user-id');
  if(req.method==='POST'&&(req.headers.get('Origin')!==url.origin||!req.headers.get('content-type')?.startsWith('application/json')))return json({error:'Solicitação inválida.'},403);
  const me=async()=>user?await db.prepare('SELECT public_id AS id,nickname FROM players WHERE owner=?').bind(user).first():null;
+ if(path==='/api/world/board' && req.method==='GET'){
+  const now=new Date(Date.now()-3*3600000);now.setUTCHours(0,0,0,0);now.setUTCDate(now.getUTCDate()-(now.getUTCDay()+6)%7);
+  const since=url.searchParams.get('week')==='1'?now.getTime()+3*3600000:0;
+  const rows=await db.prepare('WITH totals AS (SELECT player,SUM(xp) AS score FROM world_runs WHERE finished>=? GROUP BY player HAVING SUM(xp)>0) SELECT p.nickname,t.score,RANK() OVER(ORDER BY t.score DESC) AS place FROM totals t JOIN players p ON p.public_id=t.player ORDER BY t.score DESC,p.nickname LIMIT 100').bind(since).all();
+  return json({rows:rows.results})
+ }
+ if(path.startsWith('/api/world/')){
+  const player=(await me())?.id;if(!player)return json({error:'Entre com um perfil de jogador.'},401);
+  if(req.method==='GET'&&path==='/api/world/profile'){
+   const draft=await db.prepare('SELECT updated,payload FROM world_drafts WHERE player=?').bind(player).first();
+   const runs=await db.prepare('SELECT payload FROM world_runs WHERE player=? ORDER BY finished DESC').bind(player).all();
+   return json({draft:draft?{updated:draft.updated,value:JSON.parse(draft.payload)}:null,runs:runs.results.map(r=>JSON.parse(r.payload))})
+  }
+  if(req.method==='POST'){
+   const body=await req.json();if(body.player!==player)return json({error:'Perfil diferente da partida.'},403);
+   if(path==='/api/world/draft'){
+    const payload=JSON.stringify(body.value??null);if(payload.length>300000||!Number.isSafeInteger(body.updated)||body.updated>Date.now()+300000)return json({error:'Progresso inválido.'},400);
+    await db.prepare('INSERT INTO world_drafts VALUES(?,?,?) ON CONFLICT(player) DO UPDATE SET updated=excluded.updated,payload=excluded.payload WHERE excluded.updated>world_drafts.updated').bind(player,body.updated,payload).run();
+    return json({saved:true})
+   }
+   if(path==='/api/world/run'){
+    const r=body.run;if(!r||!/^[-a-zA-Z0-9]{12,64}$/.test(r.id)||!Number.isSafeInteger(r.time)||r.time<0||r.time>Date.now()+300000||!Array.isArray(r.answers)||r.answers.length>11||!Number.isInteger(r.xp)||r.xp<0||r.xp>1000||JSON.stringify(r).length>260000)return json({error:'Partida inválida.'},400);
+    if(!['campaign','category','review'].includes(r.mode)||!Number.isInteger(r.cat)||r.cat<0||r.cat>17||!Number.isInteger(r.total)||r.total<1||r.total>11||!r.answers.length||r.answers.length>r.total||typeof r.day!=='string'||!/^20\d{2}-\d{2}-\d{2}$/.test(r.day)||r.answers.some(a=>!a||typeof a.ok!=='boolean'||typeof a.id!=='string')||!(r.mode==='campaign'?Number.isInteger(r.stage)&&r.stage>=0&&r.stage<18:r.stage===null))return json({error:'Resultado inválido.'},400);
+    let hits=0,combo=0,maxCombo=0,xp=0;
+    for(const a of r.answers){combo=a.ok?combo+1:0;if(a.ok){hits++;xp+=20+Math.min(5,combo-1)*2}maxCombo=Math.max(maxCombo,combo)}
+    if(r.hits!==hits||r.combo!==maxCombo||(r.xp!==xp&&r.xp!==xp+40))return json({error:'Pontuação inconsistente.'},400);
+    await db.prepare('INSERT OR IGNORE INTO world_runs VALUES(?,?,?,?,?)').bind(player,r.id,r.time,r.xp,JSON.stringify(r)).run();return json({saved:true})
+   }
+  }
+ }
  if(path==='/api/player'&&req.method==='GET')return json({signedIn:!!user,profile:await me()});
  if(path==='/api/player'&&req.method==='POST'){
   if(!user)return json({error:'Entre para criar um perfil.'},401);

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="68.037" height="45.354" viewBox="0 0 68.037 45.354">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.00390625 0 L 67.085938 0 L 67.085938 44.71875 L 0.00390625 44.71875 Z M 0.00390625 0 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 0.00390625 35 L 67.085938 35 L 67.085938 44.71875 L 0.00390625 44.71875 Z M 0.00390625 35 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 0.00390625 17 L 67.085938 17 L 67.085938 27 L 0.00390625 27 Z M 0.00390625 17 "/>
+</clipPath>
+<clipPath id="clip-3">
+<path clip-rule="nonzero" d="M 0.00390625 0 L 67.085938 0 L 67.085938 9 L 0.00390625 9 Z M 0.00390625 0 "/>
+</clipPath>
+<clipPath id="clip-4">
+<path clip-rule="nonzero" d="M 0.00390625 0 L 39 0 L 39 44.71875 L 0.00390625 44.71875 Z M 0.00390625 0 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 0.00390625 44.71875 L 0.00390625 0 L 67.085938 0 L 67.085938 44.71875 Z M 0.00390625 44.71875 "/>
+</g>
+<g clip-path="url(#clip-1)">
+<path fill-rule="nonzero" fill="rgb(72.941589%, 4.705811%, 18.429565%)" fill-opacity="1" d="M 0.00390625 44.71875 L 0.00390625 35.773438 L 67.085938 35.773438 L 67.085938 44.71875 Z M 0.00390625 44.71875 "/>
+</g>
+<g clip-path="url(#clip-2)">
+<path fill-rule="nonzero" fill="rgb(72.941589%, 4.705811%, 18.429565%)" fill-opacity="1" d="M 0.00390625 26.828125 L 0.00390625 17.886719 L 67.085938 17.886719 L 67.085938 26.828125 Z M 0.00390625 26.828125 "/>
+</g>
+<g clip-path="url(#clip-3)">
+<path fill-rule="nonzero" fill="rgb(72.941589%, 4.705811%, 18.429565%)" fill-opacity="1" d="M 0.00390625 8.941406 L 0.00390625 0 L 67.085938 0 L 67.085938 8.941406 Z M 0.00390625 8.941406 "/>
+</g>
+<g clip-path="url(#clip-4)">
+<path fill-rule="nonzero" fill="rgb(0.390625%, 12.940979%, 41.175842%)" fill-opacity="1" d="M 0.00390625 44.71875 L 0.00390625 0 L 38.726562 22.359375 Z M 0.00390625 44.71875 "/>
+</g>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 12.910156 14.90625 L 11.238281 20.054688 L 5.824219 20.054688 L 10.203125 23.238281 L 8.53125 28.386719 L 12.910156 25.207031 L 17.292969 28.386719 L 15.617188 23.238281 L 20 20.054688 L 14.585938 20.054688 Z M 12.910156 14.90625 "/>
+</svg>

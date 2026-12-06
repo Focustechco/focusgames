@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="68.037" height="45.354" viewBox="0 0 68.037 45.354">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.00390625 0 L 23 0 L 23 44.71875 L 0.00390625 44.71875 Z M 0.00390625 0 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 22 0 L 45 0 L 45 44.71875 L 22 44.71875 Z M 22 0 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 44 0 L 67.085938 0 L 67.085938 44.71875 L 44 44.71875 Z M 44 0 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="rgb(78.431702%, 6.27594%, 18.03894%)" fill-opacity="1" d="M 0.00390625 44.71875 L 0.00390625 0 L 22.363281 0 L 22.363281 44.71875 Z M 0.00390625 44.71875 "/>
+</g>
+<g clip-path="url(#clip-1)">
+<path fill-rule="nonzero" fill="rgb(99.215698%, 85.488892%, 14.509583%)" fill-opacity="1" d="M 22.363281 44.71875 L 22.363281 0 L 44.722656 0 L 44.722656 44.71875 Z M 22.363281 44.71875 "/>
+</g>
+<g clip-path="url(#clip-2)">
+<path fill-rule="nonzero" fill="rgb(0%, 69.410706%, 25.097656%)" fill-opacity="1" d="M 44.722656 44.71875 L 44.722656 0 L 67.085938 0 L 67.085938 44.71875 Z M 44.722656 44.71875 "/>
+</g>
+</svg>
