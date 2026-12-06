@@ -1,0 +1,50 @@
+body.districtActive{background:#130e22}
+body.districtActive>header{position:sticky;top:0;z-index:5;border-bottom:1px solid #d47435;background:linear-gradient(90deg,#1c102c,#100b21 62%,#241128)}
+body.districtActive>main{max-width:none;min-height:calc(100dvh - 65px);padding:0;margin:0}
+.district{--district-color:#ffac43;--district-surface:#17142b;color:#fff5fb;min-height:inherit;background:radial-gradient(ellipse at 72% 0%,#63284c 0,transparent 54%),linear-gradient(165deg,#281332,#110e20 75%)}
+.district--conhecimentos{--district-color:#abdbff}
+.district--trilhas{--district-color:#87efff}
+.district--aventura{--district-color:#ffe19a}
+.district--million{--district-color:#ffd87f}
+.district--cassino{--district-color:#ffb16c}
+.districtHero{min-height:clamp(218px,27vw,325px);display:grid;align-items:center;border-bottom:1px solid #c573526d;background-image:linear-gradient(90deg,#170922bd,#180e2361 45%,#210f2320 75%),linear-gradient(0deg,#170e26a8,transparent 55%),url(neon/district-arcade.webp);background-position:center,center,center 52%;background-size:cover;box-shadow:inset 0 -17px 20px #1b102c4d}
+.district--conhecimentos .districtHero,.district--trilhas .districtHero,.district--aventura .districtHero,.district--million .districtHero,.district--cassino .districtHero{background-image:linear-gradient(90deg,#130e24ea,#21152aa1 47%,#28122336),linear-gradient(0deg,#170e26b0,transparent 65%),url(mapa-focus.webp)}
+.district--conhecimentos .districtHero{background-position:center,center,54% 25%}
+.district--trilhas .districtHero{background-position:center,center,75% 44%}
+.district--aventura .districtHero{background-position:center,center,38% 14%}
+.district--million .districtHero{background-position:center,center,38% 43%}
+.district--cassino .districtHero{background-position:center,center,right 59%}
+.districtHeroInner,.districtContent{width:min(100%,1620px);margin-inline:auto;padding-inline:clamp(16px,4vw,64px)}
+.districtHeroInner{display:flex;align-items:center;gap:clamp(14px,3vw,33px);padding-block:25px}
+.districtEmblem{display:grid;place-items:center;width:clamp(60px,10vw,120px);aspect-ratio:1;flex:none;border:1px solid var(--district-color);border-radius:18px;background:#181026b8;box-shadow:0 0 18px color-mix(in srgb,var(--district-color) 36%,transparent),inset 0 0 16px #fff2af32}
+.districtEmblem img{width:64%;image-rendering:pixelated;filter:drop-shadow(0 0 7px var(--district-color))}
+.districtHero h1{margin:0 0 10px;font:clamp(27px,4.5vw,61px)/1.21 px,monospace;text-transform:uppercase;text-shadow:2px 3px #230e2d,0 0 22px #000d}
+.districtHero p{margin:0;max-width:520px;font-size:clamp(.94rem,1.5vw,1.22rem);line-height:1.45;color:#fff1f4;text-shadow:0 1px 6px #150c24,0 1px 16px #100b17}
+.districtContent{padding-bottom:40px}
+.districtTools,.districtFilters,.districtExtra{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.districtTools{justify-content:space-between;margin:15px 0 19px}
+.districtFilters button,.districtExtra strong{min-height:42px;padding:8px clamp(10px,1.5vw,18px);color:#f4e7f4;border:1px solid #b8795b;background:linear-gradient(#322039,#231a31);border-radius:9px;font-weight:650}
+.districtExtra strong{display:grid;align-items:center;color:#ffd298}
+.districtFilters button:hover{border-color:#ffb85c}
+.districtFilters button[aria-pressed=true],.districtPlay{color:#24101d;background:linear-gradient(#ffac33,#ff7814);border:1px solid #ffe39e;box-shadow:0 0 13px #ff774f70,inset 0 0 3px #fff3a2}
+.districtGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+.districtCard{overflow:hidden;display:flex;flex-direction:column;border:1px solid #ffba70;border-radius:17px;background:var(--district-surface);box-shadow:0 0 0 1px #ff8d3f9e,0 0 13px #ff822f31}
+.districtCard:hover{border-color:#ffe098;box-shadow:0 0 0 1px #ffc87c,0 0 22px #ff7e3c5c}
+.districtCover{position:relative;display:grid;align-items:center;justify-items:center;aspect-ratio:3.25;background:radial-gradient(ellipse at 50% 50%,#80432d,#34192b 72%);overflow:hidden;border-bottom:1px solid #84507e}
+.districtCover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.districtFavorite{position:absolute;top:6px;right:6px;padding:0;min-width:42px;min-height:42px;border-radius:9px;background:#190f27bf;color:#ffd04f;font-size:1.65rem;line-height:1}
+.districtFavorite:hover{background:#391d3e}
+.districtCopy{display:flex;flex-direction:column;flex:1;gap:6px;padding:11px 15px 14px}
+.districtCopy h2{margin:0;font-size:clamp(1rem,1.45vw,1.28rem);line-height:1.25}
+.districtCopy p{margin:0;color:#e6d9e9;line-height:1.4;font-size:.9rem}
+.districtCardFoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.districtCardFoot>span{font-size:.76rem;font-weight:700;color:#ffd088;border:1px solid #b77839;border-radius:999px;padding:5px 9px;line-height:1.2}
+.districtPlay{border-radius:8px;padding:7px 12px;min-height:40px;font-weight:800}
+.districtCardSymbol{color:#ffd39d;font:bold clamp(1.6rem,6vw,3.45rem)/1 monospace;text-shadow:0 0 10px #ff751b}
+.district--cassino .districtCover{background:radial-gradient(ellipse at center,#ae551f,#4d221a);box-shadow:inset 0 0 0 4px #a5653880}
+.districtEmpty:not([hidden]),.districtContent details{padding:15px;border:1px solid #87566f;border-radius:10px;background:#25182e}
+.districtContent details{margin-top:15px}
+.districtContent summary{cursor:pointer;font-weight:700}
+@media(max-width:1100px){.districtGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:770px){.districtGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.districtTools{margin-block:12px}}
+@media(max-width:450px){.districtHero{min-height:195px}.districtGrid{grid-template-columns:1fr}.districtFavorite{min-width:44px;min-height:44px}}

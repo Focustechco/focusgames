@@ -1,0 +1,98 @@
+const districtFavoritesKey='focus-district-favorites';
+const districtFilters=new Map();
+let districtFavorites=new Set();
+try{districtFavorites=new Set(JSON.parse(localStorage.getItem(districtFavoritesKey)||'[]'))}catch{}
+const districtCovers={geral:['atlas/cover1.png','discover/art0.png','atlas/cover3.png'],tech:['neon/track0.webp','lab/art6.png','lab/art3.png']};
+const districtTrackGenres=['Desenvolvimento','Design','Negócios','Desenvolvimento','Produto','Negócios','Desenvolvimento','Desenvolvimento','Produto','Segurança','Dados'];
+const districtMachineGenres=['Ação','Clássicos','Ação','Plataforma'];
+const districtLabGenres=['Estratégia','Puzzle','Puzzle','Estratégia','Estratégia','Estratégia','Puzzle','Ação','Retrô'];
+const districtArt={
+ 'Arcade':['arcade','neon/stick.png','Fliperamas, desafios de reflexo e puzzles. Escolha um jogo.'],
+ 'Conhecimentos':['conhecimentos','neon/book.png','Explore geografia, espaço, robótica, história, filosofia e empreendedorismo.'],
+ 'Trilhas':['trilhas','neon/cap.png','Pratique tecnologia, produto e negócios com quizzes e desafios.'],
+ 'Aventura':['aventura','neon/pad.png','Atravesse o cânion, explore o bosque ou pilote uma nave.'],
+ 'Focus Million':['million','neon/cup.png','Nove perguntas contra o relógio. Acerte todas para chegar a 1 milhão de pontos.'],
+ 'Cassino':['cassino','neon/cup.png','Escolha sua mesa. As fichas são gratuitas e sem valor monetário.']
+};
+const districtTitle={'Trilhas':'Tecnologia e Trilhas'};
+function districtGame(id,title,genre,description,image,launch,detail=''){
+ return {id,title,genre,description,image,launch,detail};
+}
+function districtCatalog(pageName){
+ const cabinets=indices=>indices.map(i=>{
+  const m=machines[i];
+  return districtGame('cabinet-'+i,m.title,districtMachineGenres[i],m.goal,'cabinet/cover'+i+'.png',()=>openCabinet(i),m.type)
+ });
+ if(pageName==='Aventura')return cabinets([3,0,2]);
+ if(pageName==='Arcade'){
+  const miniGenres=['Ação','Puzzle','Puzzle'];
+  return [...cabinets(machines.map((_,i)=>i)),...cartridges.map(([title,type,,desc],i)=>districtGame('lab-'+i,title,districtLabGenres[i],desc,'lab/art'+i+'.png',()=>openLab(i),type)),...arcade.map(([title,type,desc],i)=>districtGame('mini-'+i,title,miniGenres[i],desc,'neon/mini'+i+'.png',()=>lobby(i),state.wins['a'+i]?'Concluído':type))];
+ }
+ if(pageName==='Trilhas')return tracks.map(([title,label],i)=>districtGame('track-'+i,title,districtTrackGenres[i],'Jogue um quiz de cenários ou resolva o desafio da trilha.','neon/track'+i+'.webp',()=>sector(i),label+' · '+count(i)+'/2 missões'));
+ if(pageName==='Conhecimentos')return [
+  districtGame('geo-world','Geografia Mundial','Geografia','Viaje pelo atlas em 18 categorias e uma campanha de seis níveis.','atlas/cover1.png',()=>openGeo()),
+  ...expeditions.map(([title,topic,desc],i)=>districtGame('atlas-'+i,title,i===3?'Espaço':'Geografia',desc,'atlas/cover'+i+'.png',()=>openExpedition(i),topic)),
+  ...robotWorlds.map(([title,skill,desc],i)=>districtGame('robot-'+i,title,'Robótica e lógica',desc,'robot'+i+'.png',()=>openRobot(i),skill+' · '+robotSolved(i).length+'/8 puzzles')),
+  ...discoveryGames.map(([title,topic,desc],i)=>districtGame('discover-'+i,title,topic,desc,'discover/art'+i+'.png',()=>openDiscovery(i)))
+ ];
+ if(pageName==='Focus Million'){
+  const indexes={geral:0,tech:0};
+  return millionTopics.map(([title,type],i)=>districtGame('million-'+i,title,type==='geral'?'Conhecimentos gerais':'Tecnologia','Dispute nove perguntas com ajudas e prêmios progressivos.',districtCovers[type][indexes[type]++],()=>millionStart(i)))
+ }
+ const filters=['Cartas','Roleta','Cartas','Cartas','Dados'];
+ const glyphs=['A ♠','◎','9 ♦','K ♣','⚄ ⚁'];
+ return casinoGames.map(([title,,desc],i)=>districtGame('casino-'+i,title,filters[i],desc,null,()=>casinoOpen(i),glyphs[i]))
+}
+function districtPage(pageName){
+ const [theme,icon,subtitle]=districtArt[pageName],games=districtCatalog(pageName);
+ const title=districtTitle[pageName]||pageName;
+ main.innerHTML='<section class="district district--'+theme+'"><div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+title+'</h1><p>'+subtitle+'</p></div></div></div><div class="districtContent"><div class="districtTools"><div class="districtFilters" aria-label="Filtrar jogos"></div><div class="districtExtra"></div></div><div class="districtGrid"></div><p class="districtEmpty" role="status" hidden></p></div></section>';
+ const tabs=main.querySelector('.districtFilters'),toolbar=main.querySelector('.districtExtra'),grid=main.querySelector('.districtGrid'),empty=main.querySelector('.districtEmpty');
+ const genres=['Todos',...new Set(games.map(g=>g.genre)),'Favoritos'];
+ let selected=districtFilters.get(pageName)||'Todos';
+ function draw(){
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.genre===selected));
+  const visible=games.filter(g=>selected==='Todos'||selected===g.genre||selected==='Favoritos'&&districtFavorites.has(g.id));
+  grid.replaceChildren();
+  empty.hidden=Boolean(visible.length);empty.textContent=visible.length?'':'Marque a estrela de um jogo para encontrá-lo aqui.';
+  for(const game of visible){
+   const item=document.createElement('article');item.className='districtCard';item.dataset.game=game.id;
+   item.innerHTML='<div class="districtCover"><button type="button" class="districtFavorite"></button></div><div class="districtCopy"><h2></h2><p></p><div class="districtCardFoot"><span></span><button type="button" class="districtPlay"><span aria-hidden="true">▶</span> Jogar</button></div></div>';
+   const cover=item.querySelector('.districtCover');
+   if(game.image){const img=document.createElement('img');img.src=game.image;img.alt='';img.loading='lazy';cover.prepend(img)}
+   else{const symbol=document.createElement('span');symbol.className='districtCardSymbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=game.detail;cover.prepend(symbol)}
+   const favorite=item.querySelector('.districtFavorite');
+   function favoriteLabel(){
+    const saved=districtFavorites.has(game.id);
+    favorite.textContent=saved?'★':'☆';favorite.setAttribute('aria-pressed',String(saved));
+    favorite.setAttribute('aria-label',(saved?'Remover dos favoritos: ':'Favoritar: ')+game.title)
+   }
+   favoriteLabel();
+   favorite.onclick=()=>{
+    if(districtFavorites.has(game.id))districtFavorites.delete(game.id);else districtFavorites.add(game.id);
+    try{localStorage.setItem(districtFavoritesKey,JSON.stringify([...districtFavorites]))}catch{}
+    if(selected==='Favoritos'&&!districtFavorites.has(game.id)){draw();(grid.querySelector('.districtFavorite')||tabs.querySelector('[aria-pressed=true]')).focus()}
+    else favoriteLabel()
+   };
+   item.querySelector('h2').textContent=game.title;item.querySelector('p').textContent=game.description;
+   item.querySelector('.districtCardFoot>span').textContent=game.image&&game.detail?game.detail:game.genre;
+   const play=item.querySelector('.districtPlay');play.setAttribute('aria-label','Jogar '+game.title);play.onclick=game.launch;
+   grid.append(item)
+  }
+ }
+ for(const genre of genres){
+  const b=document.createElement('button');b.type='button';b.dataset.genre=genre;
+  b.textContent=genre==='Favoritos'?'☆ Favoritos':genre;
+  b.onclick=()=>{selected=genre;districtFilters.set(pageName,genre);draw()};
+  tabs.append(b)
+ }
+ if(pageName==='Cassino'){
+  toolbar.innerHTML='<strong data-casino-balance></strong><button class="small" data-casino-refill>Repor 1.000 fichas</button>';
+  const b=toolbar.querySelector('[data-casino-refill]');b.hidden=casinoChips>=10;b.onclick=()=>{casinoSave(1000);b.hidden=true};casinoSave(casinoChips)
+ }
+ if(pageName==='Focus Million'){
+  const notes=document.createElement('details');notes.innerHTML='<summary>Como jogar</summary><p>Escolha uma alternativa e confirme antes de o tempo acabar. A terceira e a sexta perguntas garantem 10.000 e 100.000 pontos. Se errar ou o tempo acabar, você leva o último prêmio garantido. Ao encerrar voluntariamente, leva o valor atual.</p><p>Use 50/50, dica ou 15 segundos extras. Cada ajuda está disponível uma vez por partida.</p>';
+  main.querySelector('.districtContent').append(notes)
+ }
+ draw()
+}
