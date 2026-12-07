@@ -104,6 +104,74 @@
 }
 @media(prefers-reduced-motion:reduce){.interiorScenery::after{animation:none}}
 
+.district--aventura .interiorCatalog {
+  background:linear-gradient(145deg,#151313ee,#100e10f7);
+  border-color:#aa602a;
+}
+.district--aventura .interiorCatalog>h2 {
+  color:#ffe0b4;
+  font:italic 900 clamp(1.45rem,3vw,2.8rem)/1.12 var(--focus-font-text);
+  letter-spacing:-.035em;
+}
+.district--aventura .districtFilters button {
+  border-color:#bd681c;
+  border-radius:12px;
+  background:#211917;
+  color:#ffe9cd;
+}
+.district--aventura .districtFilters button[aria-pressed=true],
+.district--aventura .interiorCatalog .districtPlay {
+  border-color:#ffaf4c;
+  background:linear-gradient(#ffbe58,#ff820b);
+  color:#210e05;
+  box-shadow:inset 0 1px #ffdf9e,0 2px 6px #110c0dbb;
+}
+.district--aventura .districtCard {
+  border:1px solid #f59934;
+  border-radius:16px;
+  background:linear-gradient(#242021,#140f10);
+  box-shadow:0 7px 18px #0b080dc4;
+}
+.district--aventura .districtCard:hover {border-color:#ffe1aa}
+.district--aventura .districtCover {
+  aspect-ratio:525/206;
+  border-color:#a2662e;
+  /* Frame only the cover art. Descriptions and controls remain live HTML. */
+  background:#181a1e url(neon/adventure-card-art.webp) var(--adventure-art-x) 37.4% / 386.1% 376.7% no-repeat;
+}
+.district--aventura [data-game="cabinet-3"] {--adventure-art-x:3.00%}
+.district--aventura [data-game="cabinet-0"] {--adventure-art-x:47.14%}
+.district--aventura [data-game="cabinet-2"] {--adventure-art-x:90.35%}
+.district--aventura .districtFavorite {
+  z-index:1;
+  top:5px;
+  right:5px;
+  border:1px solid #c27837;
+  border-radius:10px;
+  background:#1a1513;
+  color:#ff9b32;
+}
+.district--aventura .districtFavorite:hover,
+.district--aventura .districtFavorite[aria-pressed=true] {background:#52371e}
+.district--aventura .districtCopy {
+  padding:clamp(11px,1.5vw,22px);
+  gap:10px;
+}
+.district--aventura .districtCopy h2 {
+  color:#ffe3b7;
+  font:italic 900 clamp(1.23rem,2.25vw,2rem)/1.13 var(--focus-font-text);
+  letter-spacing:-.025em;
+}
+.district--aventura .districtCopy p {font-size:.93rem;text-wrap:pretty}
+.district--aventura .districtCardFoot {padding-top:10px}
+.district--aventura .districtCardFoot>span {
+  color:#ffdfae;
+  border-color:#e5872a;
+  font-size:.78rem;
+  font-weight:800;
+}
+.district--aventura .interiorCatalog .districtPlay:hover {background:linear-gradient(#ffce77,#ff9328)}
+
 .districtInterior.district--trilhas {
   --interior-scene:url(neon/technology-datacenter.webp);
   --interior-accent:#c1f9ff;

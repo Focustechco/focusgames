@@ -92,8 +92,8 @@ function districtPage(pageName){
     const art=document.createElement('div');art.className='fusionCoverArt';art.setAttribute('aria-hidden','true');
     art.innerHTML='<span>64</span><span>128</span><span>256</span><span>512</span><span>1024</span><strong>2048</strong>';
     cover.prepend(art);
-   }else if(!hasCover&&game.image){const img=document.createElement('img');img.src=game.image;img.alt='';img.loading='lazy';cover.prepend(img)}
-   else if(!hasCover){const symbol=document.createElement('span');symbol.className='districtCardSymbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=game.detail;cover.prepend(symbol)}
+   }else if(pageName!=='Aventura'&&!hasCover&&game.image){const img=document.createElement('img');img.src=game.image;img.alt='';img.loading='lazy';cover.prepend(img)}
+   else if(pageName!=='Aventura'&&!hasCover){const symbol=document.createElement('span');symbol.className='districtCardSymbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=game.detail;cover.prepend(symbol)}
    const favorite=item.querySelector('.districtFavorite');
    function favoriteLabel(){
     const saved=districtFavorites.has(game.id);
