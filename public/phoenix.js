@@ -12,6 +12,6 @@ function holdQuiz(end=false){
  document.getElementById('quitRound').hidden=!end;if(!holdPanel.open)holdPanel.showModal();
 }
 function resumeQuiz(){holdPanel.close();attempt.started=performance.now();updateTime()}
-function leaveQuiz(){holdPanel.close();reset();phoenixMenu(attempt.track)}
+function leaveQuiz(){holdPanel.close();reset();if(attempt.house)modal.close();else phoenixMenu(attempt.track)}
 holdPanel.oncancel=e=>{e.preventDefault();resumeQuiz()};
 modal.addEventListener('cancel',e=>{if(modal.classList.contains('playing')){e.preventDefault();holdQuiz(true)}});
