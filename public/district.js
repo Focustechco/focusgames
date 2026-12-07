@@ -44,7 +44,8 @@ function districtCatalog(pageName){
   return millionTopics.map(([title,type],i)=>districtGame('million-'+i,title,type==='geral'?'Conhecimentos gerais':'Tecnologia','Dispute nove perguntas com ajudas e prêmios progressivos.',districtCovers[type][indexes[type]++],()=>millionStart(i)))
  }
  const filters=['Cartas','Roleta','Cartas','Cartas','Dados'];
- return casinoGames.map(([title,icon,desc],i)=>districtGame('casino-'+i,title,filters[i],desc,null,()=>casinoOpen(i),icon))
+ const ornaments=['♠','◎','♦','♣','⚄'];
+ return casinoGames.map(([title,,desc],i)=>districtGame('casino-'+i,title,filters[i],desc,null,()=>casinoOpen(i),ornaments[i]))
 }
 function districtPage(pageName){
  if(pageName==='Conhecimentos'){academyPage();return}
@@ -80,7 +81,10 @@ function districtPage(pageName){
    item.innerHTML='<div class="districtCover"><button type="button" class="districtFavorite"></button></div><div class="districtCopy"><h2></h2><p></p><div class="districtCardFoot"><span></span><button type="button" class="districtPlay"><span aria-hidden="true">▶</span> Jogar</button></div></div>';
    const cover=item.querySelector('.districtCover');
    const hasCover=pageName==='Arcade'&&arcadeCoverCard(item,game);
-   if(!hasCover&&game.id==='arcade-chess'){
+   if(isCasino){
+    const ornament=document.createElement('div');ornament.className='casinoCardOrnament';ornament.setAttribute('aria-hidden','true');ornament.textContent=game.detail;
+    item.querySelector('h2').after(ornament);
+   }else if(!hasCover&&game.id==='arcade-chess'){
     const art=document.createElement('div');art.className='chessCoverArt';art.setAttribute('aria-hidden','true');
     art.innerHTML='<span>♞</span><span>♚</span><span>♜</span>';
     cover.prepend(art);
