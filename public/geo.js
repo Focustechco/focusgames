@@ -1,12 +1,12 @@
 let geoSession=0,worldTimer;
 function worldStopClock(){clearInterval(worldTimer);worldTimer=null}
-async function openGeo(preferred){
+async function openGeo(preferred,trail){
  const session=++geoSession,dlg=document.querySelector('#geoDialog'),body=dlg.querySelector('.geoBody'),title=dlg.querySelector('h2'),back=dlg.querySelector('.geoBack');
  if(!dlg.open)dlg.showModal();dlg.onclose=()=>{worldStopClock();geoSession++;document.body.classList.remove('worldImmersive')};
  document.body.classList.add('worldImmersive');title.textContent='Geografia Mundial';body.innerHTML='<p role="status">Carregando o atlas…</p>';back.onclick=()=>dlg.close();
  const esc=worldEsc,el=(tag,cls='')=>Object.assign(document.createElement(tag),{className:cls});
  function btn(label,fn,cls=''){const b=el('button',cls);b.type='button';b.textContent=label;b.onclick=fn;return b}
- try{await loadWorld()}catch{body.innerHTML='<p>O atlas não carregou.</p>';body.append(btn('Tentar novamente',()=>openGeo(preferred)));return}
+ try{await loadWorld()}catch{body.innerHTML='<p>O atlas não carregou.</p>';body.append(btn('Tentar novamente',()=>openGeo(preferred,trail)));return}
  if(session!==geoSession||!dlg.open)return;
  try{const info=await rankAPI('player');applyProfile(info.profile)}catch{}
  const id=rankProfile?.id;await hydrateWorld(id);if(session!==geoSession||!dlg.open)return;
@@ -103,8 +103,9 @@ async function openGeo(preferred){
   const missionBefore=missionModel(id).earned;
   p.runs??=[];if(!p.runs.some(v=>v.id===run.id))p.runs.unshift(run);p.draft={value:null,updated:Math.max(Date.now(),(p.draft?.updated||0)+1),dirty:true};worldSave(id,p);flushWorld(id);missionUpdate(missionBefore,id);
   if(r.mode!=='review'){const legacy=[0,2,1].indexOf(r.cat);if(legacy>=0)recordGame('atlas-'+legacy,Math.round(hits/r.deck.length*6)*100)}
+  if(r.mode==='category'&&r.cat===trail?.category)trail.onComplete();
   sync();current=null;resetPage('Expedição concluída',menu);
   body.innerHTML='<div class="worldResult"><small>'+esc(worldCats[r.cat])+'</small><h2>'+hits+' / '+r.deck.length+' acertos</h2><b>'+('★'.repeat(stars(hits/r.deck.length))+'☆'.repeat(3-stars(hits/r.deck.length)))+'</b><p>'+hits*100+' pontos · +'+run.xp+' XP · combo máximo '+run.combo+'</p>'+(bonus?'<p>Missão diária cumprida · +40 XP incluídos</p>':'')+(r.stage!==null?'<p>'+(hits/r.deck.length>=.6?'Fase concluída!':'Acerte 60% para liberar a próxima fase.')+'</p>':'')+'</div>';body.append(btn('Voltar à Geografia Mundial',menu,'primary'),btn('Revisar desempenho',statsPage))
  }
- if([0,1,2].includes(preferred))begin([0,2,1][preferred],null);else menu()
+ if(trail)begin(trail.category,null);else if([0,1,2].includes(preferred))begin([0,2,1][preferred],null);else menu()
 }

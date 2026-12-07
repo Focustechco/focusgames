@@ -49,17 +49,17 @@ const kitOrders=[
 function discoveryShelf(start,end){
  return '<div class="atlasShelf">'+discoveryGames.slice(start,end).map(([name,topic,help,color],k)=>'<button class="atlasCard" style="--tint:'+color+'" onclick="openDiscovery('+(start+k)+')"><img src="discover/art'+(start+k)+'.png" alt=""><span><small>'+topic.toUpperCase()+'</small><strong>'+name+'</strong><span>'+help+'</span></span></button>').join('')+'</div>';
 }
-function openDiscovery(mode){
+function openDiscovery(mode,trail){
  const dlg=document.getElementById('atlasDialog'),area=dlg.querySelector('.atlasBody'),[name,topic,help,color]=discoveryGames[mode];
- const market=mode===5,rounds=market?3:4;
+ const market=mode===5,rounds=trail?.indices?.length??(market?3:4);
  let step=0,points=0,deck=[],cash=60;
  dlg.querySelector('h2').textContent=name;dlg.querySelector('small').textContent=topic;dlg.style.setProperty('--tint',color);dlg.showModal();
  const art='<img class="atlasSky" src="discover/art'+mode+'.png" alt="">';
  function button(label,fn,cls=''){const b=document.createElement('button');b.type='button';b.textContent=label;b.className=cls;b.onclick=fn;return b}
- function start(){step=points=0;cash=60;const bank=mode===0?timelines:mode===4?kitOrders:market?[8,12,16]:discoveryCases[mode];deck=atlasShuffle(bank).slice(0,rounds);round()}
+ function start(){step=points=0;cash=60;const bank=mode===0?timelines:mode===4?kitOrders:market?[8,12,16]:discoveryCases[mode];deck=atlasShuffle(trail?.indices?trail.indices.map(i=>bank[i]):bank).slice(0,rounds);round()}
  function startScreen(){area.innerHTML=art+'<p>'+help+'</p><p>'+rounds+(market?' dias de feira. Comece com 60 fichas.':' rodadas por partida. Cada acerto vale 100 pontos.')+'</p>';area.append(button('Começar',start,'primary'))}
  function finish(){
-  const score=market?cash:points;recordGame('discover-'+mode,score);area.innerHTML=art+'<h3>Partida concluída</h3><p>'+(market?'Saldo final de <strong>'+cash+' fichas</strong>. Você começou com 60.':'Você marcou <strong>'+points+' de '+rounds*100+' pontos</strong>.')+'</p>';area.append(button('Jogar novamente',start,'primary'))
+  const score=market?cash:points;if(trail){trail.onComplete()}else recordGame('discover-'+mode,score);area.innerHTML=art+'<h3>Partida concluída</h3><p>'+(market?'Saldo final de <strong>'+cash+' fichas</strong>. Você começou com 60.':'Você marcou <strong>'+points+' de '+rounds*100+' pontos</strong>.')+'</p>';area.append(button('Jogar novamente',start,'primary'))
  }
  function round(){
   area.innerHTML='<div class="atlasHud"><span>'+(market?'Dia ':'Rodada ')+(step+1)+' de '+rounds+'</span><progress max="'+rounds+'" value="'+step+'"></progress><b>'+(market?cash+' fichas':points+' pts')+'</b></div><div class="discPrompt"></div><div class="discPlay"></div><div class="atlasFeedback" aria-live="polite"></div>';

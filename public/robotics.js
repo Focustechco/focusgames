@@ -25,11 +25,11 @@ function robotSolved(world){try{return Array.from(new Set(JSON.parse(localStorag
 function roboticsShelf(){
  return '<div class="atlasShelf">'+robotWorlds.map(([name,skill,help,color],i)=>'<button class="atlasCard" style="--tint:'+color+'" onclick="openRobot('+i+')"><img src="robot'+i+'.png" alt=""><span><small>'+skill.toUpperCase()+' · '+robotSolved(i).length+'/8</small><strong>'+name+'</strong><span>'+help+'</span></span></button>').join('')+'</div>';
 }
-function openRobot(world){
+function openRobot(world,trail){
  const dlg=document.getElementById('robotDialog'),body=dlg.querySelector('.robotBody'),[name,skill,help,color]=robotWorlds[world];
  dlg.style.setProperty('--tint',color);dlg.querySelector('h2').textContent=name;dlg.showModal();
  let timer,session=0;
- const halt=()=>{session++;clearTimeout(timer)};dlg.onclose=()=>{halt();if(screen==='Conhecimentos')page('Conhecimentos')};
+ const halt=()=>{session++;clearTimeout(timer)};dlg.onclose=()=>{halt();if(!trail&&screen==='Conhecimentos')page('Conhecimentos')};
  function menu(){
   halt();const solved=robotSolved(world);body.innerHTML='<img class="atlasSky" src="robot'+world+'.png" alt=""><p>'+help+'</p><h3>Escolha um puzzle</h3><div class="robotLevels">'+roboPaths[world].map((_,i)=>'<button data-level="'+i+'">'+(solved.includes(i)?'✓ ':'')+'Puzzle '+(i+1)+'</button>').join('')+'</div>';
   body.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>level(Number(b.dataset.level)));
@@ -58,7 +58,7 @@ function openRobot(world){
   }
   function rewind(){pos=[0,0];face=path[0];active=-1;status.textContent=''}
   function end(success,reason){running=false;won=success;status.textContent=reason;jingle(success);
-   if(success){const solved=robotSolved(world);if(!solved.includes(n))solved.push(n);localStorage.setItem(robotProgressKey(world),JSON.stringify(solved));recordGame('robot-'+world,solved.length*100);const next=get('[data-next]');next.hidden=false;next.textContent=n<7?'Próximo puzzle':'Escolher puzzle';next.onclick=()=>n<7?level(n+1):menu()}
+   if(success){const solved=robotSolved(world);if(!solved.includes(n))solved.push(n);localStorage.setItem(robotProgressKey(world),JSON.stringify(solved));recordGame('robot-'+world,solved.length*100);if(n===trail?.puzzle)trail.onComplete();const next=get('[data-next]');next.hidden=false;next.textContent=n<7?'Próximo puzzle':'Escolher puzzle';next.onclick=()=>n<7?level(n+1):menu()}
    draw()
   }
   get('[data-run]').onclick=()=>{rewind();selected=-1;running=true;const steps=program.flatMap((v,i)=>[...v].map(d=>[d,i])),token=session;
@@ -69,5 +69,5 @@ function openRobot(world){
    }step(0)
   };
   get('[data-menu]').onclick=menu;get('[data-reset]').onclick=()=>level(n);get('[data-del]').onclick=()=>{program.splice(selected>=0?selected:program.length-1,1);selected=-1;rewind();draw()};draw()
- }menu()
+ }if(trail)level(trail.puzzle);else menu()
 }

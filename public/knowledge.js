@@ -70,7 +70,7 @@ function atlasQuestion(mode,index){
  const visual=flag?'<div class="flagFrame"><img src="atlas/'+flagsAtlas[index][0]+'.png" alt="'+flagsAtlas[index][1]+'"></div>':'<div class="atlasTicket"><small>DESTINO DA VIAGEM</small><b>'+country+'</b></div>';
  return {label:flag?'Arquivo de bandeiras':'Bilhete de viagem',prompt:flag?'A qual país pertence esta bandeira?':'Em qual capital termina esta viagem?',right,options:atlasShuffle([right,...atlasShuffle(pool).slice(0,3)]),visual,explain:flag?country+' — '+flagsAtlas[index][1]:capital+' é a capital do país '+country+'.'};
 }
-function openExpedition(mode){
+function openExpedition(mode,trail){
  if(mode<3)return openGeo(mode);
  const dialog=document.getElementById('atlasDialog'),area=dialog.querySelector('.atlasBody');
  const [title,topic,help,color]=expeditions[mode];dialog.style.setProperty('--tint',color);
@@ -78,25 +78,25 @@ function openExpedition(mode){
  dialog.showModal();let deck,turn,score;
  function start(){
   const source=mode===3?spaceLog:mode===0?flagsAtlas:destinations;
-  deck=atlasShuffle(source.map((_,i)=>i).filter(i=>mode!==2||i!==11)).slice(0,6);turn=score=0;round();
+  deck=atlasShuffle(trail?.indices??source.map((_,i)=>i).filter(i=>mode!==2||i!==11)).slice(0,6);turn=score=0;round();
  }
  function round(){
   const q=atlasQuestion(mode,deck[turn]);
-  area.innerHTML='<div class="atlasHud"><span>Rodada '+(turn+1)+' de 6</span><progress max="6" value="'+turn+'"></progress><b>'+score+' pts</b></div><div class="atlasStage">'+q.visual+'</div><h3 tabindex="-1">'+q.prompt+'</h3><div class="atlasOptions">'+q.options.map((v,k)=>'<button data-pick="'+v+'">'+(mode===1?'':'<small>'+('ABCD'[k])+'</small>')+v+'</button>').join('')+'</div><div class="atlasFeedback" aria-live="polite"></div>';
+  area.innerHTML='<div class="atlasHud"><span>Rodada '+(turn+1)+' de '+deck.length+'</span><progress max="'+deck.length+'" value="'+turn+'"></progress><b>'+score+' pts</b></div><div class="atlasStage">'+q.visual+'</div><h3 tabindex="-1">'+q.prompt+'</h3><div class="atlasOptions">'+q.options.map((v,k)=>'<button data-pick="'+v+'">'+(mode===1?'':'<small>'+('ABCD'[k])+'</small>')+v+'</button>').join('')+'</div><div class="atlasFeedback" aria-live="polite"></div>';
   area.querySelector('h3').focus();const controls=area.querySelectorAll('[data-pick]');
   for(const b of controls)b.onclick=()=>{
    const ok=b.dataset.pick===q.right;if(ok)score+=100;jingle(ok);
    for(const control of controls){control.disabled=true;if(control.dataset.pick===q.right)control.classList.add('atlasCorrect');else if(control.dataset.pick===b.dataset.pick)control.classList.add('atlasMiss')}
    area.querySelector('.atlasHud b').textContent=score+' pts';area.querySelector('progress').value=turn+1;
-   const fb=area.querySelector('.atlasFeedback');fb.innerHTML='<p><b>'+(ok?'Acertou!':'Resposta correta · '+q.right)+'</b> '+q.explain+'</p><button class="primary">'+(turn===5?'Ver resultado':'Próxima rodada')+'</button>';
-   const next=fb.querySelector('button');next.focus();next.onclick=()=>{if(++turn<6)round();else finish()};
+   const fb=area.querySelector('.atlasFeedback');fb.innerHTML='<p><b>'+(ok?'Acertou!':'Resposta correta · '+q.right)+'</b> '+q.explain+'</p><button class="primary">'+(turn===deck.length-1?'Ver resultado':'Próxima rodada')+'</button>';
+   const next=fb.querySelector('button');next.focus();next.onclick=()=>{if(++turn<deck.length)round();else finish()};
   };
  }
  function finish(){
-  recordGame('atlas-'+mode,score);
-  area.innerHTML='<img class="atlasSky" src="atlas/cover'+mode+'.png" alt=""><h3 tabindex="-1">Expedição concluída</h3><p>Você acertou '+score/100+' de 6 e marcou <b>'+score+' pontos</b>.</p><div class="atlasEnd"><button class="primary">Jogar novamente</button><button class="small">Voltar a Conhecimentos</button></div>';
+  if(trail){trail.onComplete()}else recordGame('atlas-'+mode,score);
+  area.innerHTML='<img class="atlasSky" src="atlas/cover'+mode+'.png" alt=""><h3 tabindex="-1">Expedição concluída</h3><p>Você acertou '+score/100+' de '+deck.length+' e marcou <b>'+score+' pontos</b>.</p><div class="atlasEnd"><button class="primary">Jogar novamente</button><button class="small">Voltar a Conhecimentos</button></div>';
   area.querySelector('h3').focus();area.querySelector('.primary').onclick=start;area.querySelector('.small').onclick=()=>{dialog.close();page('Conhecimentos')};
  }
- area.innerHTML='<img class="atlasSky" src="atlas/cover'+mode+'.png" alt=""><p>'+help+'</p><p>São seis rodadas. Cada acerto vale 100 pontos.</p><button class="primary">Iniciar expedição</button>';
+ area.innerHTML='<img class="atlasSky" src="atlas/cover'+mode+'.png" alt=""><p>'+help+'</p><p>Rodadas: '+(trail?.indices.length??6)+'. Cada acerto vale 100 pontos.</p><button class="primary">Iniciar expedição</button>';
  area.querySelector('button').onclick=start;
 }

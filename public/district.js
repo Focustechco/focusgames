@@ -8,7 +8,7 @@ const districtMachineGenres=['Ação','Clássicos','Ação','Plataforma'];
 const districtLabGenres=['Estratégia','Puzzle','Puzzle','Estratégia','Estratégia','Estratégia','Puzzle','Ação','Retrô'];
 const districtArt={
  'Arcade':['arcade','neon/stick.png','Fliperamas, desafios de reflexo e puzzles. Escolha um jogo.'],
- 'Conhecimentos':['conhecimentos','neon/book.png','Explore geografia, espaço, robótica, história, filosofia e empreendedorismo.'],
+ 'Conhecimentos':['conhecimentos',null,'Explore geografia, espaço, robótica, história, filosofia e empreendedorismo.'],
  'Trilhas':['trilhas',null,'Pratique tecnologia, produto e negócios com quizzes e desafios.'],
  'Aventura':['aventura',null,'Atravesse o cânion, explore o bosque ou pilote uma nave.'],
  'Focus Million':['million','neon/cup.png','Nove perguntas contra o relógio. Acerte todas para chegar a 1 milhão de pontos.'],
@@ -47,6 +47,7 @@ function districtCatalog(pageName){
  return casinoGames.map(([title,icon,desc],i)=>districtGame('casino-'+i,title,filters[i],desc,null,()=>casinoOpen(i),icon))
 }
 function districtPage(pageName){
+ if(pageName==='Conhecimentos'){academyPage();return}
  const [theme,icon,subtitle]=districtArt[pageName],games=districtCatalog(pageName);
  const interior=districtInteriors[pageName];
  const isMillion=pageName==='Focus Million',isCasino=pageName==='Cassino';
