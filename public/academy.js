@@ -1,48 +1,48 @@
 // Each unit targets a specific activity. The full versions remain available below the trail.
 const academyThemes=[
- ['geo','Geografia','◎','#79e5cb',[
+ ['geo','Geografia','◎',[
   ['Bandeiras','Identifique países pelas cores e pelos símbolos.','geo',0],
   ['Capitais','Encontre a capital de cada destino.','geo',1],
   ['Localização','Procure os países no mapa-múndi.','geo',2],
   ['Continentes','Reconheça as grandes divisões do planeta.','geo',4],
   ['Geografia física','Investigue paisagens e processos naturais.','geo',16]
  ]],
- ['space','Espaço','✦','#c9a8ff',[
+ ['space','Espaço','✦',[
   ['Planetas rochosos','Explore os mundos mais próximos do Sol.','space',[0,1,2]],
   ['Gigantes do Sistema Solar','Passe por Júpiter, Saturno, Urano e Netuno.','space',[3,4,5,6]],
   ['Luas e eclipses','Acompanhe fases, sombras e luas distantes.','space',[9,10,11,12]],
   ['Asteroides e cometas','Siga a trilha dos pequenos corpos celestes.','space',[7,8]],
   ['Missão de revisão','Reúna as pistas sobre o Sol e o Sistema Solar.','space',[13,0,4,11]]
  ]],
- ['robot','Robótica','⚙','#7edcff',[
+ ['robot','Robótica','⚙',[
   ['Primeiros comandos','Monte sua primeira sequência para alcançar a bateria.','robot',0,0],
   ['Percursos com curvas','Planeje uma rota com mudanças de direção.','robot',0,4],
   ['Comandos duplos','Percorra duas casas com uma instrução.','robot',1,0],
   ['Sensores','Leia as placas e ajuste a direção do robô.','robot',2,0],
   ['Oficina de consertos','Encontre uma instrução errada e corrija a fita.','robot',3,0]
  ]],
- ['logic','Lógica','◇','#f8cb7f',[
+ ['logic','Lógica','◇',[
   ['Sequências','Descubra a regra que liga os primeiros termos.','logic',0],
   ['Condições','Preveja o que acontece quando uma regra é atendida.','logic',1],
   ['Repetições','Conte quantas vezes uma instrução será executada.','logic',2],
   ['Operadores lógicos','Combine condições com E, OU e NÃO.','logic',3],
   ['Depuração','Compare o resultado esperado com o que aconteceu.','logic',4]
  ]],
- ['history','História','⌛','#ffba8c',[
+ ['history','História','⌛',[
   ['Brasil no tempo','Ordene acontecimentos da história brasileira.','discovery',0,[0,2]],
   ['Mudanças no mundo','Organize acontecimentos políticos em ordem cronológica.','discovery',0,[3,5]],
   ['Pistas materiais','Compare vestígios, fotos e registros de época.','discovery',1,[0,2,3]],
   ['Vozes e testemunhos','Distinga perspectivas e verifique o que cada fonte sustenta.','discovery',1,[1,4,5]],
   ['Séculos de descobertas','Monte sequências sobre esporte e exploração espacial.','discovery',0,[1,4]]
  ]],
- ['philosophy','Filosofia','✧','#d3adff',[
+ ['philosophy','Filosofia','✧',[
   ['Razões e conclusões','Identifique a ideia que as razões sustentam.','discovery',2,[1,4]],
   ['Contraexemplos','Teste uma regra geral usando casos concretos.','discovery',2,[0,5]],
   ['Diálogo socrático','Faça perguntas que ajudam a examinar uma definição.','discovery',2,[2,1]],
   ['Critérios de justiça','Compare formas de tratar situações diferentes.','discovery',2,[3,2]],
   ['Evidência e revisão','Avalie as evidências e revise suas conclusões.','discovery',2,[5,0,4]]
  ]],
- ['business','Empreendedorismo','↗','#ffcc87',[
+ ['business','Empreendedorismo','↗',[
   ['Descoberta de clientes','Investigue necessidades e defina uma proposta de valor.','discovery',3,[0,2]],
   ['Teste antes de investir','Planeje um piloto e compare a resposta do público.','discovery',3,[1,3,5]],
   ['Bancada de custos','Monte um kit com três itens dentro do orçamento.','discovery',4],
@@ -138,25 +138,26 @@ function academyLogicGame(title,questions,onComplete){
 }
 
 function academyPage(){
- main.innerHTML='<section class="district districtInterior district--conhecimentos academy"><div class="interiorScenery" aria-hidden="true"></div><div class="districtContent interiorHall"><div class="interiorIntro"><h1>Conhecimentos</h1><p>Escolha um tema e avance de casa em casa.</p></div><section class="academyPanel"><div class="academyControls"><label for="academyTheme">Tema da trilha<select id="academyTheme"></select></label><p class="academyProgress" role="status"></p></div><ol class="academyPath" aria-label="Unidades da trilha"></ol><div class="academyExplore"></div></section></div></section>';
+ main.innerHTML='<section class="district districtInterior district--conhecimentos academy"><div class="interiorScenery" aria-hidden="true"></div><div class="districtContent interiorHall"><div class="interiorIntro"><h1>Conhecimentos</h1><p>Escolha um tema e avance de casa em casa.</p></div><section class="academyPanel"><div class="academyControls"><div><h2 class="academyTrailTitle"></h2><p class="academyProgress" role="status"></p></div><label for="academyTheme">Tema da trilha<select id="academyTheme"></select></label></div><ol class="academyPath" aria-label="Unidades da trilha"></ol><div class="academyExplore"></div></section></div></section>';
+ const title=main.querySelector('.academyTrailTitle');
  const select=main.querySelector('#academyTheme'),path=main.querySelector('.academyPath'),progress=main.querySelector('.academyProgress'),explore=main.querySelector('.academyExplore');
  for(const [key,name] of academyThemes)select.add(new Option(name,key));
  select.add(new Option('Favoritos','favorites'));
  select.value=academyTheme;
  select.onchange=()=>{academyTheme=select.value;academySave();draw()};
  function draw(){
-  const panel=path.closest('.academyPanel'),favorites=academyTheme==='favorites',games=districtCatalog('Conhecimentos');
+  const favorites=academyTheme==='favorites',games=districtCatalog('Conhecimentos');
   path.replaceChildren();explore.replaceChildren();path.hidden=favorites;
   if(favorites){
    const saved=games.filter(game=>districtFavorites.has(game.id));
-   panel.style.setProperty('--academy-tint','#ffdc9f');
+   title.textContent='Favoritos';
    progress.textContent=saved.length===1?'1 jogo favorito':saved.length+' jogos favoritos';
    if(saved.length)explore.append(gameList(saved,draw));
    else explore.append(Object.assign(document.createElement('p'),{textContent:'Use a estrela junto aos jogos de um tema para encontrá-los aqui.'}));
    return;
   }
-  const [key,name,icon,tint,units]=academyThemes.find(theme=>theme[0]===academyTheme);
-  panel.style.setProperty('--academy-tint',tint);
+  const [key,name,icon,units]=academyThemes.find(theme=>theme[0]===academyTheme);
+  title.textContent=name;
   path.setAttribute('aria-label','Unidades de '+name);
   function update(){
    const completed=academyProgress[key]??0;
@@ -165,14 +166,15 @@ function academyPage(){
     const button=stop.querySelector('button'),marker=stop.querySelector('.academyMarker'),status=stop.querySelector('.academyStatus');
     const stage=index<completed?'done':index===completed?'open':'locked';
     stop.dataset.state=stage;button.disabled=stage==='locked';
-    marker.textContent=stage==='done'?'✓':stage==='locked'?'•':icon;
+    marker.textContent=stage==='done'?'✓':stage==='locked'?'':index===units.length-1?'★':icon;
+    stop.querySelector('.academyFox').hidden=stage!=='open'&&!(completed===units.length&&index===units.length-1);
     status.textContent=stage==='done'?'Concluída':stage==='open'?'Disponível':'Conclua a anterior';
     if(stage==='open')stop.setAttribute('aria-current','step');else stop.removeAttribute('aria-current');
    }
   }
   for(const [index,unit] of units.entries()){
    const stop=document.createElement('li');
-   stop.innerHTML='<button type="button" class="academyUnit"><span class="academyHouse" aria-hidden="true"><span class="academyMarker"></span></span><span class="academyCopy"><small></small><strong></strong><span class="academyDescription"></span><span class="academyStatus"></span></span></button>';
+   stop.innerHTML='<button type="button" class="academyUnit"><span class="academyNode" aria-hidden="true"><span class="academyMarker"></span></span><span class="academyCopy"><small></small><strong></strong><span class="academyDescription"></span><span class="academyStatus"></span></span><img class="academyFox" src="neon/lume-trilha.webp" alt="" width="360" height="360" hidden></button>';
    stop.querySelector('small').textContent='Unidade '+(index+1);
    stop.querySelector('strong').textContent=unit[0];stop.querySelector('.academyDescription').textContent=unit[1];
    stop.firstElementChild.onclick=()=>academyLaunch(unit,()=>{
