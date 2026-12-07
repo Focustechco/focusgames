@@ -11,12 +11,15 @@ function tone(bus,hz,when,length,volume,type){
 }
 function toHz(note){return 440*Math.pow(2,(note-69)/12)}
 function musicTick(){
- if(engine.state!=='running'||engine.currentTime<phraseUntil)return;
- if(typeof millionMusicActive==='function'&&millionMusicActive()){millionMusicTick();return}
+ if(engine.state!=='running')return;
+ if(engine.currentTime<phraseUntil){stopRadioVoice();return}
+ if(typeof millionMusicActive==='function'&&millionMusicActive()){stopRadioVoice();millionMusicTick();return}
  if(nextBeat<engine.currentTime)nextBeat=engine.currentTime+.015;
  while(nextBeat<engine.currentTime+.14){
   const track=radioTracks[prefs.station],unit=60/track.bpm/4;
-  scoreRadioStep(track,beat,nextBeat,unit);beat++;nextBeat+=unit;
+  if(track.groove){prepareRadioVoice(track);scoreStreetStep(track,beat,nextBeat,unit)}
+  else scoreRadioStep(track,beat,nextBeat,unit);
+  beat++;nextBeat+=unit;
   if(beat===RADIO_STEPS){beat=0;if(prefs.auto){prefs.station=(prefs.station+1)%radioTracks.length;saveAudio();soundUI()}}
 
  }
@@ -27,6 +30,7 @@ function mix(){
  master.gain.setTargetAtTime(audible?1:0,engine.currentTime,.012);
  musicBus.gain.setTargetAtTime(prefs.music?prefs.volume/100:0,engine.currentTime,.012);
  effectBus.gain.setTargetAtTime(prefs.fx?1:0,engine.currentTime,.012);
+ if(!audible||!prefs.music)stopRadioVoice();
  clearInterval(loop);if(audible&&prefs.music){nextBeat=engine.currentTime+.02;musicTick();loop=setInterval(musicTick,90)}
 }
 function unlock(){
@@ -42,7 +46,7 @@ function soundUI(){
  [...radioList.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===prefs.station)));
  audioState.textContent=prefs.mute?'Todo o áudio está silenciado.':'';
 }
-function tune(index){prefs.station=(index+radioTracks.length)%radioTracks.length;beat=0;prefs.music=true;unlock();mix();saveAudio();soundUI()}
+function tune(index){stopRadioVoice();prefs.station=(index+radioTracks.length)%radioTracks.length;const voice=radioTracks[prefs.station].voice;if(radioVoiceBuffers.get(voice)===false)radioVoiceBuffers.delete(voice);beat=0;prefs.music=true;unlock();mix();saveAudio();soundUI()}
 radioTracks.forEach((track,i)=>{const button=document.createElement('button');button.innerHTML='<small></small><strong></strong>';button.querySelector('small').textContent=track.genre.split(' · ')[0];button.querySelector('strong').textContent=track.title;button.onclick=()=>tune(i);radioList.append(button)});
 function openAudio(){unlock();soundUI();audioPanel.showModal()}
 sound.onclick=openAudio;radioPrev.onclick=()=>tune(prefs.station-1);radioNext.onclick=()=>tune(prefs.station+1);
