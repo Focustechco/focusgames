@@ -79,16 +79,17 @@ function districtPage(pageName){
    const item=document.createElement('article');item.className='districtCard';item.dataset.game=game.id;
    item.innerHTML='<div class="districtCover"><button type="button" class="districtFavorite"></button></div><div class="districtCopy"><h2></h2><p></p><div class="districtCardFoot"><span></span><button type="button" class="districtPlay"><span aria-hidden="true">▶</span> Jogar</button></div></div>';
    const cover=item.querySelector('.districtCover');
-   if(game.id==='arcade-chess'){
+   const hasCover=pageName==='Arcade'&&arcadeCoverCard(item,game);
+   if(!hasCover&&game.id==='arcade-chess'){
     const art=document.createElement('div');art.className='chessCoverArt';art.setAttribute('aria-hidden','true');
     art.innerHTML='<span>♞</span><span>♚</span><span>♜</span>';
     cover.prepend(art);
-   }else if(game.id===fusionGameId){
+   }else if(!hasCover&&game.id===fusionGameId){
     const art=document.createElement('div');art.className='fusionCoverArt';art.setAttribute('aria-hidden','true');
     art.innerHTML='<span>64</span><span>128</span><span>256</span><span>512</span><span>1024</span><strong>2048</strong>';
     cover.prepend(art);
-   }else if(game.image){const img=document.createElement('img');img.src=game.image;img.alt='';img.loading='lazy';cover.prepend(img)}
-   else{const symbol=document.createElement('span');symbol.className='districtCardSymbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=game.detail;cover.prepend(symbol)}
+   }else if(!hasCover&&game.image){const img=document.createElement('img');img.src=game.image;img.alt='';img.loading='lazy';cover.prepend(img)}
+   else if(!hasCover){const symbol=document.createElement('span');symbol.className='districtCardSymbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=game.detail;cover.prepend(symbol)}
    const favorite=item.querySelector('.districtFavorite');
    function favoriteLabel(){
     const saved=districtFavorites.has(game.id);
@@ -102,8 +103,9 @@ function districtPage(pageName){
     if(selected==='Favoritos'&&!districtFavorites.has(game.id)){draw();(grid.querySelector('.districtFavorite')||tabs.querySelector('[aria-pressed=true]')).focus()}
     else favoriteLabel()
    };
-   item.querySelector('h2').textContent=game.title;item.querySelector('p').textContent=game.description;
-   item.querySelector('.districtCardFoot>span').textContent=game.image&&game.detail?game.detail:game.genre;
+   if(!hasCover)item.querySelector('h2').textContent=game.title;
+   item.querySelector('p').textContent=game.description;
+   item.querySelector('.districtCardFoot>span').textContent=(hasCover||game.image)&&game.detail?game.detail:game.genre;
    const play=item.querySelector('.districtPlay');play.setAttribute('aria-label','Jogar '+game.title);play.onclick=game.launch;
    grid.append(item)
   }
