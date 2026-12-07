@@ -82,58 +82,73 @@
 }
 @keyframes millionLights {from{opacity:.5}to{opacity:1}}
 
-.millionCategories {
-  margin:30px 0 12px;
-  color:var(--million-gold);
-  scroll-margin-top:95px;
-}
-.district--million .districtGrid {grid-template-columns:repeat(3,minmax(0,1fr))}
-.district--million .districtCard {
-  border-color:#c7865b;
-  box-shadow:0 0 12px #a7443a41;
-}
-.district--million .districtCover {border-color:#a16655}
-.district--million .districtFilters button {
-  border-color:#87503e;
-  background:#320f20;
-}
-.district--million .districtFilters button[aria-pressed=true],
-.district--million .districtPlay {color:#2d0c1b;background:linear-gradient(#ffdf9e,#efa449)}
-.district--million .districtContent details {background:#2d1222;border-color:#79443d}
-
 #millionDialog {
-  width:min(1120px,96vw);
-  max-height:calc(100dvh - 14px);
+  width:min(1510px,100vw);
+  max-width:none;
+  min-height:min(850px,100dvh);
+  max-height:100dvh;
   margin:auto;
   padding:0;
   overflow:auto;
   overscroll-behavior:contain;
-  border:1px solid var(--million-edge);
-  border-radius:16px;
-  background:radial-gradient(ellipse at 46% 2%,#55142b,#170b17 72%);
+  border:1px solid #b87a46;
+  border-radius:clamp(0px,1vw,17px);
+  background:
+    linear-gradient(180deg,#15081291,#200812d4 43%,#140914 96%),
+    var(--million-set) center 62%/cover;
+  box-shadow:0 0 95px #98402055;
 }
-#millionDialog::backdrop {background:#10060eea}
-.millionStageSet {
-  min-height:clamp(100px,16vw,180px);
-  background-position:center 72%;
-  background-image:linear-gradient(0deg,#3d0f27b3,transparent 40%),var(--million-set);
-}
+#millionDialog::backdrop {background:#10060ef5}
 .millionTop,.millionHud {display:flex;align-items:center;gap:10px;justify-content:space-between}
 .millionTop {
-  padding:10px clamp(12px,3vw,24px);
-  border-bottom:1px solid #79443d;
-  background:#29101f;
+  position:relative;
+  z-index:2;
+  padding:clamp(13px,2vw,25px) clamp(15px,4vw,66px);
+  border-bottom:1px solid #b97a4d;
+  box-shadow:0 6px 28px #170609a0;
+  background:linear-gradient(90deg,#170c17eb,#501528eb,#170c17eb);
 }
 .millionTop h2 {
-  font:clamp(1.05rem,4vw,1.4rem) var(--focus-font-display);
-  color:var(--million-gold);
+  font:900 clamp(1.1rem,3.3vw,2.85rem)/1 Georgia,serif;
+  color:#ffd695;
+  text-transform:uppercase;
   margin:0;
+  letter-spacing:.07em;
+  text-shadow:0 2px #5b201c,0 0 24px #f78b43a8;
 }
-#millionBoard {
+.millionTop h2 span {color:#fff1db}
+.millionTopActions {display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.millionThemes {position:relative;margin:0}
+.millionThemes summary {
+  padding:10px 8px;
+  min-height:42px;
+  cursor:pointer;
+  color:#ffe5bd;
+  font-weight:700;
+}
+.millionThemes form {
+  position:absolute;
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(185px,245px);
-  gap:clamp(14px,3vw,26px);
-  padding:clamp(12px,3vw,24px);
+  gap:9px;
+  z-index:3;
+  top:calc(100% + 8px);
+  right:0;
+  width:min(260px,80vw);
+  padding:14px;
+  border:1px solid #d09b6e;
+  border-radius:10px;
+  background:#261021;
+  box-shadow:0 8px 24px #090509cc;
+}
+.millionThemes select {min-height:42px;width:100%;border:1px solid #ab775a;border-radius:6px;background:#35192d;color:#fff2df;font:inherit;padding:6px}
+#millionBoard {
+  width:min(100%,1280px);
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(185px,265px);
+  align-items:start;
+  gap:clamp(16px,3vw,37px);
+  padding:clamp(18px,4vw,60px) clamp(13px,4vw,50px);
 }
 .millionCabinet button:not(.primary) {
   padding:8px 12px;
@@ -147,7 +162,9 @@
 .millionCabinet button:disabled {opacity:.5;cursor:default}
 .millionHud {color:var(--million-muted);font-size:.9rem}
 .millionHud .millionTime {
-  min-width:3.6em;
+  min-width:4.1em;
+  font-size:clamp(.95rem,2.4vw,1.55rem);
+  font-weight:800;
   padding:5px 8px;
   text-align:center;
   color:var(--million-gold);
@@ -159,19 +176,26 @@
 .millionHud .millionTime.urgent {color:#ffabb1;background:#691832;border-color:#e6798f}
 .millionTimeBar {width:100%;accent-color:#eeb670}
 .millionQuestion {
-  min-height:100px;
+  min-height:clamp(112px,16vw,198px);
+  display:grid;
+  place-content:center;
+  text-align:center;
   margin:9px 0 12px;
   padding:clamp(14px,3vw,24px);
   border:1px solid var(--million-edge);
-  border-radius:10px;
-  background:linear-gradient(145deg,#481929,#22101c 82%);
-  box-shadow:inset 4px 0 var(--million-gold);
+  border-radius:clamp(10px,2vw,25px);
+  border-color:#f3bb79;
+  background:radial-gradient(ellipse at 50% 0%,#702c43,#261128 75%);
+  box-shadow:inset 0 0 0 3px #e5a36921,0 7px 32px #0f07159e,0 0 23px #ff995533;
 }
 .millionQuestion small {font-weight:750;letter-spacing:.08em;color:var(--million-gold)}
-.millionQuestion h3 {font-size:clamp(1.08rem,2.5vw,1.55rem);line-height:1.35;margin:7px 0 0}
-.millionChoices {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.millionQuestion h3 {font-size:clamp(1.2rem,3vw,2.25rem);line-height:1.22;text-wrap:balance;margin:7px 0 0}
+.millionChoices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .millionCabinet .millionChoices button {
-  min-height:56px;
+  min-height:clamp(58px,6vw,84px);
+  background:linear-gradient(145deg,#401b37,#251125);
+  border-color:#b67d55;
+  border-radius:13px;
   display:flex;
   align-items:center;
   gap:10px;
@@ -186,7 +210,7 @@
   flex:none;
   color:#2b0b16;
   background:var(--million-gold);
-  border-radius:5px;
+  border-radius:50%;
   font-weight:800;
 }
 .millionCabinet .millionChoices button[aria-pressed=true] {background:#62342e;border-color:#ffda9c}
@@ -207,7 +231,8 @@
   padding:13px;
   border:1px solid var(--million-edge);
   border-radius:11px;
-  background:linear-gradient(#2e1523,#1a0b17);
+  background:linear-gradient(#2e1523f7,#1a0b17f7);
+  box-shadow:0 8px 25px #110912a8;
 }
 .millionLadder h3 {margin:3px 0 10px;color:var(--million-gold);font-size:1rem}
 .millionLadder ol {display:grid;gap:3px;padding:0;margin:0;list-style:none}
@@ -242,17 +267,17 @@
 nav{min-width:0}
 nav button{white-space:nowrap}
 @media(max-width:1050px){.bar nav{overflow-x:auto}}
-@media(max-width:730px){.district--million .districtGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
   #millionBoard,.millionChoices{grid-template-columns:1fr}
-  .millionStageSet{min-height:80px}
+  .millionThemes form{right:auto;left:50%;transform:translateX(-50%)}
+  .millionTopActions{gap:4px}
+  .millionTop h2 span{display:block}
   .millionLadder ol{grid-template-columns:repeat(3,1fr)}
   .millionLadder li{grid-template-columns:1fr;padding:4px;gap:2px}
   .millionLadder li>span{display:none}
   .millionCabinet .millionChoices button{min-height:48px}
 }
 @media(max-width:450px){
-  .district--million .districtGrid{grid-template-columns:1fr}
   .millionEntrance{min-height:385px}
 }
 @media(prefers-reduced-motion:reduce){.millionSpotlights{animation:none}}

@@ -2,7 +2,6 @@ const districtFavoritesKey='focus-district-favorites';
 const districtFilters=new Map();
 let districtFavorites=new Set();
 try{districtFavorites=new Set(JSON.parse(localStorage.getItem(districtFavoritesKey)||'[]'))}catch{}
-const districtCovers={geral:['atlas/cover1.png','discover/art0.png','atlas/cover3.png'],tech:['neon/track0.webp','lab/art6.png','lab/art3.png']};
 const districtTrackGenres=['Desenvolvimento','Design','Negócios','Desenvolvimento','Produto','Negócios','Desenvolvimento','Desenvolvimento','Produto','Segurança','Dados'];
 const districtMachineGenres=['Ação','Clássicos','Ação','Plataforma'];
 const districtLabGenres=['Estratégia','Puzzle','Puzzle','Estratégia','Estratégia','Estratégia','Puzzle','Ação','Retrô'];
@@ -39,19 +38,16 @@ function districtCatalog(pageName){
   ...robotWorlds.map(([title,skill,desc],i)=>districtGame('robot-'+i,title,'Robótica e lógica',desc,'robot'+i+'.png',()=>openRobot(i),skill+' · '+robotSolved(i).length+'/8 puzzles')),
   ...discoveryGames.map(([title,topic,desc],i)=>districtGame('discover-'+i,title,topic,desc,'discover/art'+i+'.png',()=>openDiscovery(i)))
  ];
- if(pageName==='Focus Million'){
-  const indexes={geral:0,tech:0};
-  return millionTopics.map(([title,type],i)=>districtGame('million-'+i,title,type==='geral'?'Conhecimentos gerais':'Tecnologia','Dispute nove perguntas com ajudas e prêmios progressivos.',districtCovers[type][indexes[type]++],()=>millionStart(i)))
- }
  const filters=['Cartas','Roleta','Cartas','Cartas','Dados'];
  const ornaments=['♠','◎','♦','♣','⚄'];
  return casinoGames.map(([title,,desc],i)=>districtGame('casino-'+i,title,filters[i],desc,null,()=>casinoOpen(i),ornaments[i]))
 }
 function districtPage(pageName){
  if(pageName==='Conhecimentos'){academyPage();return}
+ if(pageName==='Focus Million'){millionEnterDistrict(districtArt[pageName][2]);return}
  const [theme,icon,subtitle]=districtArt[pageName],games=districtCatalog(pageName);
  const interior=districtInteriors[pageName];
- const isMillion=pageName==='Focus Million',isCasino=pageName==='Cassino';
+ const isCasino=pageName==='Cassino';
  const catalog='<div class="districtTools"><div class="districtFilters" aria-label="Filtrar jogos"></div><div class="districtExtra"></div></div><div class="districtGrid"></div><p class="districtEmpty" role="status" hidden></p>';
  if(isCasino){
   main.innerHTML='<section class="district district--casino"><div class="casinoLobby"><div class="casinoFelt"><div class="casinoMarquee"><h1>Cassino</h1><p>Escolha um jogo na mesa</p></div>'+catalog+'<p class="casinoPractice">Fichas gratuitas, sem valor monetário.</p></div></div></section>';
@@ -59,15 +55,9 @@ function districtPage(pageName){
   const [heading,prompt]=interior;
   main.innerHTML='<section class="district district--'+theme+' districtInterior"><div class="interiorScenery" aria-hidden="true"></div><div class="districtContent interiorHall"><div class="interiorIntro"><h1>'+heading+'</h1><p>'+subtitle+'</p></div><div class="interiorCatalog"><h2>'+prompt+'</h2>'+catalog+'</div></div></section>';
  }else{
-  const hero=isMillion?millionEntrance(subtitle):
-   '<div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+pageName+'</h1><p>'+subtitle+'</p></div></div></div>';
-  main.innerHTML='<section class="district district--'+theme+'">'+hero+'<div class="districtContent">'+(isMillion?'<h2 class="millionCategories" id="millionThemesHeading" tabindex="-1">Escolha o tema</h2>':'')+catalog+'</div></section>';
+  const hero='<div class="districtHero"><div class="districtHeroInner"><span class="districtEmblem"><img src="'+icon+'" alt=""></span><div><h1>'+pageName+'</h1><p>'+subtitle+'</p></div></div></div>';
+  main.innerHTML='<section class="district district--'+theme+'">'+hero+'<div class="districtContent">'+catalog+'</div></section>';
  }
- if(isMillion)main.querySelector('.millionEnter').onclick=()=>{
-  const themes=main.querySelector('#millionThemesHeading');
-  themes.focus({preventScroll:true});
-  themes.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- };
  const tabs=main.querySelector('.districtFilters'),toolbar=main.querySelector('.districtExtra'),grid=main.querySelector('.districtGrid'),empty=main.querySelector('.districtEmpty');
  const genres=['Todos',...new Set(games.map(g=>g.genre)),'Favoritos'];
  let selected=districtFilters.get(pageName)||'Todos';
@@ -123,10 +113,6 @@ function districtPage(pageName){
  if(isCasino){
   toolbar.innerHTML='<strong data-casino-balance></strong><button class="small" data-casino-refill>Repor 1.000 fichas</button>';
   const b=toolbar.querySelector('[data-casino-refill]');b.hidden=casinoChips>=10;b.onclick=()=>{casinoSave(1000);b.hidden=true};casinoSave(casinoChips)
- }
- if(pageName==='Focus Million'){
-  const notes=document.createElement('details');notes.innerHTML='<summary>Como jogar</summary><p>Escolha uma alternativa e confirme antes de o tempo acabar. A terceira e a sexta perguntas garantem 10.000 e 100.000 pontos. Se errar ou o tempo acabar, você leva o último prêmio garantido. Ao encerrar voluntariamente, leva o valor atual.</p><p>Use 50/50, dica ou 15 segundos extras. Cada ajuda está disponível uma vez por partida.</p>';
-  main.querySelector('.districtContent').append(notes)
  }
  draw()
 }

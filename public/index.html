@@ -72,10 +72,20 @@
 </dialog>
 <dialog id="rig" aria-labelledby="machineTitle"><div class="machineBar"><div><small>FOCUS ARCADE</small><h2 id="machineTitle"></h2></div><div><button class="machineSound" aria-label="Configurações de áudio">♫</button><button class="machinePause" aria-label="Pausar partida">Ⅱ</button><button onclick="rig.close()" aria-label="Fechar jogo">×</button></div></div><div class="machineScreen"><canvas width="512" height="256" tabindex="0" aria-label="Campo de jogo"></canvas><div class="machineOverlay"><div><h3></h3><p></p><button class="primary"></button></div></div></div><div class="machineDeck"><div class="machineStats"></div><div class="machineControls"></div></div><p class="machineKeys"></p></dialog><dialog id="modal"><button class="close" aria-label="Fechar" onclick="modal.close()">×</button><button class="dialogsound" onclick="openAudio()" aria-label="Configurações de áudio">♫ Áudio</button><div id="game"></div></dialog><dialog id="holdPanel" aria-labelledby="holdTitle"><h2 id="holdTitle"></h2><p id="holdText"></p><div class="actions"><button class="primary" onclick="resumeQuiz()">Retomar partida</button><button class="small" id="quitRound" onclick="leaveQuiz()">Encerrar</button></div></dialog><dialog id="audioPanel" aria-labelledby="audioTitle"><button class="close" aria-label="Fechar áudio" onclick="audioPanel.close()">×</button><h2 id="audioTitle">Rádio Fliperama</h2><section class="tuner"><img id="radioArt" alt=""><div><small id="radioStatus"></small><h3 id="radioName"></h3><span id="radioGenre"></span></div></section><div class="radioTransport"><button id="radioPrev" aria-label="Faixa anterior">◀◀</button><button id="radioPlay"></button><button id="radioNext" aria-label="Próxima faixa">▶▶</button></div><div class="radioList" id="radioList" aria-label="Selecionar faixa"></div><label><span>Volume da música <output id="radioPct"></output></span><input id="radioVolume" type="range" min="0" max="100" aria-label="Volume da música"></label><label><span>Tocar próxima faixa automaticamente</span><input id="radioAuto" type="checkbox"></label><label><span>Efeitos de jogo</span><input id="fxSwitch" type="checkbox"></label><label><span>Silenciar tudo</span><input id="muteSwitch" type="checkbox"></label><p id="audioState" aria-live="polite"></p></dialog><dialog id="millionDialog" class="millionCabinet" aria-labelledby="millionTitle">
   <div class="millionTop">
-    <h2 id="millionTitle">FOCUS MILLION</h2>
-    <button type="button" onclick="openAudio()" aria-label="Abrir configurações de áudio">♫</button>
+    <h2 id="millionTitle"><span>Focus</span> Million</h2>
+    <div class="millionTopActions">
+      <details class="millionThemes">
+        <summary>Temas</summary>
+        <form>
+          <label for="millionTopic">Tema da próxima partida</label>
+          <select id="millionTopic"></select>
+          <button type="submit">Iniciar nova partida</button>
+        </form>
+      </details>
+      <button type="button" data-million-sound aria-pressed="false">♫ Trilha</button>
+      <button type="button" data-million-exit aria-label="Sair do palco">×</button>
+    </div>
   </div>
-  <div class="millionStageSet" aria-hidden="true"><div class="millionSpotlights"></div></div>
   <div id="millionBoard"></div>
 </dialog><dialog id="casinoDialog" aria-labelledby="casinoTitle">
   <div class="casinoHeader"><h2 id="casinoTitle"></h2><div><strong data-casino-balance></strong><button class="casinoExit" type="button" aria-label="Voltar ao seletor">×</button></div></div>
