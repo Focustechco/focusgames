@@ -8,29 +8,45 @@ function millionSetMusic(mode){
 }
 function millionMusicActive(){return Boolean(millionScoreMode)}
 function millionMusicTick(){
- // An original nine-bar sequence using the same mixer as the arcade radio.
- const roots=[45,45,48,43,45,50,48,43,40], riffs=[0,7,12,4,7,12,9,7];
- const interval=millionScoreMode==='tension'?.089:millionScoreMode==='reveal'?.18:.126;
+ // An original marquee theme that turns into a suspense pulse during play.
+ const intro=millionScoreMode==='intro';
+ const roots=intro?[48,53,45,55]:[45,45,48,43,45,50,48,43,40];
+ const riff=intro?[0,4,7,12,7,4,9,7]:[0,7,12,4,7,12,9,7];
+ const interval=intro?.125:millionScoreMode==='tension'?.089:millionScoreMode==='reveal'?.18:.126;
  if(millionMusicNext<engine.currentTime)millionMusicNext=engine.currentTime+.02;
  while(millionMusicNext<engine.currentTime+.15){
   const step=millionBeat%16,root=roots[Math.floor(millionBeat/16)%roots.length],t=millionMusicNext;
   if(step%4===0)tone(musicBus,toHz(root-12),t,.2,.15,'triangle');
-  if(step===0||step===8)for(const n of [0,3,7])tone(musicBus,toHz(root+n),t,.42,.035,'sine');
-  if(step%2===0||step===11)tone(musicBus,toHz(root+12+riffs[(step>>1)%8]),t,.12,.065,'square');
+  if(step===0||step===8)for(const n of [0,intro&&root!==45?4:3,7])tone(musicBus,toHz(root+n),t,.42,.035,'sine');
+  if(step%2===0||step===11)tone(musicBus,toHz(root+12+riff[(step>>1)%8]),t,.12,.065,intro?'triangle':'square');
   if(step%4===2)tone(musicBus,toHz(root+24),t,.045,.035,'triangle');
   millionBeat++;millionMusicNext+=interval;
  }
 }
 function millionEntrance(subtitle){
- return '<div class="millionEntrance"><div class="millionSpotlights" aria-hidden="true"></div><div class="millionEntranceCopy"><h1 aria-label="Focus Million"><span>Focus</span> Million</h1><p>'+subtitle+'</p><button class="primary millionEnter" type="button">Jogar no palco</button></div></div>';
+ return '<div class="millionEntrance"><div class="millionSpotlights" aria-hidden="true"></div><div class="millionEntranceCopy"><h1 aria-label="Focus Million"><span>Focus</span> Million</h1><p>'+subtitle+'</p><button class="primary millionEnter" type="button">Começar o jogo</button><button class="millionEntranceSound" type="button" data-million-sound aria-pressed="false">♫ Trilha</button></div></div>';
 }
 function millionEnterDistrict(subtitle){
  main.innerHTML='<section class="district district--million">'+millionEntrance(subtitle)+'</section>';
  main.querySelector('.millionEnter').onclick=()=>millionStart(millionTopic);
- millionStart(millionTopic);
+ millionBindSound();
+ unlock();millionSetMusic('intro');
+}
+function millionBindSound(){
+ const buttons=document.querySelectorAll('[data-million-sound]');
+ const sync=()=>{for(const button of buttons){
+  const enabled=prefs.music&&!prefs.mute;
+  button.setAttribute('aria-pressed',String(enabled));
+  button.textContent=enabled?'♫ Trilha':'♫ Trilha pausada';
+ }};
+ for(const button of buttons)button.onclick=()=>{
+  if(prefs.mute){prefs.mute=false;prefs.music=true}else prefs.music=!prefs.music;
+  unlock();mix();saveAudio();soundUI();sync()
+ };
+ sync();
 }
 function millionFanfare(){
- if(!engine||engine.state!=='running'||prefs.mute||!prefs.music)return;
+ if(!engine||prefs.mute||!prefs.music)return;
  [57,60,64,69,76].forEach((note,i)=>tone(musicBus,toHz(note),engine.currentTime+.025+i*.065,i===4?.42:.17,.13,'triangle'));
 }
 function millionDeck(topic){
@@ -49,10 +65,7 @@ function millionStart(topic){
  }
  millionTopic=topic;select.value=topic;themes.open=false;
  themes.querySelector('form').onsubmit=e=>{e.preventDefault();millionStart(Number(select.value))};
- const sound=dlg.querySelector('[data-million-sound]');
- function syncSound(){sound.setAttribute('aria-pressed',String(prefs.music));sound.textContent=prefs.music?'♫ Trilha':'♫ Trilha pausada'}
- sound.onclick=()=>{prefs.music=!prefs.music;unlock();mix();saveAudio();soundUI();syncSound()};
- syncSound();
+ millionBindSound();
  function exit(){
   if(themes.open){themes.open=false;themes.querySelector('summary').focus();return}
   if(millionRound?.active)millionQuitPanel();
@@ -69,7 +82,8 @@ function millionStart(topic){
  millionQuestion();
 }
 function millionClose(){
- clearInterval(millionClock);millionRound=null;millionSetMusic('');
+ clearInterval(millionClock);millionRound=null;millionSetMusic(screen==='Focus Million'?'intro':'');
+ if(screen==='Focus Million')main.querySelector('.millionEnter')?.focus();
 }
 const millionTimeLabel=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
 function millionStepTime(index){return [45,35,25][Math.floor(index/3)]}
@@ -77,7 +91,7 @@ function millionQuestion(){
  const run=millionRound,q=run.deck[run.index],root=document.getElementById('millionBoard'), time=millionStepTime(run.index);
  root.dataset.scene='playing';run.active=true;run.selected=null;run.deadline=Date.now()+time*1000;
  const heading=millionTopics[run.topic][0];
- root.innerHTML='<div class="millionStage"><div class="millionHud"><span>'+heading+'</span><b>Pergunta '+(run.index+1)+' de 9</b><span class="millionTime" aria-label="Tempo restante">'+millionTimeLabel(time)+'</span></div><progress class="millionTimeBar" max="'+time+'" value="'+time+'" aria-label="Tempo restante"></progress><div class="millionQuestion"><small>VALE '+millionFormat(millionPrizes[run.index])+' PONTOS</small><h3 tabindex="-1"></h3></div><div class="millionChoices"></div><div class="millionControls"><button class="primary" data-confirm disabled>Confirmar resposta</button><button data-quit>Parar e levar '+millionFormat(run.points)+'</button></div><div class="millionTools"><button data-help="half">50/50</button><button data-help="hint">Dica</button><button data-help="time">+15 segundos</button></div><div class="millionNotice" role="status"></div></div><aside class="millionLadder"><h3>Escada de prêmios</h3><ol></ol><p>Seguro · '+millionFormat(run.guarantee)+' pts</p></aside>';
+ root.innerHTML='<div class="millionStage"><div class="millionHud"><span>'+heading+'</span><b>Pergunta '+(run.index+1)+' de 9</b><span class="millionTime" aria-label="Tempo restante">'+millionTimeLabel(time)+'</span></div><progress class="millionTimeBar" max="'+time+'" value="'+time+'" aria-label="Tempo restante"></progress><div class="millionQuestion"><small>VALE '+millionFormat(millionPrizes[run.index])+' PONTOS</small><h3 tabindex="-1"></h3></div><div class="millionChoices"></div><div class="millionControls"><button class="primary" data-confirm disabled>Confirmar resposta</button><button data-quit>Parar e levar '+millionFormat(run.points)+'</button></div><div class="millionTools"><button data-help="half">50/50</button><button data-help="hint">Dica</button><button data-help="time">+15 segundos</button></div><div class="millionNotice" role="status"></div></div><aside class="millionLadder"><h3>Escada de prêmios</h3><ol></ol><p class="millionSecured"></p></aside>';
  root.closest('dialog').scrollTop=0;
  const title=root.querySelector('.millionQuestion h3');title.textContent=q.question;title.focus({preventScroll:true});
  const choices=root.querySelector('.millionChoices'),confirm=root.querySelector('[data-confirm]');
@@ -88,12 +102,20 @@ function millionQuestion(){
  confirm.onclick=()=>{if(run.selected!==null&&millionInTime(run))millionResolve(q.options[run.selected]===q.right?'correct':'wrong')};
  root.querySelector('[data-quit]').onclick=millionQuitPanel;
  root.querySelectorAll('[data-help]').forEach(b=>{b.disabled=run.helps.has(b.dataset.help);b.onclick=()=>millionHelp(b.dataset.help)});
- root.querySelector('ol').innerHTML=millionPrizes.map((prize,i)=>'<li class="'+(i===run.index?'active':'')+(millionLocks.has(i)?' locked':'')+'" '+(i===run.index?'aria-current="step"':'')+'><span>'+(i+1)+'</span><b>'+millionFormat(prize)+'</b>'+(millionLocks.has(i)?'<small>Seguro</small>':'')+'</li>').reverse().join('');
+ millionRenderLadder(run,root);
  const clock=root.querySelector('.millionTime'),bar=root.querySelector('.millionTimeBar');
  clearInterval(millionClock);millionClock=setInterval(()=>{
   const left=Math.max(0,Math.ceil((run.deadline-Date.now())/1000));clock.textContent=millionTimeLabel(left);clock.classList.toggle('urgent',left<=8);bar.value=left;
   if(left<=0)millionResolve('timeout');else if(left<=8&&millionScoreMode==='play')millionSetMusic('tension');else if(left>8&&millionScoreMode==='tension')millionSetMusic('play')
  },160)
+}
+function millionRenderLadder(run,root){
+ root.querySelector('.millionLadder ol').innerHTML=millionPrizes.map((prize,i)=>{
+  const current=i===run.index,won=prize<=run.points,safe=millionLocks.has(i);
+  const status=current&&!won?(run.active?'Em jogo':'Encerrado'):won?'Conquistado':safe?'Garantido':i===8?'Final':'';
+  return '<li class="'+(current?'active ':'')+(won?'won ':'')+(safe?'locked ':'')+(i===8?'jackpot':'')+'"'+(current?' aria-current="step"':'')+'><span aria-label="Pergunta '+(i+1)+'">'+(i+1)+'</span><b>'+millionFormat(prize)+'</b><small>'+status+'</small></li>'
+ }).reverse().join('');
+ root.querySelector('.millionSecured').textContent='Prêmio garantido · '+millionFormat(run.guarantee)+' pts';
 }
 function millionInTime(run){
  if(!run?.active)return false;
@@ -130,6 +152,7 @@ function millionResolve(outcome){
  run.active=false;run.pending=true;clearInterval(millionClock);
  const q=run.deck[run.index],root=document.getElementById('millionBoard'),ok=outcome==='correct';
  if(ok){run.points=millionPrizes[run.index];if(millionLocks.has(run.index))run.guarantee=run.points}
+ millionRenderLadder(run,root);
  const finished=!ok||run.index===8,score=ok||outcome==='quit'?run.points:run.guarantee;
  if(finished)recordGame('million-'+run.topic,score);
  millionSetMusic('reveal');

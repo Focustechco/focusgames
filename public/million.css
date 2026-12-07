@@ -1,60 +1,76 @@
 .district.district--million,.millionCabinet {
-  --million-gold:#ffd28a;
-  --million-muted:#eed4ca;
-  --million-edge:#a16b53;
-  --million-maroon:#300c1d;
-  --million-night:#150a13;
+  --million-gold:#ffcc56;
+  --million-muted:#ffe6ca;
+  --million-edge:#af7134;
+  --million-maroon:#3f0909;
+  --million-night:#1d0605;
   --million-set:url(neon/million-stage.webp);
   color:#fff2e8;
 }
 
 .district.district--million {
-  background:radial-gradient(ellipse at 50% 0%,#52152e,transparent 56%),#180b16;
-  --district-surface:#271020;
+  background:radial-gradient(ellipse at 50% 0%,#9f1713,transparent 56%),#210706;
+  --district-surface:#370807;
 }
 
-.millionEntrance,.millionStageSet {
+.millionEntrance {
   position:relative;
   display:grid;
   place-items:center;
   isolation:isolate;
   overflow:hidden;
   border-bottom:1px solid #d39452;
-  background-color:#310f1a;
+  background-color:#450907;
   background-image:var(--million-set);
   background-position:center 64%;
   background-size:cover;
 }
 .millionEntrance {
-  min-height:clamp(408px,49vw,660px);
-  align-items:start;
-  padding-top:clamp(36px,7vw,99px);
-  background-image:linear-gradient(0deg,#22071374,transparent 25%,#10050c19),var(--million-set);
+  min-height:clamp(480px,calc(100svh - 70px),940px);
+  padding:40px 15px;
+  background-image:
+    radial-gradient(ellipse at 50% 42%,#ad1a075c,transparent 57%),
+    linear-gradient(0deg,#300706ae,transparent 43%,#2a050477),
+    var(--million-set);
 }
 .millionEntranceCopy {
   position:relative;
-  width:min(640px,100% - 32px);
-  padding:clamp(24px,4vw,52px) 20px;
+  width:min(670px,100%);
+  padding:clamp(28px,6vw,72px) clamp(15px,4vw,46px);
   text-align:center;
-  background:radial-gradient(ellipse at center,#140812f5 18%,#170910bc 44%,#190b1300 77%);
+  border:1px solid #e6a942;
+  border-radius:clamp(18px,4vw,40px);
+  background:radial-gradient(ellipse at 50% 0%,#8c190be8,#430906f7 64%,#240704f5);
+  box-shadow:inset 0 0 0 5px #ffc15b19,0 15px 50px #1e0304bd,0 0 40px #d757306b;
+}
+.millionEntranceCopy::before {
+  content:"";
+  position:absolute;
+  top:9px;
+  left:9%;
+  right:9%;
+  height:7px;
+  background:radial-gradient(circle,#ffe59c 2px,#ffa62764 2.5px,transparent 4px) center/18px 7px;
+  pointer-events:none;
 }
 .millionEntrance h1 {
   margin:0;
   display:grid;
-  gap:.18em;
-  color:#fff0d7;
-  font:clamp(2.55rem,9vw,6.25rem)/1 var(--focus-font-display);
+  gap:.15em;
+  font:900 clamp(2.35rem,9.8vw,6.15rem)/1 Georgia,serif;
   text-transform:uppercase;
   color:var(--million-gold);
-  text-shadow:0 2px #4a1922,0 0 23px #d65a37ab;
-  letter-spacing:-.045em;
+  text-shadow:0 2px #a95417,0 5px #541208,0 0 28px #ff892387;
+  letter-spacing:.015em;
 }
 .millionEntrance h1 span {
-  font-size:.45em;
-  color:#fff0d7;
-  letter-spacing:.22em;
-  padding-left:.22em;
+  font-size:.44em;
+  color:#fff3c9;
+  letter-spacing:.28em;
+  padding-left:.28em;
 }
+.millionEntrance .millionEnter {min-height:50px;padding-inline:clamp(19px,4vw,35px);font-size:1.05rem}
+.millionEntranceSound {display:block;margin:16px auto 0;min-height:42px;color:#ffe0a2;text-decoration:underline;text-underline-offset:4px}
 .millionEntrance p {
   max-width:390px;
   margin:16px auto 22px;
@@ -63,8 +79,8 @@
   text-shadow:0 1px 5px #170b12,0 1px 12px #14060e;
 }
 .millionEnter.primary,.millionCabinet .primary {
-  background:linear-gradient(#ffe1a5,#eea348);
-  color:#30131b;
+  background:linear-gradient(#fff19a,#ffc443);
+  color:#311407;
   border-color:#fff0ca;
   box-shadow:0 2px #733418,0 0 18px #d9632859;
 }
@@ -94,19 +110,19 @@
   border:1px solid #b87a46;
   border-radius:clamp(0px,1vw,17px);
   background:
-    linear-gradient(180deg,#15081291,#200812d4 43%,#140914 96%),
+    linear-gradient(180deg,#490a06a1,#430807d9 43%,#210605 96%),
     var(--million-set) center 62%/cover;
   box-shadow:0 0 95px #98402055;
 }
-#millionDialog::backdrop {background:#10060ef5}
+#millionDialog::backdrop {background:#1a0503f5}
 .millionTop,.millionHud {display:flex;align-items:center;gap:10px;justify-content:space-between}
 .millionTop {
   position:relative;
   z-index:2;
   padding:clamp(13px,2vw,25px) clamp(15px,4vw,66px);
   border-bottom:1px solid #b97a4d;
-  box-shadow:0 6px 28px #170609a0;
-  background:linear-gradient(90deg,#170c17eb,#501528eb,#170c17eb);
+  box-shadow:0 6px 28px #240803a0;
+  background:linear-gradient(90deg,#270805f5,#800f0bea,#270805f5);
 }
 .millionTop h2 {
   font:900 clamp(1.1rem,3.3vw,2.85rem)/1 Georgia,serif;
@@ -137,25 +153,25 @@
   padding:14px;
   border:1px solid #d09b6e;
   border-radius:10px;
-  background:#261021;
-  box-shadow:0 8px 24px #090509cc;
+  background:#3c0c08;
+  box-shadow:0 8px 24px #150502cc;
 }
-.millionThemes select {min-height:42px;width:100%;border:1px solid #ab775a;border-radius:6px;background:#35192d;color:#fff2df;font:inherit;padding:6px}
+.millionThemes select {min-height:42px;width:100%;border:1px solid #ab775a;border-radius:6px;background:#501007;color:#fff2df;font:inherit;padding:6px}
 #millionBoard {
   width:min(100%,1280px);
   margin:auto;
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(185px,265px);
+  grid-template-columns:minmax(0,1fr) minmax(220px,285px);
   align-items:start;
-  gap:clamp(16px,3vw,37px);
+  gap:clamp(16px,3vw,34px);
   padding:clamp(18px,4vw,60px) clamp(13px,4vw,50px);
 }
 .millionCabinet button:not(.primary) {
   padding:8px 12px;
   min-height:42px;
   color:#fff3e9;
-  background:#301321;
-  border:1px solid #865246;
+  background:#480d0b;
+  border:1px solid #9b5f31;
   border-radius:8px;
 }
 .millionCabinet button:not(.primary):hover:not(:disabled) {border-color:var(--million-gold)}
@@ -168,12 +184,12 @@
   padding:5px 8px;
   text-align:center;
   color:var(--million-gold);
-  background:#310f21;
+  background:#410d08;
   border:1px solid #a07056;
   border-radius:6px;
   font-variant-numeric:tabular-nums;
 }
-.millionHud .millionTime.urgent {color:#ffabb1;background:#691832;border-color:#e6798f}
+.millionHud .millionTime.urgent {color:#ffe1a3;background:#a51b12;border-color:#ffc343}
 .millionTimeBar {width:100%;accent-color:#eeb670}
 .millionQuestion {
   min-height:clamp(112px,16vw,198px);
@@ -185,20 +201,21 @@
   border:1px solid var(--million-edge);
   border-radius:clamp(10px,2vw,25px);
   border-color:#f3bb79;
-  background:radial-gradient(ellipse at 50% 0%,#702c43,#261128 75%);
-  box-shadow:inset 0 0 0 3px #e5a36921,0 7px 32px #0f07159e,0 0 23px #ff995533;
+  background:radial-gradient(ellipse at 50% 0%,#94180e,#3a0708 75%);
+  box-shadow:inset 0 0 0 3px #e5a36921,0 7px 32px #2109049e,0 0 23px #ff995533;
 }
 .millionQuestion small {font-weight:750;letter-spacing:.08em;color:var(--million-gold)}
 .millionQuestion h3 {font-size:clamp(1.2rem,3vw,2.25rem);line-height:1.22;text-wrap:balance;margin:7px 0 0}
 .millionChoices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .millionCabinet .millionChoices button {
   min-height:clamp(58px,6vw,84px);
-  background:linear-gradient(145deg,#401b37,#251125);
+  background:linear-gradient(145deg,#651511,#2f0907);
   border-color:#b67d55;
   border-radius:13px;
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:12px;
+  box-shadow:inset 0 0 0 2px #f6a65117,0 3px 8px #24050270;
   text-align:left;
   font-size:clamp(.92rem,2vw,1rem);
 }
@@ -208,14 +225,14 @@
   width:28px;
   height:28px;
   flex:none;
-  color:#2b0b16;
+  color:#2c0d07;
   background:var(--million-gold);
   border-radius:50%;
   font-weight:800;
 }
-.millionCabinet .millionChoices button[aria-pressed=true] {background:#62342e;border-color:#ffda9c}
+.millionCabinet .millionChoices button[aria-pressed=true] {background:#8c3017;border-color:#ffda9c}
 .millionCabinet .millionChoices button.correct {background:#1b513c;border-color:#86edb3;opacity:1}
-.millionCabinet .millionChoices button.wrong {background:#792e46;border-color:#ffabc5;opacity:1}
+.millionCabinet .millionChoices button.wrong {background:#a72016;border-color:#ffc09b;opacity:1}
 .millionChoices .eliminated {text-decoration:line-through}
 .millionControls,.millionTools {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .millionTools button {min-width:74px}
@@ -223,42 +240,68 @@
   margin-top:12px;
   padding:13px;
   border-left:2px solid var(--million-gold);
-  background:#321523;
+  background:#500f09;
   border-radius:0 8px 8px 0;
 }
 .millionNotice p {margin:.35rem 0 .7rem;line-height:1.4}
 .millionLadder {
-  padding:13px;
-  border:1px solid var(--million-edge);
-  border-radius:11px;
-  background:linear-gradient(#2e1523f7,#1a0b17f7);
-  box-shadow:0 8px 25px #110912a8;
+  overflow:hidden;
+  padding:0 13px 13px;
+  border:1px solid #e0a350;
+  border-radius:17px;
+  background:linear-gradient(#580f09f7,#230806fa);
+  box-shadow:inset 0 0 0 3px #f6ba4f17,0 8px 25px #1c0803a8;
 }
-.millionLadder h3 {margin:3px 0 10px;color:var(--million-gold);font-size:1rem}
-.millionLadder ol {display:grid;gap:3px;padding:0;margin:0;list-style:none}
+.millionLadder h3 {
+  margin:0 -13px 11px;
+  padding:14px 8px;
+  border-bottom:1px solid #ce8741;
+  background:linear-gradient(#8e1a12,#560a07);
+  color:#ffe8ad;
+  text-align:center;
+  font:700 1.12rem Georgia,serif;
+}
+.millionLadder ol {display:grid;gap:5px;padding:0;margin:0;list-style:none}
 .millionLadder li {
   display:grid;
   align-items:center;
-  grid-template-columns:1.6em 1fr auto;
-  gap:5px;
+  grid-template-columns:1.35em 1fr auto;
+  gap:6px;
+  min-height:35px;
   padding:6px;
   color:var(--million-muted);
-  border:1px solid transparent;
-  border-radius:5px;
-  font-size:.9rem;
+  border:1px solid #a568363e;
+  border-radius:6px;
+  background:#2006058a;
+  font-size:.86rem;
   font-variant-numeric:tabular-nums;
 }
-.millionLadder li.locked {color:#ffcf8a}
-.millionLadder li.active {color:#2d0c1b;background:#ffd28a;border-color:#ffe2ad}
-.millionLadder li small {font-size:.75em}
-.millionLadder p {margin-bottom:2px;color:var(--million-gold)}
+.millionLadder li>span {color:inherit;opacity:.76;text-align:center}
+.millionLadder li.locked {color:#ffdb81;border-color:#c18a4888}
+.millionLadder li.jackpot {color:#ffde75;border-color:#ffcb58;font-weight:900;font-size:1rem}
+.millionLadder li.won {color:#ffe8a6;background:#85321475}
+.millionLadder li.active {
+  color:#381006;
+  background:linear-gradient(#fff1a0,#f3b040);
+  border-color:#fff3b5;
+  box-shadow:0 0 12px #fa9d4f7a;
+}
+.millionLadder li small {font-size:.7rem}
+.millionLadder .millionSecured {
+  margin:12px 0 0;
+  padding-top:9px;
+  border-top:1px solid #bc7f4b68;
+  color:#ffdd8b;
+  font-size:.9rem;
+  font-weight:750;
+}
 .millionResult {
   grid-column:1/-1;
   padding:clamp(20px,5vw,54px);
   text-align:center;
   border:1px solid var(--million-edge);
   border-radius:11px;
-  background:radial-gradient(ellipse at center,#57223c,#200e1a 74%);
+  background:radial-gradient(ellipse at center,#911e11,#310906 74%);
 }
 [data-scene=winner] .millionResult {border-color:#ffdc94;box-shadow:0 0 18px #f7913873}
 .millionResult h3 {font:clamp(1.1rem,4vw,2rem)/1.25 var(--focus-font-display)}
@@ -273,11 +316,11 @@ nav button{white-space:nowrap}
   .millionTopActions{gap:4px}
   .millionTop h2 span{display:block}
   .millionLadder ol{grid-template-columns:repeat(3,1fr)}
-  .millionLadder li{grid-template-columns:1fr;padding:4px;gap:2px}
+  .millionLadder li{grid-template-columns:1fr;padding:6px;gap:2px;text-align:center}
   .millionLadder li>span{display:none}
   .millionCabinet .millionChoices button{min-height:48px}
 }
 @media(max-width:450px){
-  .millionEntrance{min-height:385px}
+  .millionEntrance{min-height:calc(100svh - 95px)}
 }
 @media(prefers-reduced-motion:reduce){.millionSpotlights{animation:none}}
