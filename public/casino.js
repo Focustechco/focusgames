@@ -12,6 +12,10 @@ const casinoNumber=new Intl.NumberFormat('pt-BR');
 const casinoCurrency=n=>casinoNumber.format(n);
 const casinoNames=['','Ás','2','3','4','5','6','7','8','9','10','Valete','Dama','Rei'];
 const casinoColor=n=>n===0?'green':casinoReds.has(n)?'red':'black';
+const casinoStakes=[10,20,50,100];
+const casinoRanks=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const casinoSuitNames={'♠':'espadas','♥':'copas','♣':'paus','♦':'ouros'};
+const casinoDicePips=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 let casinoSession=null,casinoTimeout=null;
 let casinoChips=1000;
 try{
@@ -76,9 +80,19 @@ function casinoLeave(){
 function casinoButton(label,action,style=''){
  const b=document.createElement('button');b.type='button';b.textContent=label;b.className=style;b.onclick=action;return b
 }
-function casinoCards(hand,hidden=-1,held=null){
- return hand.map((c,i)=>i===hidden?'<span class="casinoCard reverse" aria-label="Carta virada">◆</span>':
-  '<span class="casinoCard '+('♥♦'.includes(c.suit)?'red':'')+(held?.has(i)?' picked':'')+'" aria-label="'+casinoNames[c.rank]+' de '+({'♠':'espadas','♥':'copas','♣':'paus','♦':'ouros'})[c.suit]+'"><b>'+(['','A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank])+'</b><span aria-hidden="true">'+c.suit+'</span></span>').join('')
+function casinoCards(hand,hidden=-1){
+ return hand.map((c,i)=>{
+  if(i===hidden)return '<span class="casinoCard reverse" role="img" aria-label="Carta virada"><span aria-hidden="true">♠</span></span>';
+  const title=casinoNames[c.rank]+' de '+casinoSuitNames[c.suit],corner='<b>'+casinoRanks[c.rank]+'<i>'+c.suit+'</i></b>';
+  const center=c.rank>10?'<em>'+casinoRanks[c.rank]+'</em>'+c.suit:c.suit;
+  return '<span class="casinoCard '+('♥♦'.includes(c.suit)?'red':'')+'" role="img" aria-label="'+title+'"><span class="casinoFace" aria-hidden="true">'+corner+'<span>'+center+'</span>'+corner+'</span></span>'
+ }).join('')
+}
+function casinoChip(value){
+ return '<span class="casinoChip" aria-hidden="true">'+casinoCurrency(value)+'</span>'
+}
+function casinoDiceFace(value){
+ return '<span class="casinoDie" role="img" aria-label="Dado: '+value+'">'+casinoDicePips[value].map(pip=>'<i style="--spot:'+(pip%3+1)+';--row:'+(Math.floor(pip/3)+1)+'"></i>').join('')+'</span>'
 }
 function casinoFinish(text,payout){
  const s=casinoSession,r=s.round;
@@ -90,31 +104,42 @@ function casinoFinish(text,payout){
 }
 function casinoStart(gameData){
  const s=casinoSession;
- if(s.round||s.wager>casinoChips)return;
+ if(s.round||s.wager>casinoChips)return false;
  unlock();casinoSave(casinoChips-s.wager);
- s.round={wager:s.wager,done:false,...gameData};beep(530)
+ s.round={wager:s.wager,done:false,...gameData};s.motion='deal';beep(530);return true
 }
 function casinoDraw(focus){
- const s=casinoSession;
+ const s=casinoSession,dlg=s.section.closest('dialog');
+ dlg.dataset.phase=s.round?'table':'setup';
  s.section.innerHTML='<p class="casinoGameHelp"></p><div class="casinoPlay"></div><div class="casinoControls"></div><div class="casinoResult" role="status" tabindex="-1"></div><div class="casinoLeave"></div>';
  const get=q=>s.section.querySelector(q),play=get('.casinoPlay'),actions=get('.casinoControls'),notice=get('.casinoResult');
  get('.casinoGameHelp').textContent=casinoGames[s.index][2];
+ play.dataset.motion=s.motion||'';s.motion='';
+ if(s.round){
+  const pot=document.createElement('div');pot.className='casinoPot';
+  pot.innerHTML=casinoChip(s.round.wager)+'<span>'+casinoCurrency(s.round.wager)+' fichas na mesa</span>';
+  play.before(pot);
+ }
  if(s.round?.done){notice.textContent=s.result;actions.append(casinoButton('Nova rodada',()=>{s.round=null;s.result='';casinoDraw('wager')},'primary'))}
  if(!s.round){
-  const stake=document.createElement('fieldset');stake.className='casinoStakes';stake.innerHTML='<legend>Fichas na rodada</legend>';
-  const amounts=[10,20,50,100];if(s.wager>casinoChips)s.wager=amounts.filter(x=>x<=casinoChips).at(-1)||10;
-  for(const value of amounts){
-   const b=casinoButton(String(value),()=>{s.wager=value;casinoDraw('wager')});b.dataset.stake=value;b.setAttribute('aria-pressed',String(s.wager===value));b.disabled=value>casinoChips;stake.append(b)
+  const stake=document.createElement('fieldset');stake.className='casinoStakes';stake.innerHTML='<legend>Escolha as fichas da rodada</legend>';
+  if(s.wager>casinoChips)s.wager=casinoStakes.filter(x=>x<=casinoChips).at(-1)||10;
+  for(const value of casinoStakes){
+   const b=casinoButton('',()=>{s.wager=value;casinoDraw('wager')},'casinoStake');
+   b.innerHTML=casinoChip(value);b.setAttribute('aria-label',value+' fichas');
+   b.dataset.stake=value;b.setAttribute('aria-pressed',String(s.wager===value));b.disabled=value>casinoChips;stake.append(b)
   }
   actions.append(stake)
  }
  if(!s.round&&casinoChips<10){
   notice.textContent='Você precisa de pelo menos 10 fichas para jogar.';
-  actions.append(casinoButton('Repor 1.000 fichas',()=>{casinoSave(1000);casinoDraw('wager')},'primary'));return
+  const refill=casinoButton('Repor 1.000 fichas',()=>{casinoSave(1000);casinoDraw('wager')},'primary');
+  actions.append(refill);if(focus)refill.focus();return
  }
  [casinoBlackjack,casinoRoulette,casinoHigher,casinoPoker,casinoDice][s.index](s,play,actions);
  if(focus==='result')notice.focus();
- if(focus==='wager')actions.querySelector('[aria-pressed=true]')?.focus()
+ if(focus==='wager')actions.querySelector('[aria-pressed=true]')?.focus();
+ if(focus==='turn')actions.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
 }
 function casinoBlackjack(s,play,actions){
  const r=s.round;
@@ -130,22 +155,23 @@ function casinoBlackjack(s,play,actions){
  if(!r){
   play.innerHTML='<p class="casinoRules">A banca compra até 16 e para em 17. Blackjack natural paga 3:2. Dobrar dobra as fichas e permite uma última compra.</p>';
   actions.append(casinoButton('Dar as cartas',()=>{
-   const deck=casinoPack(),hand=[deck.pop(),deck.pop()],dealer=[deck.pop(),deck.pop()];
-   casinoStart({deck,hand,dealer});
+   const deck=casinoPack(),hand=[deck.pop()],dealer=[deck.pop()];
+   hand.push(deck.pop());dealer.push(deck.pop());
+   if(!casinoStart({deck,hand,dealer}))return;
    const player=casinoTotal(hand),house=casinoTotal(dealer);
    if(player===21||house===21){const w=s.round.wager;casinoFinish(player===house?'Dois blackjacks. Empate.':player===21?'Blackjack natural!':'Blackjack da banca.',player===house?w:player===21?2.5*w:0);return}
-   casinoDraw()
+   casinoDraw('turn')
   },'primary'));return
  }
- play.innerHTML='<div class="casinoHands"><div><h3>Banca'+(r.done?' · '+casinoTotal(r.dealer):'')+'</h3><div class="casinoHand">'+casinoCards(r.dealer,r.done?-1:1)+'</div></div><div><h3>Você · '+casinoTotal(r.hand)+'</h3><div class="casinoHand">'+casinoCards(r.hand)+'</div></div></div>';
+ play.innerHTML='<div class="casinoHands"><section class="casinoSeat"><h3>Banca <b>'+(r.done?casinoTotal(r.dealer):casinoTotal([r.dealer[0]]))+'</b></h3><div class="casinoHand">'+casinoCards(r.dealer,r.done?-1:1)+'</div></section><section class="casinoSeat"><h3>Você <b>'+casinoTotal(r.hand)+'</b></h3><div class="casinoHand">'+casinoCards(r.hand)+'</div></section></div>';
  if(r.done)return;
- actions.append(casinoButton('Comprar',()=>{r.hand.push(r.deck.pop());if(casinoTotal(r.hand)>=21)stand();else casinoDraw()},'primary'),casinoButton('Parar',stand));
+ actions.append(casinoButton('Comprar',()=>{r.hand.push(r.deck.pop());if(casinoTotal(r.hand)>=21)stand();else{s.motion='hit';casinoDraw('turn')}},'primary'),casinoButton('Parar',stand));
  const double=casinoButton('Dobrar',()=>{casinoSave(casinoChips-r.wager);r.wager*=2;r.hand.push(r.deck.pop());stand()});
  double.disabled=r.hand.length!==2||casinoChips<r.wager;actions.append(double)
 }
 function casinoRoulette(s,play,actions){
  const drawings=casinoWheel.map((n,i)=>'<span class="'+casinoColor(n)+'" style="--rotation:'+i*360/casinoWheel.length+'deg">'+n+'</span>').join('');
- play.innerHTML='<div class="casinoWheelPointer" aria-hidden="true"></div><div class="casinoWheel" aria-label="Roleta europeia de 0 a 36">'+drawings+'<b>◎</b></div>';
+ play.innerHTML='<div class="casinoWheelPointer" aria-hidden="true"></div><div class="casinoWheel" aria-label="Roleta europeia de 0 a 36">'+drawings+'<b aria-hidden="true"><i></i></b></div>';
  const wheel=play.querySelector('.casinoWheel'),r=s.round;
  const colors={red:'#a52e38',black:'#201b26',green:'#287653'},arc=360/37;
  wheel.style.background='conic-gradient(from '+(-arc/2)+'deg,'+casinoWheel.map((n,i)=>colors[casinoColor(n)]+' '+i*arc+'deg '+(i+1)*arc+'deg').join(',')+')';
@@ -157,7 +183,8 @@ function casinoRoulette(s,play,actions){
  form.onsubmit=e=>{
   e.preventDefault();if(s.round)return;
   const index=Math.floor(Math.random()*casinoWheel.length),number=casinoWheel[index],bet={kind:kind.value,target:Number(target.value)},angle=1800-index*360/37;
-  casinoStart({number,angle,animating:true});casinoDraw();
+  if(!casinoStart({number,angle,animating:true}))return;
+  casinoDraw();
   const motion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!motion){const newWheel=s.section.querySelector('.casinoWheel');newWheel.style.transform='rotate(0deg)';requestAnimationFrame(()=>requestAnimationFrame(()=>{newWheel.style.transform='rotate('+angle+'deg)'}))}
   casinoTimeout=setTimeout(()=>{
@@ -168,7 +195,7 @@ function casinoRoulette(s,play,actions){
  actions.append(form);play.insertAdjacentHTML('beforeend','<p class="casinoRules">Cor e paridade devolvem 2×. Número exato devolve 36×. O zero só paga em número exato.</p>')
 }
 function casinoHigher(s,play,actions){
- const r=s.round;if(!r){play.innerHTML='<p class="casinoRules">O ás vale 1. Um acerto devolve o dobro das fichas colocadas.</p>';actions.append(casinoButton('Revelar primeira carta',()=>{const deck=casinoPack();casinoStart({deck,first:deck.pop()});casinoDraw()},'primary'));return}
+ const r=s.round;if(!r){play.innerHTML='<p class="casinoRules">O ás vale 1. Um acerto devolve o dobro das fichas colocadas.</p>';actions.append(casinoButton('Revelar primeira carta',()=>{const deck=casinoPack();if(casinoStart({deck,first:deck.pop()}))casinoDraw('turn')},'primary'));return}
  play.innerHTML='<div class="casinoHand casinoCentered">'+casinoCards(r.next?[r.first,r.next]:[r.first,{rank:1,suit:'♠'}],r.next?-1:1)+'</div>';
  if(r.done)return;
  for(const key of ['Maior','Menor'])actions.append(casinoButton(key,()=>{
@@ -180,7 +207,7 @@ function casinoPoker(s,play,actions){
  const r=s.round;
  if(!r){
   play.innerHTML='<p class="casinoRules">Segure as cartas que quer manter. As demais são trocadas uma única vez. O menor prêmio é um par de valetes ou superior.</p><details><summary>Combinações e retorno</summary><p>Par alto 1× · Dois pares 2× · Trinca 3× · Sequência 4× · Mesmo naipe 6× · Full house 8× · Quadra 15× · Sequência do mesmo naipe 25× · Sequência real 50×.</p></details>';
-  actions.append(casinoButton('Dar cinco cartas',()=>{const deck=casinoPack();casinoStart({deck,hand:deck.splice(-5),held:new Set()});casinoDraw()},'primary'));return
+  actions.append(casinoButton('Dar cinco cartas',()=>{const deck=casinoPack();if(casinoStart({deck,hand:deck.splice(-5),held:new Set()}))casinoDraw('turn')},'primary'));return
  }
  const hand=document.createElement('div');hand.className='casinoHand casinoCentered';
  if(r.done){hand.innerHTML=casinoCards(r.hand);play.append(hand);return}
@@ -194,11 +221,12 @@ function casinoPoker(s,play,actions){
  },'primary'))
 }
 function casinoDice(s,play,actions){
- const r=s.round;play.innerHTML='<div class="casinoDice">'+(r?r.dice:[1,6]).map(n=>'<span aria-label="'+n+'">'+String.fromCodePoint(0x2680+n-1)+'</span>').join('')+'</div>';
+ const r=s.round;play.innerHTML='<div class="casinoDice">'+(r?r.dice:[1,6]).map(casinoDiceFace).join('')+'</div>';
  if(r?.done)return;
  play.insertAdjacentHTML('beforeend','<p class="casinoRules">Abaixo e acima retornam 2×. Acertar exatamente sete retorna 5×.</p>');
  ['Abaixo de sete','Exatamente sete','Acima de sete'].forEach((name,i)=>actions.append(casinoButton(name,()=>{
   const dice=Array.from({length:2},()=>Math.floor(Math.random()*6)+1),sum=dice[0]+dice[1],right=Math.sign(sum-7)===i-1;
-  casinoStart({dice});casinoFinish('Os dados somaram '+sum+'. '+(right?'Palpite certo!':'O palpite não bateu.'),right?s.round.wager*(i===1?5:2):0)
+  if(!casinoStart({dice}))return;
+  casinoFinish('Os dados somaram '+sum+'. '+(right?'Palpite certo!':'O palpite não bateu.'),right?s.round.wager*(i===1?5:2):0)
  })))
 }
